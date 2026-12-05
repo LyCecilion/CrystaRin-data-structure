@@ -4,6 +4,39 @@
 
 同一个次序可以有不同的存法。可以把元素在内存中挨着摆放，也可以把元素分开存放，再为每个元素记下它后面是谁。本章先约定怎样描述线性表，再分别考察这两种存法。比较操作代价时，始终问两个问题：**怎样找到要操作的位置？找到之后要做多少工作？**
 
+## 考点速查
+
+本节供复习与自测：初读时可以先跳过，学完全章后再回来核对。表中每一格的依据都在后文对应小节。
+
+### 各存储结构的操作代价
+
+| 操作 | 顺序表 | 单链表（不缓存长度与尾指针） | 单向循环链表（存尾指针） | 双向循环链表 | 静态链表 |
+| --- | --- | --- | --- | --- | --- |
+| 求表长 | $O(1)$ | $O(n)$ | $O(n)$ | $O(n)$ | $O(1)$（缓存了长度） |
+| 按下标取元素 | $O(1)$ | $O(n)$ | $O(n)$ | $O(n)$ | $O(n)$ |
+| 按值查找（无序） | 最坏 $O(n)$ | 最坏 $O(n)$ | 最坏 $O(n)$ | 最坏 $O(n)$ | 最坏 $O(n)$ |
+| 按值查找（有序） | 折半 $O(\log n)$ | $O(n)$ | $O(n)$ | $O(n)$ | $O(n)$ |
+| 取首元素 | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| 取尾元素 | $O(1)$ | $O(n)$ | $O(1)$ | $O(1)$ | $O(n)$ |
+| 已知前驱的插入、删除 | 仍要搬移，最坏 $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| 按下标插入、删除 | 定位 $O(1)$，搬移最坏 $O(n)$ | 定位 $O(n)$，改链 $O(1)$ | 定位 $O(n)$，改链 $O(1)$ | 定位 $O(n)$，改链 $O(1)$ | 定位 $O(n)$，改游标 $O(1)$ |
+| 已知结点地址删除 | — | 找前驱最坏 $O(n)$ | 找前驱最坏 $O(n)$ | $O(1)$ | 找前驱最坏 $O(n)$ |
+| 尾插 | 未满时 $O(1)$ | $O(n)$ | $O(1)$ | $O(1)$ | 先找尾 $O(n)$ |
+| 空间特征 | 连续空间，有空闲容量 | 按需分配，每结点一个链接 | 同单链表 | 每结点两个链接 | 固定数组，另需空闲链 |
+
+### 十条结论
+
+1. 线性表是同一类型元素组成的有限序列，逻辑上只有「直接后继」一种关系；存储方式与次序无关。位序从 $1$ 起，代码下标从 $0$ 起，`length` 是元素个数，最后一个有效下标是 `length - 1`。
+2. 顺序表随机存取：$\operatorname{Loc}(a_i)=\operatorname{Loc}(a_1)+(i-1)c$，按下标取值 $O(1)$。
+3. 顺序表插入、删除的开销全在搬移：各位置等可能时，平均搬移 $n/2$ 项（插入）与 $(n-1)/2$ 项（删除）。
+4. 头结点有三个作用：让表首插入与中间插入都改成前驱的 `next`；让空表与非空表走同一条代码路径；让删除首元结点不必改头指针。它不属于逻辑序列，不计入表长。
+5. 「单链表插入是 $O(1)$」只在**前驱已知**时成立；按下标、按值、按结点地址找前驱都可能是 $O(n)$。
+6. 双向链表多存的 `prev` 只解决「已知结点找前驱」，按值查找与按下标查找仍是 $O(n)$。
+7. 循环链表存尾指针最划算：取首、取尾、尾插、串联两表都是 $O(1)$；判空看尾指针是否就是头结点。
+8. 静态链表用游标代替指针，插入、删除仍是 $O(1)$；但它和有序单链表一样不能常数时间取到逻辑中点，因此**不能折半查找**。
+9. 存储密度是载荷与结点占用量之比：顺序表的单元密度为 $1$ 但有空闲容量，链式结点的密度小于 $1$ 但按需分配。
+10. 就地处理的两条口诀：需要倒着访问时，先把后半段反转；需要一趟扫描完成时，用快慢指针或双指针。
+
 ## 逻辑结构：顺序与存放位置无关
 
 **线性表**是由同一类型的元素组成的有限序列，记作 $L=(a_1,a_2,\ldots,a_n)$，$n$ 称为**表长**。例如，在 $(4,4,7)$ 中，第一个 $4$ 的直接后继是第二个 $4$；第二个 $4$ 的直接后继是 $7$。两个 $4$ 虽然值相等，仍是两个不同的元素实例。
@@ -800,12 +833,12 @@ void seq_unique(SeqList *list)
 ```c
 void seq_partition_nonnegative_first_stable(SeqList *list, int *workspace)
 {
-    int negative = 0;
+    int nonnegative_count = 0;
     for (int i = 0; i < list->length; ++i)
     {
         if (list->data[i] >= 0)
         {
-            ++negative;
+            ++nonnegative_count;
         }
     }
     int nonnegative = 0;
@@ -818,7 +851,7 @@ void seq_partition_nonnegative_first_stable(SeqList *list, int *workspace)
         }
         else
         {
-            workspace[negative++] = value;
+            workspace[nonnegative_count++] = value;
         }
     }
     for (int i = 0; i < list->length; ++i)
@@ -1002,6 +1035,421 @@ void list_split_odd_even(ListNode *odd_sentinel, ListNode *even_sentinel)
 
 每轮比较至少处理一项，含定位时间为 $O(m+n)$，其中 $m,n$ 是两表输入的非零项数。破坏式实现只需维护少量指针，额外空间 $O(1)$。
 
+## 必考模板：九段可以默写的代码
+
+本节把最常考的九类题整理成可以直接默写的代码。每段都遵循本章的接口约定；考题若给的是无头结点单链表，把 `sentinel->next` 换成头指针变量、最后把结果写回头指针即可。
+
+### 1. 单链表就地逆置
+
+#### 算法思想
+
+逆置不需要新结点，只要让每个结点反过来指向前一个。逐个处理时，当前结点原来的后继会丢失，所以必须先把它存下来。`reversed` 始终指向已经反转好的那一段，`node` 指向还没处理的第一项。以 `1 → 2 → 3` 为例：处理 `1` 后 `reversed` 是 `1`，处理 `2` 后是 `2 → 1`，处理 `3` 后是 `3 → 2 → 1`。头插法建表得到的顺序恰好是输入的逆序，正是因为它每一步都在做同样的事。
+
+#### 接口约定
+
+输入为带头结点的无环单链表。只改链接，不分配、不释放、不改数据；结点地址不变，借用指针仍指向原结点。空表与单结点表不需要特判。
+
+#### 代码实现
+
+```c
+void list_reverse(ListNode *sentinel)
+{
+    ListNode *reversed = NULL;
+    ListNode *node = sentinel->next;
+    while (node != NULL)
+    {
+        ListNode *next = node->next;
+        node->next = reversed;
+        reversed = node;
+        node = next;
+    }
+    sentinel->next = reversed;
+}
+```
+
+#### 复杂度分析
+
+每个结点恰好改一次链接，时间 $O(n)$，辅助空间 $O(1)$。
+
+### 2. 两个有序单链表归并
+
+#### 算法思想
+
+两表都按值非降序时，当前最小的未处理项一定在两表表首之一，取较小者尾插到结果即可；值相等时取前者，结果才是稳定的。以 `1 → 4 → 6` 与 `2 → 4 → 5` 为例，依次取 `1`、`2`、`4`（前者）、`4`（后者）、`5`、`6`。栈上的临时头结点让「结果为空」不必特判，最后把整条结果链交给 `dest`。
+
+#### 接口约定与所有权
+
+两表都须按值非降序，`dest` 与 `source` 必须是两个不同的头结点。这是破坏式归并：`source` 的数据结点全部转归 `dest`，`source` 变成空表；不分配也不释放，两个头结点都保留，结点地址不变。
+
+#### 代码实现
+
+```c
+void list_merge_sorted(ListNode *dest, ListNode *source)
+{
+    ListNode local = {0};
+    ListNode *tail = &local;
+    ListNode *a = dest->next;
+    ListNode *b = source->next;
+    while (a != NULL && b != NULL)
+    {
+        if (a->value <= b->value)
+        {
+            tail->next = a;
+            a = a->next;
+        }
+        else
+        {
+            tail->next = b;
+            b = b->next;
+        }
+        tail = tail->next;
+    }
+    tail->next = a != NULL ? a : b;
+    dest->next = local.next;
+    source->next = NULL;
+}
+```
+
+#### 复杂度分析
+
+每个结点只接一次链，时间 $O(m+n)$，辅助空间 $O(1)$（临时头结点在栈上）。
+
+### 3. 两个有序顺序表归并
+
+#### 算法思想
+
+三个下标分别指向两表当前项与结果末尾，每次把较小者写入结果；一表用尽后，另一表剩下的部分已经有序，整段复制即可。值相等时取前者，结果稳定。以 `[1, 3, 5]` 与 `[2, 3, 6]` 为例，结果为 `[1, 2, 3, 3, 5, 6]`。
+
+#### 接口约定
+
+`a`、`b` 须非降序，`out` 不得与 `a`、`b` 的存储重叠。`a` 与 `b` 的长度之和超过 `SEQ_CAPACITY` 时返回 `false`，此时 `out` 不变；成功时 `out` 的有效区间被整体覆盖。
+
+#### 代码实现
+
+```c
+bool seq_merge_sorted(const SeqList *a, const SeqList *b, SeqList *out)
+{
+    if (a->length + b->length > SEQ_CAPACITY)
+    {
+        return false;
+    }
+    int i = 0;
+    int j = 0;
+    int write = 0;
+    while (i < a->length && j < b->length)
+    {
+        if (a->data[i] <= b->data[j])
+        {
+            out->data[write++] = a->data[i++];
+        }
+        else
+        {
+            out->data[write++] = b->data[j++];
+        }
+    }
+    while (i < a->length)
+    {
+        out->data[write++] = a->data[i++];
+    }
+    while (j < b->length)
+    {
+        out->data[write++] = b->data[j++];
+    }
+    out->length = write;
+    return true;
+}
+```
+
+#### 复杂度分析
+
+两表各扫描一遍，时间 $O(m+n)$；除输出外辅助空间 $O(1)$。
+
+### 4. 两个有序顺序表求交集
+
+#### 算法思想
+
+两个下标同步扫描：当前项较小的一方前进，相等则保留该项并同时前进。因为两表有序，被跳过的项在另一表中只可能已经错过，不可能再出现。重复值按重数取较小者：`[1, 1, 2, 5]` 与 `[1, 2, 2, 7]` 的交集是 `[1, 2]`。
+
+#### 接口约定
+
+两表须非降序，且不得是同一个对象。结果就地写回 `a` 的前缀，`a` 的长度变为交集大小，`b` 不变；保留项保持原相对顺序。
+
+#### 代码实现
+
+```c
+void seq_intersect_sorted(SeqList *a, const SeqList *b)
+{
+    int i = 0;
+    int j = 0;
+    int write = 0;
+    while (i < a->length && j < b->length)
+    {
+        if (a->data[i] < b->data[j])
+        {
+            ++i;
+        }
+        else if (a->data[i] > b->data[j])
+        {
+            ++j;
+        }
+        else
+        {
+            a->data[write++] = a->data[i];
+            ++i;
+            ++j;
+        }
+    }
+    a->length = write;
+}
+```
+
+#### 复杂度分析
+
+两个下标都只向前走，时间 $O(m+n)$，辅助空间 $O(1)$。
+
+### 5. 两个链表的第一个公共结点
+
+#### 算法思想
+
+两条链从某个结点起共用同一段（Y 形）。公共结点由地址唯一确定，所以比较的是指针而不是值。先数出两表长度，让较长的那条先走长度差步，此后两指针同步前进，第一个地址相同的结点就是公共结点；同步走到 `NULL` 仍不相同，说明没有公共结点。以 `5 → 6` 接公共段 `7 → 8`、另一条 `4` 接同一段为例：长度差为 $1$，长链先走到 `6`，再同步前进便在 `7` 相遇。
+
+#### 接口约定
+
+两个参数都是首数据结点指针（带头结点时传 `sentinel.next`），两条链都须无环。函数不修改链；返回借用指针，没有公共结点时返回 `NULL`。
+
+#### 代码实现
+
+```c
+static int list_count(const ListNode *first)
+{
+    int count = 0;
+    for (const ListNode *node = first; node != NULL; node = node->next)
+    {
+        ++count;
+    }
+    return count;
+}
+
+ListNode *list_first_common(ListNode *a_first, ListNode *b_first)
+{
+    int difference = list_count(a_first) - list_count(b_first);
+    ListNode *longer = difference >= 0 ? a_first : b_first;
+    ListNode *shorter = difference >= 0 ? b_first : a_first;
+    for (int i = difference >= 0 ? difference : -difference; i > 0; --i)
+    {
+        longer = longer->next;
+    }
+    while (longer != NULL && longer != shorter)
+    {
+        longer = longer->next;
+        shorter = shorter->next;
+    }
+    return longer;
+}
+```
+
+#### 复杂度分析
+
+求长与同步扫描各走一遍两条链，时间 $O(m+n)$，辅助空间 $O(1)$。
+
+### 6. 顺序表循环左移 $k$ 位
+
+#### 算法思想
+
+三次逆置即可。把整个区间逆置，再分别逆置前 `length - shift` 项和后 `shift` 项。以 `[1, 2, 3, 4, 5]`、`k = 2` 为例：整体逆置得 `[5, 4, 3, 2, 1]`；逆置前 $3$ 项得 `[3, 4, 5, 2, 1]`；逆置后 $2$ 项得 `[3, 4, 5, 1, 2]`，正是左移两位。区间逆置只交换两端，不需要额外空间。
+
+#### 接口约定
+
+`k` 须非负，可以大于表长，函数内部按 `k % length` 归一。空表以及归一后位移为 $0$ 时表不变。表长不变，元素只做搬移。
+
+#### 代码实现
+
+```c
+static void seq_reverse_range(SeqList *list, int from, int to)
+{
+    while (from < to)
+    {
+        int value = list->data[from];
+        list->data[from++] = list->data[to];
+        list->data[to--] = value;
+    }
+}
+
+void seq_rotate_left(SeqList *list, int k)
+{
+    if (list->length == 0)
+    {
+        return;
+    }
+    int shift = k % list->length;
+    if (shift == 0)
+    {
+        return;
+    }
+    seq_reverse_range(list, 0, list->length - 1);
+    seq_reverse_range(list, 0, list->length - shift - 1);
+    seq_reverse_range(list, list->length - shift, list->length - 1);
+}
+```
+
+#### 复杂度分析
+
+三趟区间逆置各扫过一段，总时间 $O(n)$，辅助空间 $O(1)$。
+
+### 7. 约瑟夫问题
+
+#### 算法思想
+
+$n$ 人围成一圈，从 $1$ 开始报数，报到 $k$ 的人出列，问最后剩下谁。用循环链表模拟最直观：每轮沿 `next` 走 $k$ 步，摘下那个结点。但若只问存活者，可以倒着推：只剩 $1$ 人时他的相对位置是 $0$；人数从 $i-1$ 增加到 $i$ 时，存活者的新位置是「原位置加 $k$ 再对 $i$ 取模」。于是 $f(1)=0$，$f(i)=(f(i-1)+k)\bmod i$，最后加 $1$ 换回从 $1$ 起的编号。
+
+#### 接口约定
+
+要求 `n >= 1`、`k >= 1`，返回 $1$ 到 $n$ 之间的编号。若题目要求出列顺序，仍须用循环链表或数组模拟，递推式给不出中间次序。
+
+#### 代码实现
+
+```c
+int josephus_survivor(int n, int k)
+{
+    int survivor = 0;
+    for (int i = 2; i <= n; ++i)
+    {
+        survivor = (survivor + k) % i;
+    }
+    return survivor + 1;
+}
+```
+
+#### 复杂度分析
+
+递推 $n-1$ 轮，时间 $O(n)$，辅助空间 $O(1)$；循环链表模拟法则需要 $O(n)$ 空间建圈，每轮 $O(k)$。
+
+### 8. 求环的入口结点
+
+#### 算法思想
+
+先用快慢指针找到相遇点；相遇后让一个指针回到表首，两个指针都每次走一步，再次相遇处就是入口。设表首到入口的距离为 $a$，入口到相遇点的距离为 $b$，环长为 $c$。慢指针走了 $a+b$，快指针走了它的两倍，两者之差 $a+b$ 是 $c$ 的整数倍，因此 $a$ 与 $c-b$ 模 $c$ 同余：从表首走 $a$ 步与从相遇点走 $a$ 步会同时落在入口。
+
+#### 接口约定
+
+参数是首数据结点指针（带头结点时传 `sentinel.next`），不修改链。无环时返回 `NULL`；有环时返回的借用指针指向入口结点。
+
+#### 代码实现
+
+```c
+ListNode *list_cycle_entry(ListNode *first)
+{
+    ListNode *slow = first;
+    ListNode *fast = first;
+    while (fast != NULL && fast->next != NULL)
+    {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast)
+        {
+            ListNode *entry = first;
+            while (entry != slow)
+            {
+                entry = entry->next;
+                slow = slow->next;
+            }
+            return entry;
+        }
+    }
+    return NULL;
+}
+```
+
+#### 复杂度分析
+
+找相遇点与找入口各扫过不超过表长加环长的结点数，时间 $O(n)$，辅助空间 $O(1)$。
+
+### 9. 静态链表
+
+#### 算法思想
+
+用数组槽位加游标实现链表：槽 `0` 作头结点，游标 `0` 表示链尾；未使用的槽另串成一条空闲链，取用与归还都是 $O(1)$。插入时先从空闲链取槽，再让新槽指向原后继、让前驱改指新槽；删除时让前驱绕过被删槽，再把被删槽接回空闲链首。数组可以直接访问槽号，却不能直接访问逻辑第 $i$ 项，所以按位序访问仍是 $O(n)$。
+
+#### 接口约定
+
+`prev` 必须是当前链中的槽号（头结点 `0` 或某个数据槽）；已被删除或仍在空闲链中的槽号不是合法前驱。空闲链为空（`free_head == 0`）时插入返回 `false`，表不变。表头插入就是 `static_list_insert_after(list, 0, value)`；尾插须先沿游标找到尾槽。
+
+#### 代码实现
+
+```c
+#define STATIC_CAPACITY 1024
+
+typedef struct
+{
+    int value;
+    int next;
+} StaticNode;
+
+typedef struct
+{
+    StaticNode slots[STATIC_CAPACITY];
+    int free_head;
+    int length;
+} StaticList;
+
+void static_list_init(StaticList *list)
+{
+    list->slots[0].next = 0;
+    for (int i = 1; i < STATIC_CAPACITY - 1; ++i)
+    {
+        list->slots[i].next = i + 1;
+    }
+    list->slots[STATIC_CAPACITY - 1].next = 0;
+    list->free_head = 1;
+    list->length = 0;
+}
+
+bool static_list_insert_after(StaticList *list, int prev, int value)
+{
+    if (list->free_head == 0)
+    {
+        return false;
+    }
+    int slot = list->free_head;
+    list->free_head = list->slots[slot].next;
+    list->slots[slot].value = value;
+    list->slots[slot].next = list->slots[prev].next;
+    list->slots[prev].next = slot;
+    ++list->length;
+    return true;
+}
+
+bool static_list_delete_after(StaticList *list, int prev)
+{
+    int slot = list->slots[prev].next;
+    if (slot == 0)
+    {
+        return false;
+    }
+    list->slots[prev].next = list->slots[slot].next;
+    list->slots[slot].next = list->free_head;
+    list->free_head = slot;
+    --list->length;
+    return true;
+}
+
+int static_list_find_first(const StaticList *list, int value)
+{
+    for (int slot = list->slots[0].next; slot != 0; slot = list->slots[slot].next)
+    {
+        if (list->slots[slot].value == value)
+        {
+            return slot;
+        }
+    }
+    return -1;
+}
+```
+
+#### 复杂度分析
+
+初始化要串好整条空闲链，耗时 $O(\text{STATIC\_CAPACITY})$。已知前驱槽号时插入、删除都是 $O(1)$（含取还空闲槽）；按值查找与沿游标找尾都是 $O(n)$；长度由 `length` 字段缓存，求长 $O(1)$。
+
 ## 思考题
 
 ### 1. 一趟找倒数第 $k$ 个结点
@@ -1010,11 +1458,55 @@ void list_split_odd_even(ListNode *odd_sentinel, ListNode *even_sentinel)
 
 **思路。** 先想：如果一个指针比另一个指针领先 $k$ 步，当领先的指针刚好到达 `NULL`，落后的指针离 `NULL` 还有几步？让两指针都从首数据结点出发，先让领先指针单独走 $k$ 步；走满前就遇到 `NULL`，说明表太短。走满后让两指针同步前进，直到领先者到达 `NULL`。用 $k=n$ 检查边界：领先者刚走满 $k$ 步就到 `NULL`，落后者尚未移动，恰好指向首项。时间 $O(n)$。
 
+**约定与代码。** 传入带头结点的无环单链表与整数 `k`，不修改链，返回借用指针；`k <= 0` 或表中不足 `k` 项时返回 `NULL`。
+
+```c
+ListNode *list_nth_from_end(ListNode *sentinel, int k)
+{
+    if (k <= 0)
+    {
+        return NULL;
+    }
+    ListNode *ahead = sentinel->next;
+    for (int i = 0; i < k; ++i)
+    {
+        if (ahead == NULL)
+        {
+            return NULL;
+        }
+        ahead = ahead->next;
+    }
+    ListNode *behind = sentinel->next;
+    while (ahead != NULL)
+    {
+        ahead = ahead->next;
+        behind = behind->next;
+    }
+    return behind;
+}
+```
+
 ### 2. 偶数长度时取第一个中间结点
 
 **题目。** 奇数长度时返回唯一的中点；偶数长度时返回前一个中点。空表返回不存在。
 
 **思路。** 先在 `1 → 2 → 3 → 4` 上试走：从 `1` 同时出发，慢指针走一步到 `2`，快指针走两步到 `3`。如果允许快指针再前进一轮并走到 `NULL`，慢指针就会落在 `3`，与题意不符。因此，只在快指针接下来还能走两步并落在数据结点上时推进二者。在 `1 → 2 → 3 → 4 → 5` 上再检查一次，快指针能走到 `5`，此时慢指针在唯一中点 `3`。时间 $O(n)$，额外空间 $O(1)$。
+
+**约定与代码。** 传入带头结点的无环单链表，不修改链；空表返回 `NULL`，非空表返回借用指针。
+
+```c
+ListNode *list_middle_first(ListNode *sentinel)
+{
+    ListNode *slow = sentinel->next;
+    ListNode *fast = sentinel->next;
+    while (fast != NULL && fast->next != NULL && fast->next->next != NULL)
+    {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+    return slow;
+}
+```
 
 ### 3. 以给定 $x$ 划分单链表
 
@@ -1022,14 +1514,93 @@ void list_split_odd_even(ListNode *odd_sentinel, ListNode *even_sentinel)
 
 **思路。** 回想非负数分区，先考虑怎样在收集一组时不打乱它的顺序：每次找到合适的结点，把它尾插而不是头插。这里可以为两组各准备一条临时带头链。扫描时先保存后继、摘下当前结点，再按 `value < x` 的真假尾插。最后把两组相接，两组内部都保持原序，比只要求前组稳定更强。用全小于 $x$、全不小于 $x$ 两种输入检查空组，临时头结点可以统一处理。时间 $O(n)$，辅助空间 $O(1)$，不改变载荷或结点的最终所有权。
 
+**约定与代码。** 传入带头结点的无环单链表，只重接已有结点，不分配、不释放、不改数据；结点地址不变，两组内部都保持原相对顺序。
+
+```c
+void list_partition_by_value(ListNode *sentinel, int x)
+{
+    ListNode less_sentinel = {0};
+    ListNode rest_sentinel = {0};
+    ListNode *less_tail = &less_sentinel;
+    ListNode *rest_tail = &rest_sentinel;
+    ListNode *node = sentinel->next;
+    while (node != NULL)
+    {
+        ListNode *next = node->next;
+        node->next = NULL;
+        if (node->value < x)
+        {
+            less_tail->next = node;
+            less_tail = node;
+        }
+        else
+        {
+            rest_tail->next = node;
+            rest_tail = node;
+        }
+        node = next;
+    }
+    less_tail->next = rest_sentinel.next;
+    sentinel->next = less_sentinel.next;
+}
+```
+
 ### 4. 交换相邻的奇、偶位结点
 
 **题目。** 按原位序交换 $(1,2),(3,4),\ldots$ 中的每一对相邻结点；若尾部落单，保留它。
 
 **思路。** 先只画一对：`prev → first → second → 后续`。交换后 `first` 要接到哪里？先让 `first->next` 保存 `second` 原来的后续，才能放心把 `second->next` 改成 `first`，再令 `prev->next` 指向 `second`。完成一对后，`first` 已在这对的末尾，正好是下一对的 `prev`。用 `1 → 2 → 3` 检查停止条件：只有首对完整，结果为 `2 → 1 → 3`。时间 $O(n)$，辅助空间 $O(1)$。
 
+**约定与代码。** 传入带头结点的无环单链表，只改链接；结点地址与载荷不变，落单的尾结点留在原位。
+
+```c
+void list_swap_pairs(ListNode *sentinel)
+{
+    ListNode *prev = sentinel;
+    while (prev->next != NULL && prev->next->next != NULL)
+    {
+        ListNode *first = prev->next;
+        ListNode *second = first->next;
+        ListNode *rest = second->next;
+        second->next = first;
+        first->next = rest;
+        prev->next = second;
+        prev = first;
+    }
+}
+```
+
 ### 5. 让值的奇偶与顺序表下标的奇偶一致
 
 **题目。** 表中奇数和偶数一样多（因此表长为偶数）。调整元素，使偶下标上都是偶数、奇下标上都是奇数。不要求稳定。
 
 **思路。** 先看 `[3, 2, 4, 1]`：下标 `0` 上的 `3` 和下标 `1` 上的 `2` 都放错了，交换一次能修好两个位置。用两个下标分别从 `0`、`1` 开始，各以步长 $2$ 寻找这两类错位项，找到一对就交换。由于奇偶两类的值一样多，而奇偶两类下标也一样多，两个方向的错位数相等；因此一边找完时，另一边不会剩下错位项。判断奇数用 `value % 2 != 0`，以兼容负奇数。空表已满足条件。算法不保证稳定，时间 $O(n)$，辅助空间 $O(1)$。
+
+**约定与代码。** 表长须为偶数且奇偶各半，否则不保证结果；只交换元素，不改变表长。
+
+```c
+void seq_parity_align(SeqList *list)
+{
+    int even = 0;
+    int odd = 1;
+    while (even < list->length && odd < list->length)
+    {
+        while (even < list->length && list->data[even] % 2 == 0)
+        {
+            even += 2;
+        }
+        while (odd < list->length && list->data[odd] % 2 != 0)
+        {
+            odd += 2;
+        }
+        if (even < list->length && odd < list->length)
+        {
+            int value = list->data[even];
+            list->data[even] = list->data[odd];
+            list->data[odd] = value;
+            even += 2;
+            odd += 2;
+        }
+    }
+}
+```

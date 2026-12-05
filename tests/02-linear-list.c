@@ -374,6 +374,280 @@ static void test_dlist_operations(void)
     assert_dlist_nodes(&sentinel, NULL, 0);
 }
 
+static void test_list_reverse_and_merge(void)
+{
+    ListNode sentinel = {0};
+    list_reverse(&sentinel);
+    assert(sentinel.next == NULL);
+    assert(list_build_back(&sentinel.next, (const int[]){1}, 1));
+    ListNode *only = sentinel.next;
+    list_reverse(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){only}, 1);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){1, 2, 3}, 3));
+    ListNode *nodes[3];
+    for (int i = 0; i < 3; ++i)
+    {
+        nodes[i] = list_at(&sentinel, i);
+        assert(nodes[i] != NULL);
+    }
+    list_reverse(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){nodes[2], nodes[1], nodes[0]}, 3);
+    list_reverse(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){nodes[0], nodes[1], nodes[2]}, 3);
+    list_clear(&sentinel.next);
+
+    ListNode left = {0};
+    ListNode right = {0};
+    list_merge_sorted(&left, &right);
+    assert(left.next == NULL && right.next == NULL);
+    assert(list_build_back(&left.next, (const int[]){1, 4, 6}, 3));
+    list_merge_sorted(&left, &right);
+    assert_list_values(left.next, (const int[]){1, 4, 6}, 3);
+    assert(list_build_back(&right.next, (const int[]){2, 4, 5, 7}, 4));
+    list_merge_sorted(&left, &right);
+    assert_list_values(left.next, (const int[]){1, 2, 4, 4, 5, 6, 7}, 7);
+    assert(right.next == NULL);
+    list_clear(&left.next);
+    assert(list_build_back(&right.next, (const int[]){0, 9}, 2));
+    list_merge_sorted(&left, &right);
+    assert_list_values(left.next, (const int[]){0, 9}, 2);
+    assert(right.next == NULL);
+    list_clear(&left.next);
+}
+
+static void test_seq_merge_intersect_rotate(void)
+{
+    SeqList a;
+    SeqList b;
+    SeqList out;
+    assert(seq_build(&a, (const int[]){1, 3, 5}, 3));
+    assert(seq_build(&b, (const int[]){2, 3, 6}, 3));
+    assert(seq_merge_sorted(&a, &b, &out));
+    assert_seq_values(&out, (const int[]){1, 2, 3, 3, 5, 6}, 6);
+    assert(seq_build(&a, NULL, 0));
+    assert(seq_merge_sorted(&a, &b, &out));
+    assert_seq_values(&out, (const int[]){2, 3, 6}, 3);
+    assert(seq_build(&b, NULL, 0));
+    assert(seq_merge_sorted(&a, &b, &out));
+    assert_seq_values(&out, NULL, 0);
+
+    const int zeros[SEQ_CAPACITY] = {0};
+    SeqList full;
+    assert(seq_build(&full, zeros, SEQ_CAPACITY));
+    assert(seq_build(&b, (const int[]){2}, 1));
+    assert(!seq_merge_sorted(&full, &b, &out));
+    assert_seq_values(&out, NULL, 0);
+
+    assert(seq_build(&a, (const int[]){1, 1, 2, 5}, 4));
+    assert(seq_build(&b, (const int[]){1, 2, 2, 7}, 4));
+    seq_intersect_sorted(&a, &b);
+    assert_seq_values(&a, (const int[]){1, 2}, 2);
+    assert_seq_values(&b, (const int[]){1, 2, 2, 7}, 4);
+    assert(seq_build(&a, (const int[]){1, 3}, 2));
+    assert(seq_build(&b, (const int[]){2, 4}, 2));
+    seq_intersect_sorted(&a, &b);
+    assert_seq_values(&a, NULL, 0);
+    seq_intersect_sorted(&a, &b);
+    assert_seq_values(&a, NULL, 0);
+
+    assert(seq_build(&a, (const int[]){1, 2, 3, 4, 5}, 5));
+    seq_rotate_left(&a, 0);
+    assert_seq_values(&a, (const int[]){1, 2, 3, 4, 5}, 5);
+    seq_rotate_left(&a, 2);
+    assert_seq_values(&a, (const int[]){3, 4, 5, 1, 2}, 5);
+    seq_rotate_left(&a, 5);
+    assert_seq_values(&a, (const int[]){3, 4, 5, 1, 2}, 5);
+    seq_rotate_left(&a, 7);
+    assert_seq_values(&a, (const int[]){5, 1, 2, 3, 4}, 5);
+    assert(seq_build(&a, (const int[]){9}, 1));
+    seq_rotate_left(&a, 3);
+    assert_seq_values(&a, (const int[]){9}, 1);
+    seq_init(&a);
+    seq_rotate_left(&a, 4);
+    assert_seq_values(&a, NULL, 0);
+}
+
+static void test_josephus(void)
+{
+    assert(josephus_survivor(1, 3) == 1);
+    assert(josephus_survivor(5, 1) == 5);
+    assert(josephus_survivor(5, 2) == 3);
+    assert(josephus_survivor(7, 3) == 4);
+    assert(josephus_survivor(10, 2) == 5);
+}
+
+static void test_list_common_and_cycle_entry(void)
+{
+    ListNode shared_tail = {.value = 8};
+    ListNode shared = {.value = 7, .next = &shared_tail};
+    ListNode a_second = {.value = 6, .next = &shared};
+    ListNode a_first = {.value = 5, .next = &a_second};
+    ListNode b_first = {.value = 4, .next = &shared};
+    assert(list_first_common(&a_first, &b_first) == &shared);
+    assert(list_first_common(&b_first, &a_first) == &shared);
+    assert(list_first_common(&a_first, &a_second) == &a_second);
+    assert(list_first_common(&a_first, NULL) == NULL);
+    assert(list_first_common(NULL, NULL) == NULL);
+
+    ListNode lone_a = {.value = 1};
+    ListNode lone_b = {.value = 2};
+    assert(list_first_common(&lone_a, &lone_b) == NULL);
+
+    assert(list_cycle_entry(NULL) == NULL);
+    ListNode fourth = {.value = 4};
+    ListNode third = {.value = 3, .next = &fourth};
+    ListNode second = {.value = 2, .next = &third};
+    ListNode first = {.value = 1, .next = &second};
+    assert(list_cycle_entry(&first) == NULL);
+    fourth.next = &second;
+    assert(list_cycle_entry(&first) == &second);
+    assert(list_cycle_entry(&second) == &second);
+    fourth.next = &fourth;
+    assert(list_cycle_entry(&first) == &fourth);
+    ListNode self = {.value = 1};
+    self.next = &self;
+    assert(list_cycle_entry(&self) == &self);
+    fourth.next = NULL;
+    assert(list_cycle_entry(&first) == NULL);
+}
+
+static void test_static_list(void)
+{
+    StaticList list;
+    static_list_init(&list);
+    assert(list.length == 0 && list.free_head == 1);
+    assert(static_list_find_first(&list, 3) == -1);
+    assert(!static_list_delete_after(&list, 0));
+
+    assert(static_list_insert_after(&list, 0, 4));
+    int four = static_list_find_first(&list, 4);
+    assert(four == 1);
+    assert(static_list_insert_after(&list, 0, 2));
+    assert(static_list_insert_after(&list, four, 7));
+    assert(list.length == 3);
+    assert(static_list_find_first(&list, 2) == 2);
+    assert(static_list_find_first(&list, 7) == 3);
+
+    assert(static_list_delete_after(&list, 0));
+    assert(static_list_find_first(&list, 2) == -1);
+    assert(static_list_find_first(&list, 7) == 3);
+    assert(list.length == 2);
+
+    assert(static_list_insert_after(&list, 0, 9));
+    assert(static_list_find_first(&list, 9) == 2);
+    assert(list.length == 3);
+
+    StaticList full;
+    static_list_init(&full);
+    for (int i = 0; i < STATIC_CAPACITY - 1; ++i)
+    {
+        assert(static_list_insert_after(&full, 0, i));
+    }
+    assert(!static_list_insert_after(&full, 0, 1));
+    assert(full.free_head == 0 && full.length == STATIC_CAPACITY - 1);
+}
+
+static void test_thinking_exercises(void)
+{
+    ListNode sentinel = {0};
+    assert(list_nth_from_end(&sentinel, 1) == NULL);
+    assert(list_nth_from_end(&sentinel, 0) == NULL);
+    assert(list_middle_first(&sentinel) == NULL);
+    list_swap_pairs(&sentinel);
+    list_partition_by_value(&sentinel, 0);
+    assert(sentinel.next == NULL);
+
+    ListNode *nodes[6];
+    assert(list_build_back(&sentinel.next, (const int[]){4, 7, 9, 2}, 4));
+    for (int i = 0; i < 4; ++i)
+    {
+        nodes[i] = list_at(&sentinel, i);
+        assert(nodes[i] != NULL);
+    }
+    assert(list_nth_from_end(&sentinel, 0) == NULL);
+    assert(list_nth_from_end(&sentinel, -2) == NULL);
+    assert(list_nth_from_end(&sentinel, 1) == nodes[3]);
+    assert(list_nth_from_end(&sentinel, 2) == nodes[2]);
+    assert(list_nth_from_end(&sentinel, 4) == nodes[0]);
+    assert(list_nth_from_end(&sentinel, 5) == NULL);
+    assert(list_middle_first(&sentinel) == nodes[1]);
+    list_swap_pairs(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){nodes[1], nodes[0], nodes[3], nodes[2]}, 4);
+    list_swap_pairs(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){nodes[0], nodes[1], nodes[2], nodes[3]}, 4);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){1, 2, 3, 4, 5}, 5));
+    for (int i = 0; i < 5; ++i)
+    {
+        nodes[i] = list_at(&sentinel, i);
+        assert(nodes[i] != NULL);
+    }
+    assert(list_middle_first(&sentinel) == nodes[2]);
+    list_swap_pairs(&sentinel);
+    assert_list_nodes(sentinel.next,
+                      (ListNode *[]){nodes[1], nodes[0], nodes[3], nodes[2], nodes[4]}, 5);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){1, 2}, 2));
+    ListNode *pair_first = sentinel.next;
+    assert(list_middle_first(&sentinel) == pair_first);
+    list_swap_pairs(&sentinel);
+    assert_list_values(sentinel.next, (const int[]){2, 1}, 2);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){7}, 1));
+    ListNode *only = sentinel.next;
+    assert(list_middle_first(&sentinel) == only);
+    assert(list_nth_from_end(&sentinel, 1) == only);
+    assert(list_nth_from_end(&sentinel, 2) == NULL);
+    list_swap_pairs(&sentinel);
+    assert_list_nodes(sentinel.next, (ListNode *[]){only}, 1);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){5, -3, 2, -1, 0, 4}, 6));
+    for (int i = 0; i < 6; ++i)
+    {
+        nodes[i] = list_at(&sentinel, i);
+        assert(nodes[i] != NULL);
+    }
+    list_partition_by_value(&sentinel, 0);
+    assert_list_nodes(sentinel.next,
+                      (ListNode *[]){nodes[1], nodes[3], nodes[0], nodes[2], nodes[4], nodes[5]},
+                      6);
+    assert_list_values(sentinel.next, (const int[]){-3, -1, 5, 2, 0, 4}, 6);
+    list_clear(&sentinel.next);
+
+    assert(list_build_back(&sentinel.next, (const int[]){-1, -2, -3}, 3));
+    list_partition_by_value(&sentinel, 0);
+    assert_list_values(sentinel.next, (const int[]){-1, -2, -3}, 3);
+    list_clear(&sentinel.next);
+    assert(list_build_back(&sentinel.next, (const int[]){1, 2, 3}, 3));
+    list_partition_by_value(&sentinel, 0);
+    assert_list_values(sentinel.next, (const int[]){1, 2, 3}, 3);
+    list_clear(&sentinel.next);
+
+    SeqList list;
+    assert(seq_build(&list, (const int[]){3, 2, 4, 1}, 4));
+    seq_parity_align(&list);
+    assert_seq_values(&list, (const int[]){2, 3, 4, 1}, 4);
+    assert(seq_build(&list, (const int[]){2, 1, 4, 3}, 4));
+    seq_parity_align(&list);
+    assert_seq_values(&list, (const int[]){2, 1, 4, 3}, 4);
+    assert(seq_build(&list, (const int[]){1, 3, 5, 2, 4, 6}, 6));
+    seq_parity_align(&list);
+    for (int i = 0; i < 6; ++i)
+    {
+        assert((list.data[i] % 2 != 0) == (i % 2 != 0));
+    }
+    assert(seq_length(&list) == 6);
+    seq_init(&list);
+    seq_parity_align(&list);
+    assert_seq_values(&list, NULL, 0);
+}
+
 int main(void)
 {
     test_seq_operations();
@@ -384,5 +658,11 @@ int main(void)
     test_list_split_and_cycle();
     test_circular_list_operations();
     test_dlist_operations();
+    test_list_reverse_and_merge();
+    test_seq_merge_intersect_rotate();
+    test_josephus();
+    test_list_common_and_cycle_entry();
+    test_static_list();
+    test_thinking_exercises();
     return 0;
 }
