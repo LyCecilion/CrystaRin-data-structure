@@ -1,0 +1,96 @@
+\documentclass[tikz,border=6pt,multi=tikzpicture]{standalone}
+\usetikzlibrary{arrows.meta,backgrounds,positioning}
+\definecolor{ink}{HTML}{193049}
+\definecolor{muted}{HTML}{456078}
+\definecolor{accent}{HTML}{006C69}
+\tikzset{every picture/.style={font=\sffamily,text=ink,thick,x=1cm,y=1cm,show background rectangle,background rectangle/.style={fill=white,draw=none}},box/.style={draw=ink,fill=blue!4,minimum height=7mm,minimum width=9mm},selected node/.style={box,draw=accent,fill=teal!12},arr/.style={draw=ink,-{Stealth[length=2mm]}},note/.style={font=\footnotesize\sffamily,text=muted}}
+\begin{document}
+% 1: The same logical sequence in two representations.
+\begin{tikzpicture}
+\node[anchor=east] at (-.7,0) {Array};
+\foreach \v/\x in {A/0,B/1,C/2} {
+  \node[box,minimum width=1cm] at (\x,0) {\v};
+  \node[note] at (\x,.55) {\x};
+}
+\node[anchor=east] at (-.7,-1.6) {List};
+\foreach \v/\addr/\x in {A/40/0,B/12/2,C/68/4} {
+  \node[box] (\v) at (\x,-1.6) {\v};
+  \node[note] at (\x,-2.2) {@\addr};
+}
+\draw[arr] (A)--(B); \draw[arr] (B)--(C);
+\node[right=7mm of C,note] (null) {NULL}; \draw[arr] (C)--(null);
+\end{tikzpicture}
+% 2: Call tree versus a single active stack path.
+\begin{tikzpicture}
+\node[selected node] (a) at (0,0) {$f(2)$};
+\node[selected node] (b) at (-2,-1) {$f(1)$}; \node[box] (c) at (2,-1) {$f(1)$};
+\foreach \name/\x/\sty in {d/-3/selected node,e/-1/box,g/1/box,h/3/box} \node[\sty] (\name) at (\x,-2) {$f(0)$};
+\foreach \src/\dst in {a/b,a/c,b/d,b/e,c/g,c/h} \draw[arr] (\src)--(\dst);
+\end{tikzpicture}
+% 3: Move the suffix right, starting with its last element.
+\begin{tikzpicture}
+\foreach \x in {0,...,4} \node[note] at (\x,.85) {\x};
+\foreach \v/\x in {A/0,B/1,C/2,D/3} \node[box,minimum width=1cm] at (\x,0) {\v};
+\node[box,dashed,fill=white,minimum width=1cm] at (4,0) {};
+\foreach \x in {1,2,3} \draw[arr,accent] (\x,-.45)--(\x+1,-1.05);
+\foreach \v/\x in {A/0,B/2,C/3,D/4} \node[box,minimum width=1cm] at (\x,-1.5) {\v};
+\node[selected node,minimum width=1cm] at (1,-1.5) {X};
+\node[anchor=east] at (-.7,0) {Before}; \node[anchor=east] at (-.7,-1.5) {After};
+\end{tikzpicture}
+% 4: The sentinel participates in both rings.
+\begin{tikzpicture}
+\foreach \row/\labeltext in {0/Single,-2.4/Double} {
+  \begin{scope}[yshift=\row cm]
+  \node[anchor=east] at (-1,0) {\labeltext};
+  \node[selected node] (s) at (0,0) {sentinel};
+  \node[box] (a) at (2.4,0) {A}; \node[box] (b) at (4.8,0) {B};
+  \draw[arr] ([yshift=1mm]s.east)--([yshift=1mm]a.west);
+  \draw[arr] ([yshift=1mm]a.east)--([yshift=1mm]b.west);
+  \draw[arr,rounded corners] (b.north)--++(0,.42)-|(s.north);
+  \ifdim\row pt<0pt
+    \draw[arr,accent] ([yshift=-1mm]b.west)--([yshift=-1mm]a.east);
+    \draw[arr,accent] ([yshift=-1mm]a.west)--([yshift=-1mm]s.east);
+    \draw[arr,accent,rounded corners] (s.south)--++(0,-.42)-|(b.south);
+  \else
+    \node[note] (tail) at (4.8,-.92) {tail}; \draw[arr] (tail)--(b);
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+% 5: Edges rather than value swaps implement a reorder.
+\begin{tikzpicture}
+\node[anchor=east] at (-.8,0) {Split}; \node[anchor=east] at (-.8,-1.2) {Reverse}; \node[anchor=east] at (-.8,-2.4) {Weave};
+\foreach \row/\sequence in {0/{1,2,3,4,5},1/{1,2,3,5,4},2/{1,5,2,4,3}} {
+  \foreach \v [count=\i from 0] in \sequence {
+    \pgfmathsetmacro\x{1.35*\i+((\row<2)&&(\i>2))*.6}
+    \ifnum\v>3 \node[selected node] (n\i) at (\x,-1.2*\row) {\v};\else \node[box] (n\i) at (\x,-1.2*\row) {\v};\fi
+    \ifnum\i>0
+      \pgfmathtruncatemacro\prev{\i-1}
+      \ifnum\i=3 \ifnum\row=2 \draw[arr] (n\prev)--(n\i);\fi
+      \else \draw[arr] (n\prev)--(n\i);\fi
+    \fi
+  }
+}
+\end{tikzpicture}
+% 6: Consecutive negative nodes are detached without advancing prev.
+\begin{tikzpicture}
+\node[anchor=east] at (-1,0) {List};
+\node[anchor=east] at (-1,-1.8) {Negative};
+\node[selected node] (s) at (0,0) {sentinel};
+\node[selected node] (ns) at (0,-1.8) {sentinel};
+\node[box] (zero) at (1.9,0) {$0$};
+\node[box] (moving) at (3.7,0) {$-5$};
+\node[box] (three) at (5.5,0) {$3$};
+\node[box] (tail) at (1.9,-1.8) {$-2$};
+\node[right=7mm of three,note] (end) {NULL};
+\node[right=7mm of tail,note] (nend) {NULL};
+\foreach \src/\dst in {s/zero,zero/moving,moving/three,three/end,ns/tail,tail/nend}
+  \draw[arr] (\src)--(\dst);
+\node[note,above=4mm of zero] (prev) {prev};
+\node[note,above=4mm of moving] (nodeptr) {node};
+\node[note,below=4mm of tail] (tailptr) {negative\_tail};
+\foreach \src/\dst in {prev/zero,nodeptr/moving,tailptr/tail}
+  \draw[arr] (\src)--(\dst);
+\draw[arr,accent,dashed,rounded corners] (moving.south)--++(0,-.57)-|(tail.north);
+\end{tikzpicture}
+\end{document}
