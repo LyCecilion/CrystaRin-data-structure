@@ -93,4 +93,26 @@
   \draw[arr] (\src)--(\dst);
 \draw[arr,accent,dashed,rounded corners] (moving.south)--++(0,-.57)-|(tail.north);
 \end{tikzpicture}
+% 7: The unoccupied gap belongs to neither stack.
+\begin{tikzpicture}
+\foreach \i/\v in {0/4,1/7,2/,3/,4/,5/9} {
+  \ifnum\i<2 \node[selected node,minimum width=1cm] at (\i,0) {\v};
+  \else \node[box,minimum width=1cm] at (\i,0) {\v};\fi
+  \node[note] at (\i,.64) {\i};
+}
+\draw[arr,accent] (1,-.67)--(2.4,-.67) node[midway,below,note] {left grows};
+\draw[arr] (5,-.67)--(3.6,-.67) node[midway,below,note] {right grows};
+\end{tikzpicture}
+% 8: Logical queue order follows increasing indices modulo five.
+\begin{tikzpicture}
+\foreach \i/\angle/\v in {0/90/4,1/18/{},2/-54/{},3/-126/7,4/162/9} {
+  \ifnum\i=1 \node[box] (q\i) at (\angle:1.45) {\v};
+  \else\ifnum\i=2 \node[box] (q\i) at (\angle:1.45) {\v};
+  \else \node[selected node] (q\i) at (\angle:1.45) {\v};\fi\fi
+  \node[note] at (\angle:2.12) {[\i]};
+}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/0} \draw[arr] (q\a) to[bend left=12] (q\b);
+\node[note,left=9mm of q3] (front) {front}; \draw[arr] (front)--(q3);
+\node[note,right=10mm of q1,yshift=-5mm] (rear) {rear}; \draw[arr] (rear)--(q1);
+\end{tikzpicture}
 \end{document}

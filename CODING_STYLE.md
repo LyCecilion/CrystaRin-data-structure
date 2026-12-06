@@ -2,7 +2,7 @@
 
 ## 目录与发布
 
-- `notes/01-overview/`：数据结构概述；`notes/02-linear-list/`：线性表。每章独立成文，章节目录按阅读顺序编号。
+- `notes/01-overview/`：数据结构概述；`notes/02-linear-list/`：线性表；`notes/03-stack-queue/`：栈和队列。每章独立成文，章节目录按阅读顺序编号。
 - 正文用中文题名；配图放在同章 `images/` 下，用相对路径引用。发布时复制整章，不需要复制测试或仓库配置。
 - 章节插图共用 `figures/chapters.tex` 的 TikZ 样式。修改源稿后运行 `sh figures/export.sh`，用 pdfLaTeX 和 `pdftocairo` 重新导出 SVG。
 - `tests/` 保存验证程序。在仓库根目录执行 `python3 tests/check.py`，直接检查文章中的 C 代码和本地图片。
