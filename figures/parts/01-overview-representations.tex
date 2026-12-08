@@ -1,0 +1,16 @@
+%out 01-overview/representations
+% 1: The same logical sequence in two representations.
+\begin{tikzpicture}
+\node[anchor=east] at (-.7,0) {Array};
+\foreach \v/\x in {A/0,B/1,C/2} {
+  \node[box,minimum width=1cm] at (\x,0) {\v};
+  \node[note] at (\x,.55) {\x};
+}
+\node[anchor=east] at (-.7,-1.6) {List};
+\foreach \v/\addr/\x in {A/40/0,B/12/2,C/68/4} {
+  \node[box] (\v) at (\x,-1.6) {\v};
+  \node[note] at (\x,-2.2) {@\addr};
+}
+\draw[arr] (A)--(B); \draw[arr] (B)--(C);
+\node[right=7mm of C,note] (null) {NULL}; \draw[arr] (C)--(null);
+\end{tikzpicture}

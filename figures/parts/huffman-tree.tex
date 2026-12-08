@@ -1,0 +1,21 @@
+%out 06-tree/huffman-tree
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+  leaf/.style={selected node,minimum width=11mm,inner xsep=1.2mm}]
+  \node[tnode] (root) at (0,0) {100};
+  \node[leaf] (f) at (-1.3,-1.4) {f:45};
+  \node[tnode] (w55) at (1.3,-1.4) {55};
+  \node[tnode] (w25) at (-.4,-2.8) {25};
+  \node[tnode] (w30) at (3,-2.8) {30};
+  \node[leaf] (c) at (-1.2,-4.2) {c:12};
+  \node[leaf] (d) at (.4,-4.2) {d:13};
+  \node[tnode] (w14) at (2.2,-4.2) {14};
+  \node[leaf] (e) at (3.8,-4.2) {e:16};
+  \node[leaf] (a) at (1.4,-5.6) {a:5};
+  \node[leaf] (b) at (3,-5.6) {b:9};
+  \foreach \parent/\left/\right in {root/f/w55,w55/w25/w30,w25/c/d,w30/w14/e,w14/a/b} {
+    \draw[tedge] (\parent) -- node[note,midway,left,inner sep=2pt] {0} (\left);
+    \draw[tedge] (\parent) -- node[note,midway,right,inner sep=2pt] {1} (\right);
+  }
+\end{tikzpicture}

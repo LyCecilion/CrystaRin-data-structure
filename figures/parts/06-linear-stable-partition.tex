@@ -1,0 +1,22 @@
+%out 02-linear-list/stable-partition
+% 6: Consecutive negative nodes are detached without advancing prev.
+\begin{tikzpicture}
+\node[anchor=east] at (-1,0) {List};
+\node[anchor=east] at (-1,-1.8) {Negative};
+\node[selected node] (s) at (0,0) {sentinel};
+\node[selected node] (ns) at (0,-1.8) {sentinel};
+\node[box] (zero) at (1.9,0) {$0$};
+\node[box] (moving) at (3.7,0) {$-5$};
+\node[box] (three) at (5.5,0) {$3$};
+\node[box] (tail) at (1.9,-1.8) {$-2$};
+\node[right=7mm of three,note] (end) {NULL};
+\node[right=7mm of tail,note] (nend) {NULL};
+\foreach \src/\dst in {s/zero,zero/moving,moving/three,three/end,ns/tail,tail/nend}
+  \draw[arr] (\src)--(\dst);
+\node[note,above=4mm of zero] (prev) {prev};
+\node[note,above=4mm of moving] (nodeptr) {node};
+\node[note,below=4mm of tail] (tailptr) {negative\_tail};
+\foreach \src/\dst in {prev/zero,nodeptr/moving,tailptr/tail}
+  \draw[arr] (\src)--(\dst);
+\draw[arr,accent,dashed,rounded corners] (moving.south)--++(0,-.57)-|(tail.north);
+\end{tikzpicture}

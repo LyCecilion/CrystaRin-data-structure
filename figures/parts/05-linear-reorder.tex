@@ -1,0 +1,16 @@
+%out 02-linear-list/reorder
+% 5: Edges rather than value swaps implement a reorder.
+\begin{tikzpicture}
+\node[anchor=east] at (-.8,0) {Split}; \node[anchor=east] at (-.8,-1.2) {Reverse}; \node[anchor=east] at (-.8,-2.4) {Weave};
+\foreach \row/\sequence in {0/{1,2,3,4,5},1/{1,2,3,5,4},2/{1,5,2,4,3}} {
+  \foreach \v [count=\i from 0] in \sequence {
+    \pgfmathsetmacro\x{1.35*\i+((\row<2)&&(\i>2))*.6}
+    \ifnum\v>3 \node[selected node] (n\i) at (\x,-1.2*\row) {\v};\else \node[box] (n\i) at (\x,-1.2*\row) {\v};\fi
+    \ifnum\i>0
+      \pgfmathtruncatemacro\prev{\i-1}
+      \ifnum\i=3 \ifnum\row=2 \draw[arr] (n\prev)--(n\i);\fi
+      \else \draw[arr] (n\prev)--(n\i);\fi
+    \fi
+  }
+}
+\end{tikzpicture}

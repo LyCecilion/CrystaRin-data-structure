@@ -1,0 +1,37 @@
+%out 06-tree/linked
+\begin{tikzpicture}
+\tikzset{tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+         tedge/.style={draw=ink},
+         cell/.style={box,minimum width=7mm,inner sep=0pt},
+         field/.style={box,font=\footnotesize\sffamily,minimum width=10mm,inner sep=0pt}}
+
+\node at (0,0.85) {binary};
+\node[tnode] (A) at (0,0) {A};
+\node[tnode] (B) at (-1.2,-1.15) {B};
+\node[tnode] (C) at (1.2,-1.15) {C};
+\node[tnode] (D) at (-2.05,-2.3) {D};
+\draw[tedge] (B) -- (A) -- (C) (B) -- (D);
+
+\foreach \id/\x/\y/\leftfield/\rightfield in {
+  A/0/-3.65/{}/{}, B/-1.65/-4.8/{}/{/},
+  C/1.65/-4.8/{/}/{/}, D/-2.8/-5.95/{/}/{/}
+} {
+  \node[cell] (\id-data) at (\x,\y) {\id};
+  \node[cell,anchor=east] (\id-left) at (\id-data.west) {\leftfield};
+  \node[cell,anchor=west] (\id-right) at (\id-data.east) {\rightfield};
+}
+\node[note,anchor=south] at (A-left.north) {lchild};
+\node[note,anchor=south] at (A-data.north) {data};
+\node[note,anchor=south] at (A-right.north) {rchild};
+\foreach \source/\target in {A-left/B-data,A-right/C-data,B-left/D-data} {
+  \fill[ink] (\source.center) circle (0.65pt);
+  \draw[arr] (\source.center) -- (\target.north);
+}
+
+\draw[muted!35] (3.1,1.0) -- (3.1,-6.3);
+\node at (5.7,0.85) {ternary};
+\foreach \label [count=\i from 0] in {lchild,data,rchild,parent} {
+  \node[field] at ({4.2+\i},-3.65) {\label};
+}
+\node[note] at (5.7,-4.32) {One additional parent field};
+\end{tikzpicture}

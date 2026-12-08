@@ -1,0 +1,30 @@
+%out 06-tree/full-complete
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+]
+  \foreach \offset/\title in {0/full,5/complete,10/not complete} {
+    \begin{scope}[xshift=\offset cm]
+      \node[note] at (0,0.73) {\title};
+      \node[tnode] (n1) at (0,0) {1};
+      \node[tnode] (n2) at (-1.2,-1.4) {2};
+      \node[tnode] (n3) at (1.2,-1.4) {3};
+      \draw[tedge] (n1) -- (n2) (n1) -- (n3);
+      \ifnum\offset=10
+        \node[tnode,dashed,draw=muted,fill=white] (gap) at (-1.8,-2.8) {};
+        \node[tnode] (n4) at (-0.6,-2.8) {4};
+        \draw[tedge,dashed,draw=muted] (n2) -- (gap);
+        \draw[tedge] (n2) -- (n4);
+      \else
+        \node[tnode] (n4) at (-1.8,-2.8) {4};
+        \node[tnode] (n5) at (-0.6,-2.8) {5};
+        \draw[tedge] (n2) -- (n4) (n2) -- (n5);
+        \ifnum\offset=0
+          \node[tnode] (n6) at (0.6,-2.8) {6};
+          \node[tnode] (n7) at (1.8,-2.8) {7};
+          \draw[tedge] (n3) -- (n6) (n3) -- (n7);
+        \fi
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}

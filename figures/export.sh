@@ -1,16 +1,25 @@
 #!/bin/sh
-# Each standalone TikZ picture is one tightly cropped PDF page.
+# Assemble chapters.tex from the shared preamble plus every parts/*.tex listed
+# in parts-order.txt. Each part is one tightly cropped PDF page. A part whose
+# first line is '%out chapter/name' is exported to notes/chapter/images/name.svg.
 set -eu
 cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$work" chapters.tex
+{
+    cat preamble.tex
+    echo '\begin{document}'
+    for part in $(cat parts-order.txt); do cat "parts/$part.tex"; done
+    echo '\end{document}'
+} > "$work/chapters.tex"
+pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$work" "$work/chapters.tex" >/dev/null
 page=0
-for image in 01-overview/representations 01-overview/recursion \
-             02-linear-list/array-insert 02-linear-list/rings 02-linear-list/reorder \
-             02-linear-list/stable-partition 03-stack-queue/shared-stack \
-             03-stack-queue/ring-queue; do
+for part in $(cat parts-order.txt); do
     page=$((page + 1))
+    out=$(sed -n 's/^%out //p' "parts/$part.tex" | head -1)
+    [ -n "$out" ] || continue
     pdftocairo -svg -f "$page" -l "$page" "$work/chapters.pdf" "$work/image.svg"
-    mv "$work/image.svg" "../notes/${image%/*}/images/${image#*/}.svg"
+    mkdir -p "../notes/${out%/*}/images"
+    mv "$work/image.svg" "../notes/${out%/*}/images/${out#*/}.svg"
 done
+echo "exported"

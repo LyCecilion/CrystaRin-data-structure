@@ -1,0 +1,27 @@
+%out 06-tree/dfs-orders
+\begin{tikzpicture}
+\tikzset{tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6mm,inner sep=0.5mm},
+         tedge/.style={draw=ink}}
+
+\foreach \title/\order/\mark/\dx/\dy [count=\panel from 0] in {
+  pre-order/ABCDEFGHK/west/-0.9/0,
+  in-order/BDCAEHGKF/south/0/-0.9,
+  post-order/DCBHKGFEA/east/0.9/0
+} {
+  \begin{scope}[xshift=\panel*5.05cm,x=0.73cm,y=0.78cm]
+    \node at (0.45,0.95) {\title};
+    \foreach \id/\x/\y in {
+      A/0/0,B/-2.2/-1.4,E/2.2/-1.4,C/-1.4/-2.8,F/3/-2.8,
+      D/-2.2/-4.2,G/2.2/-4.2,H/1.5/-5.6,K/3.1/-5.6
+    } {
+      \node[tnode] (\id) at (\x,\y) {\id};
+    }
+    \draw[tedge] (D) -- (C) -- (B) -- (A) -- (E) -- (F) -- (G) -- (H)
+                 (G) -- (K);
+    \foreach \id in {A,B,C,D,E,F,G,H,K} {
+      \fill[accent] ([xshift=\dx mm,yshift=\dy mm]\id.\mark) circle (0.6pt);
+    }
+    \node[note,font=\footnotesize\ttfamily] at (0.45,-6.75) {\order};
+  \end{scope}
+}
+\end{tikzpicture}

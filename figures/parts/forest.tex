@@ -1,0 +1,29 @@
+%out 06-tree/forest
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tsel/.style={tnode,draw=accent,fill=teal!12},
+  tedge/.style={draw=ink}]
+  \node[note] at (1.65,.72) {forest};
+  \node[tsel] (fA) at (0,0) {A};
+  \node[tnode] (fB) at (-.65,-1.4) {B};
+  \node[tnode] (fC) at (.65,-1.4) {C};
+  \node[tsel] (fD) at (2.5,0) {D};
+  \node[tnode] (fE) at (1.95,-1.4) {E};
+  \node[tsel] (fF) at (3.95,0) {F};
+  \draw[tedge] (fB) -- (fA) -- (fC) (fD) -- (fE);
+
+  \draw[arr] (4.65,-.7) -- (5.85,-.7);
+
+  \begin{scope}[xshift=8cm]
+    \node[note] at (0,.72) {binary tree};
+    \node[tsel] (bA) at (0,0) {A};
+    \node[tnode] (bB) at (-1.6,-1.4) {B};
+    \node[tnode] (bC) at (-.7,-2.8) {C};
+    \node[tsel] (bD) at (1.2,-1.4) {D};
+    \node[tnode] (bE) at (.55,-2.8) {E};
+    \node[tsel] (bF) at (2.4,-2.8) {F};
+    \draw[tedge] (bA) -- (bB) -- (bC) (bD) -- (bE);
+    \draw[accent] (bA) -- (bD) -- (bF);
+  \end{scope}
+  \node[note] at (5,-3.55) {roots become right-chain};
+\end{tikzpicture}

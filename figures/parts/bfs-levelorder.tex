@@ -1,0 +1,22 @@
+%out 06-tree/levelorder
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+  cell/.style={box,minimum width=10mm,anchor=west}]
+  \begin{scope}[x=8mm,y=8mm]
+    \foreach \letter/\index/\x/\y in {
+      A/1/0/0,B/2/-2.2/-1.4,E/3/2.2/-1.4,C/4/-1.4/-2.8,
+      F/5/3/-2.8,D/6/-2.2/-4.2,G/7/2.2/-4.2,H/8/1.5/-5.6,K/9/3.1/-5.6} {
+      \node[tnode] (\letter) at (\x,\y) {\letter};
+      \node[note,anchor=west,inner sep=1pt] at (\letter.east) {\index};
+    }
+    \foreach \parent/\child in {A/B,A/E,B/C,E/F,C/D,F/G,G/H,G/K}
+      \draw[tedge] (\parent) -- (\child);
+  \end{scope}
+
+  \foreach \letter [count=\index] in {A,B,E,C,F,D,G,H,K}
+    \node[cell] at ({\index-5.5},-5.75) {\letter};
+  \node[note] at (-4,-5.15) {front};
+  \node[note] at (4,-5.15) {rear};
+  \node[note] at (0,-6.45) {enqueue order across the traversal};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+%out 03-stack-queue/ring-queue
+% 8: Logical queue order follows increasing indices modulo five.
+\begin{tikzpicture}
+\foreach \i/\angle/\v in {0/90/4,1/18/{},2/-54/{},3/-126/7,4/162/9} {
+  \ifnum\i=1 \node[box] (q\i) at (\angle:1.45) {\v};
+  \else\ifnum\i=2 \node[box] (q\i) at (\angle:1.45) {\v};
+  \else \node[selected node] (q\i) at (\angle:1.45) {\v};\fi\fi
+  \node[note] at (\angle:2.12) {[\i]};
+}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/0} \draw[arr] (q\a) to[bend left=12] (q\b);
+\node[note,left=9mm of q3] (front) {front}; \draw[arr] (front)--(q3);
+\node[note,right=10mm of q1,yshift=-5mm] (rear) {rear}; \draw[arr] (rear)--(q1);
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+%out 06-tree/seq-general
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+  vacant/.style={dashed,draw=muted,fill=white,text=muted},
+  vacant node/.style={tnode,vacant},
+  vacant cell/.style={box,vacant,fill=black!4},
+]
+  \node[note] at (0.65,0.73) {(a) Original tree};
+  \node[tnode] (A) at (0,0) {A};
+  \node[tnode] (B) at (0.65,-1.4) {B};
+  \node[tnode] (C) at (1.3,-2.8) {C};
+  \draw[tedge] (A) -- (B) -- (C);
+
+  \node[note] at (3.95,0.73) {(b) With placeholders};
+  \foreach \i/\value/\x/\y/\style in {
+    1/A/3.95/0/tnode,2/@/2.75/-1.4/vacant node,3/B/5.15/-1.4/tnode,
+    4/@/2.15/-2.8/vacant node,5/@/3.35/-2.8/vacant node,
+    6/@/4.55/-2.8/vacant node,7/C/5.75/-2.8/tnode} {
+    \node[\style] (n\i) at (\x,\y) {\value};
+  }
+  \draw[tedge] (n1) -- (n3) -- (n7);
+  \draw[tedge,dashed,draw=muted] (n1) -- (n2) (n2) -- (n4) (n2) -- (n5) (n3) -- (n6);
+
+  \node[note] at (10.575,0.73) {(c) Array};
+  \foreach \i/\value/\style in {0/--/box,1/A/box,2/@/vacant cell,3/B/box,
+                               4/@/vacant cell,5/@/vacant cell,6/@/vacant cell,7/C/box} {
+    \node[\style,minimum width=1cm] (cell\i) at ({6.9+1.05*\i},-1.4) {\value};
+    \node[note,above=1mm of cell\i,inner sep=0pt] {\i};
+  }
+  \node[note] at (10.575,-2.14) {4 of 7 slots wasted};
+\end{tikzpicture}

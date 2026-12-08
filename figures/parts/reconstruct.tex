@@ -1,0 +1,32 @@
+%out 06-tree/reconstruct
+\begin{tikzpicture}
+\tikzset{tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+         tsel/.style={tnode,draw=accent,fill=teal!12},
+         tedge/.style={draw=ink}}
+
+\node[note,anchor=east] at (-2.73,0) {pre:};
+\node[note,anchor=east] at (-2.73,-0.95) {in:};
+\foreach \x/\letter/\style in {
+  -2.1/A/selected node,-0.9/B/box,0/D/box,1.2/C/box,2.1/E/box%
+} {
+  \node[\style] at (\x,0) {\letter};
+}
+\foreach \x/\letter/\style in {
+  -2.1/B/box,-1.2/D/box,0/A/selected node,1.2/E/box,2.1/C/box%
+} {
+  \node[\style] at (\x,-0.95) {\letter};
+}
+\draw[muted,dashed] (-0.6,-0.48) -- (-0.6,-1.43)
+                    (0.6,-0.48) -- (0.6,-1.43);
+
+\draw[muted,dashed,rounded corners] (-2.9,-3.03) rectangle (-0.3,-5.93);
+\draw[muted,dashed,rounded corners] (0.3,-3.03) rectangle (2.9,-5.93);
+\node[tsel] (A) at (0,-2.15) {A};
+\node[tnode] (B) at (-1.95,-3.55) {B};
+\node[tnode] (C) at (1.95,-3.55) {C};
+\node[tnode] (D) at (-1.25,-4.95) {D};
+\node[tnode] (E) at (1.25,-4.95) {E};
+\draw[tedge] (D) -- (B) -- (A) -- (C) -- (E);
+\node[note] at (-1.6,-5.58) {pre: BD / in: BD};
+\node[note] at (1.6,-5.58) {pre: CE / in: EC};
+\end{tikzpicture}

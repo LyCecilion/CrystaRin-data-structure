@@ -1,0 +1,21 @@
+%out 02-linear-list/rings
+% 4: The sentinel participates in both rings.
+\begin{tikzpicture}
+\foreach \row/\labeltext in {0/Single,-2.4/Double} {
+  \begin{scope}[yshift=\row cm]
+  \node[anchor=east] at (-1,0) {\labeltext};
+  \node[selected node] (s) at (0,0) {sentinel};
+  \node[box] (a) at (2.4,0) {A}; \node[box] (b) at (4.8,0) {B};
+  \draw[arr] ([yshift=1mm]s.east)--([yshift=1mm]a.west);
+  \draw[arr] ([yshift=1mm]a.east)--([yshift=1mm]b.west);
+  \draw[arr,rounded corners] (b.north)--++(0,.42)-|(s.north);
+  \ifdim\row pt<0pt
+    \draw[arr,accent] ([yshift=-1mm]b.west)--([yshift=-1mm]a.east);
+    \draw[arr,accent] ([yshift=-1mm]a.west)--([yshift=-1mm]s.east);
+    \draw[arr,accent,rounded corners] (s.south)--++(0,-.42)-|(b.south);
+  \else
+    \node[note] (tail) at (4.8,-.92) {tail}; \draw[arr] (tail)--(b);
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}

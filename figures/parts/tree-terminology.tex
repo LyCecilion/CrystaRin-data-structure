@@ -1,0 +1,27 @@
+%out 06-tree/terminology
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+]
+  \foreach \level [evaluate=\level as \y using -1.4*(\level-1)] in {1,2,3,4} {
+    \draw[thin,densely dashed,black!20] (-2.82,\y) -- (2.95,\y);
+    \node[note,anchor=west] at (3.05,\y) {level \level};
+  }
+  \foreach \name/\x/\y in {A/0/0,B/-1.65/-1.4,C/0/-1.4,D/1.65/-1.4,
+                           E/-2.3/-2.8,F/-1/-2.8,G/1.65/-2.8,H/1.65/-4.2} {
+    \node[tnode] (\name) at (\x,\y) {\name};
+  }
+  \foreach \parent/\child in {A/B,A/C,A/D,B/E,B/F,D/G,G/H} {
+    \draw[tedge] (\parent) -- (\child);
+  }
+
+  \node[note,anchor=west] (root) at (0.9,0.48) {root};
+  \draw[arr,thin,draw=muted] (root.west) -- (A.north east);
+  \node[note,anchor=west] (leaf) at (0.48,-2.05) {leaf};
+  \draw[arr,thin,draw=muted] (leaf.west) -- (C.south east);
+  \node[note,anchor=east] (edge) at (-1.53,-0.32) {edge (branch)};
+  \draw[arr,thin,draw=muted] (edge.east) to[bend left=15] (-0.82,-0.70);
+  \node[note,anchor=south] at (-2.0,-1.4) [xshift=-9mm] {parent of $E,F$};
+  \node[note,anchor=west] at (2.0,-1.13) {$\deg(D)=1$};
+  \node[note] at (0,-4.92) {depth $=4$};
+\end{tikzpicture}

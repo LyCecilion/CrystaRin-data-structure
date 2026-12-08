@@ -1,0 +1,40 @@
+%out 06-tree/representations
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tedge/.style={draw=ink},
+  region/.style={draw=ink,fill=blue!4},
+  entry/.style={anchor=west,inner sep=1pt},
+]
+  \node[note] at (0,0.65) {(a) Tree};
+  \foreach \name/\x/\y in {A/0/0,B/-1.65/-1.4,C/0/-1.4,D/1.65/-1.4,
+                           E/-2.3/-2.8,F/-1/-2.8,G/1.65/-2.8,H/1.65/-4.2} {
+    \node[tnode] (\name) at (\x,\y) {\name};
+  }
+  \foreach \parent/\child in {A/B,A/C,A/D,B/E,B/F,D/G,G/H} {
+    \draw[tedge] (\parent) -- (\child);
+  }
+
+  \node[note] at (5.6,0.65) {(b) Nested circles};
+  \begin{scope}[xshift=5.6cm,yshift=-2.05cm]
+    \draw[region] (0,0) circle[radius=2];
+    \draw[region,fill=teal!10] (-0.88,0.15) circle[radius=0.92];
+    \draw[region] (-1.29,-0.02) circle[radius=0.30];
+    \draw[region] (-0.47,-0.02) circle[radius=0.30];
+    \draw[region,fill=teal!10] (0,-1.2) circle[radius=0.33];
+    \draw[region,fill=teal!10] (0.84,-0.12) circle[radius=0.68];
+    \draw[region] (0.84,-0.27) circle[radius=0.45];
+    \draw[region,fill=teal!10] (0.84,-0.41) circle[radius=0.24];
+    \foreach \name/\x/\y in {A/0/1.56,B/-0.88/0.61,C/0/-1.2,D/0.84/0.37,
+                             E/-1.29/-0.02,F/-0.47/-0.02,G/0.84/0.04,H/0.84/-0.41} {
+      \node[font=\small,inner sep=0pt] at (\x,\y) {\name};
+    }
+  \end{scope}
+
+  \node[note] at (0,-5.15) {(c) Indented list};
+  \foreach \name/\depth [count=\row from 0] in {A/0,B/1,E/2,F/2,C/1,D/1,G/2,H/3} {
+    \node[entry] at ({-0.82+0.44*\depth},{-5.59-0.36*\row}) {\name};
+  }
+
+  \node[note] at (5.6,-5.15) {(d) Parenthesized form};
+  \node[font=\ttfamily] at (5.6,-5.59) {A(B(E,F),C,D(G(H)))};
+\end{tikzpicture}

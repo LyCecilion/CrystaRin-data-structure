@@ -1,0 +1,8 @@
+%out 01-overview/recursion
+% 2: Call tree versus a single active stack path.
+\begin{tikzpicture}
+\node[selected node] (a) at (0,0) {$f(2)$};
+\node[selected node] (b) at (-2,-1) {$f(1)$}; \node[box] (c) at (2,-1) {$f(1)$};
+\foreach \name/\x/\sty in {d/-3/selected node,e/-1/box,g/1/box,h/3/box} \node[\sty] (\name) at (\x,-2) {$f(0)$};
+\foreach \src/\dst in {a/b,a/c,b/d,b/e,c/g,c/h} \draw[arr] (\src)--(\dst);
+\end{tikzpicture}

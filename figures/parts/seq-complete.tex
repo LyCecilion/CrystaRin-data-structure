@@ -1,0 +1,23 @@
+%out 06-tree/seq-complete
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.5mm},
+  tsel/.style={tnode,draw=accent,fill=teal!12},
+  tedge/.style={draw=ink},
+]
+  \foreach \index/\value/\x/\y/\style in {
+    1/A/0/0/tnode,2/B/-1.4/-1.4/tsel,3/C/1.4/-1.4/tnode,
+    4/D/-2.2/-2.8/tsel,5/E/-0.6/-2.8/tsel,6/F/0.6/-2.8/tnode} {
+    \node[\style] (n\index) at (\x,\y) {\index};
+    \node[note,right=1mm of n\index,inner sep=0pt] {\value};
+  }
+  \draw[tedge] (n1) -- (n2) (n1) -- (n3) (n3) -- (n6);
+  \draw[draw=accent,very thick] (n2) -- node[note,above left,inner sep=1pt] {$2i$} (n4);
+  \draw[draw=accent,very thick] (n2) -- node[note,above right,inner sep=1pt] {$2i+1$} (n5);
+
+  \foreach \index/\value/\style in {0/--/box,1/A/box,2/B/selected node,3/C/box,
+                                       4/D/selected node,5/E/selected node,6/F/box} {
+    \node[\style,minimum width=1cm] (cell\index) at ({\index-3},-4.2) {\value};
+    \node[note,above=1mm of cell\index,inner sep=0pt] {\index};
+  }
+  \node[note] at (0,-4.93) {Node number = array index};
+\end{tikzpicture}

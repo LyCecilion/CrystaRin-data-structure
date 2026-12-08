@@ -1,0 +1,11 @@
+%out 03-stack-queue/shared-stack
+% 7: The unoccupied gap belongs to neither stack.
+\begin{tikzpicture}
+\foreach \i/\v in {0/4,1/7,2/,3/,4/,5/9} {
+  \ifnum\i<2 \node[selected node,minimum width=1cm] at (\i,0) {\v};
+  \else \node[box,minimum width=1cm] at (\i,0) {\v};\fi
+  \node[note] at (\i,.64) {\i};
+}
+\draw[arr,accent] (1,-.67)--(2.4,-.67) node[midway,below,note] {left grows};
+\draw[arr] (5,-.67)--(3.6,-.67) node[midway,below,note] {right grows};
+\end{tikzpicture}

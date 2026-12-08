@@ -1,0 +1,11 @@
+%out 02-linear-list/array-insert
+% 3: Move the suffix right, starting with its last element.
+\begin{tikzpicture}
+\foreach \x in {0,...,4} \node[note] at (\x,.85) {\x};
+\foreach \v/\x in {A/0,B/1,C/2,D/3} \node[box,minimum width=1cm] at (\x,0) {\v};
+\node[box,dashed,fill=white,minimum width=1cm] at (4,0) {};
+\foreach \x in {1,2,3} \draw[arr,accent] (\x,-.45)--(\x+1,-1.05);
+\foreach \v/\x in {A/0,B/2,C/3,D/4} \node[box,minimum width=1cm] at (\x,-1.5) {\v};
+\node[selected node,minimum width=1cm] at (1,-1.5) {X};
+\node[anchor=east] at (-.7,0) {Before}; \node[anchor=east] at (-.7,-1.5) {After};
+\end{tikzpicture}
