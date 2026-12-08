@@ -2,9 +2,9 @@
 
 ## 目录与发布
 
-- `notes/01-overview/`：数据结构概述；`notes/02-linear-list/`：线性表；`notes/03-stack-queue/`：栈和队列；`notes/06-tree/`：树和二叉树。每章独立成文，目录编号与课程章节一致。
+- `notes/01-overview/`：数据结构概述；`notes/02-linear-list/`：线性表；`notes/03-stack-queue/`：栈和队列；`notes/06-tree/`：树和二叉树；`notes/07-graph/`：图。每章独立成文，目录编号与课程章节一致。
 - 正文用中文题名；配图放在同章 `images/` 下，用相对路径引用。发布时复制整章，不需要复制测试或仓库配置。
-- 章节插图共用 `figures/chapters.tex` 的 TikZ 样式。修改源稿后运行 `sh figures/export.sh`，用 pdfLaTeX 和 `pdftocairo` 重新导出 SVG。
+- 章节插图以 `figures/parts/` 下的 TikZ 源稿为准，共用 `figures/preamble.tex` 的样式，并在 `figures/parts-order.txt` 注册。修改源稿后运行 `sh figures/export.sh`，用 pdfLaTeX 和 `pdftocairo` 重新导出 SVG。
 - `tests/` 保存验证程序。在仓库根目录执行 `python3 tests/check.py`，直接检查文章中的 C 代码和本地图片。
 
 ## 术语与接口

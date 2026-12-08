@@ -1,0 +1,10 @@
+%out 07-graph/graph-dag-topological
+\begin{tikzpicture}
+\tikzset{vertex/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=1mm}}
+\foreach \id/\x/\y in {a/0/1,b/0/-1,c/2/2,g/2/0,h/2/-2,d/4/1,f/4/-1,e/6/0}
+  \node[vertex] (\id) at (\x,\y) {$\id$};
+\foreach \id in {a,b}
+  \node[circle,draw=accent,inner sep=0pt,minimum size=8.5mm] at (\id) {};
+\foreach \src/\dst in {a/c,a/g,b/g,b/h,c/d,d/e,d/g,g/f,h/f,f/e}
+  \draw[arr] (\src) -- (\dst);
+\end{tikzpicture}

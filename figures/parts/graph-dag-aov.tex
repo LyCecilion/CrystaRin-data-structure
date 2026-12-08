@@ -1,0 +1,24 @@
+%out 07-graph/graph-dag-aov
+\begin{tikzpicture}
+\tikzset{vertex/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=1mm},
+         cycle/.style={arr,accent,very thick}}
+\foreach \offset/\labeltext in {0/DAG,5.0/Directed cycle} {
+  \begin{scope}[xshift=\offset cm]
+    \node[note] at (1.7,1.55) {\labeltext};
+    \node[vertex] (A) at (0,0) {$A$};
+    \node[vertex] (B) at (1.7,.85) {$B$};
+    \node[vertex] (C) at (1.7,-.85) {$C$};
+    \node[vertex] (D) at (3.4,0) {$D$};
+    \draw[arr] (A) -- (B);
+    \draw[arr] (A) -- (C);
+    \ifdim\offset pt=0pt
+      \draw[arr] (B) -- (D);
+      \draw[arr] (C) -- (D);
+    \else
+      \draw[cycle] (B) -- (C);
+      \draw[cycle] (C) -- (D);
+      \draw[cycle] (D) -- (B);
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}

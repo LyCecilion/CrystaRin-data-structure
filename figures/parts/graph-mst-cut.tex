@@ -1,0 +1,29 @@
+%out 07-graph/graph-mst-cut
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0pt},
+  edge/.style={draw=muted},
+  weight/.style={note,fill=white,inner sep=1pt},
+  chosen/.style={draw=accent,very thick}
+]
+\foreach \shift/\stage in {0/{T+e},5/{T+e-f}} {
+  \begin{scope}[xshift=\shift cm]
+    \node at (0,2.1) {$\stage$};
+    \node[note] at (-1.35,1.65) {$S$};
+    \node[note] at (1.35,1.65) {$V\setminus S$};
+    \draw[muted!65,dashed] (0,-1.1) -- (0,1.85);
+    \node[vertex] (a) at (-1.35,-.65) {$A$};
+    \node[vertex] (b) at (-1.35,.85) {$B$};
+    \node[vertex] (c) at (1.35,.85) {$C$};
+    \node[vertex] (d) at (1.35,-.65) {$D$};
+    \draw[edge] (a) -- node[weight,left] {$1$} (b);
+    \draw[edge] (c) -- node[weight,right] {$2$} (d);
+    \draw[chosen] (a) -- node[weight,below] {$e:4$} (d);
+    \ifnum\shift=0\relax
+      \draw[edge] (b) -- node[weight,above] {$f:4$} (c);
+      \node[note] at (0,-1.45) {$A-B-C-D-A$};
+    \else
+      \node[note] at (0,-1.45) {$B-A-D-C$};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}

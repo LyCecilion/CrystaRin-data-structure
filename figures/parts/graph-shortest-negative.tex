@@ -1,0 +1,14 @@
+%out 07-graph/graph-shortest-negative
+\begin{tikzpicture}
+\tikzset{vertex/.style={box,circle,minimum size=7mm,inner sep=0pt}}
+\node[vertex] (a) at (0,0) {$A$};
+\node[vertex] (b) at (2.4,1.05) {$B$};
+\node[vertex] (c) at (4.8,0) {$C$};
+\node[vertex] (d) at (2.4,-1.2) {$D$};
+\draw[arr] (a.north east) .. controls (1.05,2.35) and (3.75,2.35)
+  .. node[note,above] {$5$} (c.north west);
+\draw[arr] (a) -- node[note,below right] {$2$} (b);
+\draw[arr] (a) -- node[note,below left] {$8$} (d);
+\draw[arr] (b) -- node[note,above right] {$2$} (c);
+\draw[arr,draw=accent] (d) -- node[note,right] {$-7$} (b);
+\end{tikzpicture}

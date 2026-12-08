@@ -1,0 +1,18 @@
+%out 07-graph/spanning-search
+% Part 2, p.44: one graph, two search trees, same start.
+\begin{tikzpicture}[vertex/.style={box,circle,minimum size=7mm,inner sep=0pt},root/.style={vertex,draw=accent,fill=teal!12}]
+\newcommand{\spanningpanel}[3]{%
+  \begin{scope}[xshift=#1cm]
+  \node[root] (A) at (.2,1.7) {A};
+  \node[vertex] (B) at (0,.35) {B};
+  \node[vertex] (C) at (.6,-.9) {C};
+  \node[vertex] (D) at (2.3,1.7) {D};
+  \node[vertex] (E) at (1.65,.35) {E};
+  \foreach \u/\v in {#3} \draw[ink] (\u)--(\v);
+  \node[note] at (1.15,-1.65) {#2};
+  \end{scope}
+}
+\spanningpanel{0}{Graph}{A/B,A/D,A/E,B/C,B/E}
+\spanningpanel{3.9}{DFS tree}{A/B,A/D,B/C,B/E}
+\spanningpanel{7.8}{BFS tree}{A/B,A/D,A/E,B/C}
+\end{tikzpicture}

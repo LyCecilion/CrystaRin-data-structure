@@ -1,0 +1,49 @@
+%out 07-graph/graph-crosslist
+% Chapter 7, part 2, PDF p. 2: vertex heads and crossing arc links.
+\begin{tikzpicture}[
+  head field/.style={box,minimum width=11mm,minimum height=6mm,inner sep=0pt},
+  arc field/.style={box,minimum width=7.2mm,minimum height=6mm,inner sep=0pt},
+  io/.style={note,font=\scriptsize\ttfamily},
+  outgoing/.style={arr},
+  incoming/.style={arr,draw=accent,densely dashed},
+  bridge/.style={preaction={draw=white,solid,line width=3pt,-}}
+]
+\node[note] at (0.4,0.83) {$v$};
+\node[io] at (1.5,0.83) {firstin};
+\node[io] at (2.6,0.83) {firstout};
+\foreach \id/\in/\out in {0/{}/{},1/{}/{},2/{}/{},3/{-1}/{-1}} {
+  \node[head field] at (0.4,-1.75*\id) {\id};
+  \node[head field] (in\id) at (1.5,-1.75*\id) {\texttt{\in}};
+  \node[head field] (out\id) at (2.6,-1.75*\id) {\texttt{\out}};
+}
+\foreach \id/\x/\y/\tail/\head/\hlink/\tlink in {
+  0/4/0/0/1/{}/{},1/8.3/0/0/2/{-1}/{-1},
+  2/4/-3.5/2/1/{-1}/{-1},3/4/-1.75/1/0/{-1}/{-1}
+} {
+  \node[arc field] (a\id-tail) at (\x+0.36,\y) {\tail};
+  \node[arc field] (a\id-head) at (\x+1.08,\y) {\head};
+  \node[arc field] (a\id-hlink) at (\x+1.8,\y) {\texttt{\hlink}};
+  \node[arc field] (a\id-tlink) at (\x+2.52,\y) {\texttt{\tlink}};
+  \node[note,anchor=south] at (\x+1.44,\y+0.36) {$a_{\id}$};
+}
+\foreach \label/\x in {tail/4.36,head/5.08,hlink/5.8,tlink/6.52} {
+  \node[io] at (\x,1.15) {\label};
+}
+
+\draw[outgoing] (out0.east) -- (a0-tail.west);
+\draw[outgoing] (out1.east) -- (a3-tail.west);
+\draw[outgoing] (out2.east) -- (a2-tail.west);
+\draw[outgoing] (a0-tlink.east) -- (a1-tail.west);
+
+\draw[incoming] (in0.south) -- ++(0,-0.39) -| (a3-head.north);
+\draw[incoming,bridge] (in1.north) -- ++(0,0.35) -| (a0-tail.south);
+\draw[incoming] (a0-hlink.south) -- ++(0,-0.52) -- (7.35,-0.82)
+  |- (5.08,-4.15) -- (a2-head.south);
+\draw[incoming,bridge] (in2.north) -- (1.5,-2.18) -- (11.55,-2.18)
+  |- (9.38,-0.65) -- (a1-head.south);
+
+\draw[outgoing] (4,-5.14) -- ++(0.55,0) node[note,right] {Outgoing links};
+\draw[incoming] (4,-5.65) -- ++(0.55,0) node[note,right] {Incoming links};
+\node[note,anchor=west] at (8,-5.14) {One record per arc};
+\node[note,anchor=west] at (8,-5.65) {\texttt{-1}: no link};
+\end{tikzpicture}

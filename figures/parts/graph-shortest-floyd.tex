@@ -1,0 +1,12 @@
+%out 07-graph/graph-shortest-floyd
+\begin{tikzpicture}
+\tikzset{vertex/.style={box,circle,minimum size=7mm,inner sep=0pt}}
+\node[vertex] (a) at (0,0) {$a$};
+\node[vertex] (b) at (3.5,0) {$b$};
+\node[vertex] (c) at (1.75,-2.2) {$c$};
+\draw[arr] (a) to[bend right=18] node[note,below] {$4$} (b);
+\draw[arr] (b) to[bend right=18] node[note,above] {$6$} (a);
+\draw[arr] (a) to[bend left=16] node[note,above right] {$11$} (c);
+\draw[arr] (b) -- node[note,below right] {$2$} (c);
+\draw[arr] (c) to[bend left=16] node[note,below left] {$3$} (a);
+\end{tikzpicture}

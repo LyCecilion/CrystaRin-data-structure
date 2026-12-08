@@ -1,0 +1,68 @@
+%out 07-graph/graph-storage
+% Chapter 7, part 1, PDF pp. 26 (matrix view) and 41 (list and paired incidences).
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=blue!4,minimum size=6mm,inner sep=0pt},
+  hit/.style={draw=accent,fill=teal!12},
+  cell/.style={box,minimum height=5.5mm,minimum width=5.5mm,inner sep=0pt},
+  chain/.style={arr,thin}
+]
+\node at (1.1,1.25) {Graph};
+\foreach \id/\x/\y in {0/1.1/-0.35,1/0/-1.46,2/2.2/-1.46,3/1.1/-2.57,4/1.1/-3.68,5/2.2/-3.68} {
+  \node[vertex] (v\id) at (\x,\y) {\id};
+}
+\draw[ink] (v0) -- (v2) -- (v3) -- (v1) (v3) -- (v4);
+\draw[accent,very thick] (v0) -- (v1);
+
+\begin{scope}[shift={(3.85,0)},x=0.60cm,y=0.60cm]
+  \node at (2.5,2.083) {Adjacency matrix};
+  \fill[teal!12] (0.5,-0.5) rectangle +(1,1);
+  \fill[teal!12] (-0.5,-1.5) rectangle +(1,1);
+  \foreach \row/\a/\b/\c/\d/\e/\f in {
+    0/0/1/1/0/0/0,1/1/0/0/1/0/0,2/1/0/0/1/0/0,
+    3/0/1/1/0/1/0,4/0/0/0/1/0/0,5/0/0/0/0/0/0
+  } {
+    \node[note] at (-1,-\row) {\row};
+    \node[note] at (\row,1) {\row};
+    \foreach \entry [count=\col from 0] in {\a,\b,\c,\d,\e,\f} {
+      \node at (\col,-\row) {\ifnum\entry=1\relax $1$\else $\infty$\fi};
+    }
+  }
+  \begin{scope}[shift={(-0.5,-5.5)}]
+    \draw[muted!55,thin,step=1] (0,0) grid (6,6);
+  \end{scope}
+  \node[note] at (2.5,-6.125) {$1$: edge\quad $\infty$: no edge};
+\end{scope}
+
+\begin{scope}[xshift=8.15cm]
+  \node at (2,1.25) {Adjacency list};
+  \node[note] at (0,0.60) {$v$};
+  \node[note,font=\footnotesize\ttfamily] at (0.68,0.60) {first};
+  \node[note,font=\footnotesize\ttfamily] at (1.72,0.60) {to};
+  \node[note,font=\footnotesize\ttfamily] at (2.27,0.60) {next};
+  \foreach \id/\a/\b/\c/\last in {
+    0/1/2/-1/2,1/0/3/-1/2,2/0/3/-1/2,3/1/2/4/3,4/3/-1/-1/1,5/-1/-1/-1/0
+  } {
+    \node[note] at (0,-0.60*\id) {\id};
+    \node[cell] (previous) at (0.68,-0.60*\id)
+      {\ifnum\last=0\relax \texttt{-1}\fi};
+    \foreach \slot/\neighbor in {1/\a,2/\b,3/\c} {
+      \ifnum\slot>\last\relax
+      \else
+        \def\entry{cell}
+        \ifnum\id<2 \ifnum\slot=1 \def\entry{cell,hit}\fi\fi
+        \node[style/.expanded=\entry] (to-\slot) at (0.39+1.33*\slot,-0.60*\id)
+          {\neighbor};
+        \node[cell,anchor=west] (next-\slot) at (to-\slot.east)
+          {\ifnum\slot=\last\relax \texttt{-1}\fi};
+        \ifnum\slot=1\relax
+          \draw[chain] (previous.east) -- (to-\slot.west);
+        \else
+          \pgfmathtruncatemacro{\prev}{\slot-1}
+          \draw[chain] (next-\prev.east) -- (to-\slot.west);
+        \fi
+      \fi
+    }
+  }
+  \node[note] at (2,-3.675) {Weight fields omitted};
+\end{scope}
+\end{tikzpicture}

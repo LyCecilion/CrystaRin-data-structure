@@ -1,0 +1,23 @@
+%out 07-graph/graph-types
+% Chapter 7, part 1, PDF pp. 7 (directed) and 27 (undirected).
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0pt}
+]
+\foreach \title/\offset in {Directed graph/0,Undirected graph/5.2} {
+  \begin{scope}[xshift=\offset cm]
+    \node at (1.05,0.87) {\title};
+    \foreach \id/\x/\y in {1/0/0,2/2.1/0,3/0/-1.65,4/2.1/-1.65} {
+      \node[vertex] (v\id) at (\x,\y) {\id};
+    }
+    \ifdim\offset pt=0pt
+      \foreach \from/\to in {1/2,1/3,2/4,3/2} {\draw[arr] (v\from) -- (v\to);}
+      \node[note] at (1.05,-2.45)
+        {$\langle 1,2\rangle\in E,\quad\langle 2,1\rangle\notin E$};
+    \else
+      \foreach \from/\to in {1/2,1/3,1/4,3/4} {\draw[ink] (v\from) -- (v\to);}
+      \node[note] at (1.05,-2.45) {$\{1,2\}=\{2,1\}\in E$};
+    \fi
+  \end{scope}
+}
+\draw[muted!35] (3.65,1.05) -- (3.65,-2.7);
+\end{tikzpicture}

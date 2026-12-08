@@ -1,0 +1,15 @@
+%out 07-graph/condensation
+% Part 1, pp.18–20: mutual reachability and contraction, reduced to three vertices.
+\begin{tikzpicture}[vertex/.style={box,circle,minimum size=7mm,inner sep=0pt}]
+\draw[draw=accent,fill=teal!8,rounded corners] (-.58,-.56) rectangle (2.02,.56);
+\node[vertex] (n0) at (0,0) {0};
+\node[vertex] (n1) at (1.45,0) {1};
+\node[vertex] (n2) at (3.05,0) {2};
+\draw[arr] (n0) to[bend left=24] (n1);
+\draw[arr] (n1) to[bend left=24] (n0);
+\draw[arr] (n1)--(n2);
+\node[note] at (4.25,0) {$\Longrightarrow$};
+\node[selected node] (s01) at (5.65,0) {$\{0,1\}$};
+\node[box] (s2) at (7.35,0) {$\{2\}$};
+\draw[arr] (s01)--(s2);
+\end{tikzpicture}

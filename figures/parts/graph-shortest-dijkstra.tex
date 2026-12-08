@@ -1,0 +1,16 @@
+%out 07-graph/graph-shortest-dijkstra
+\begin{tikzpicture}
+\tikzset{vertex/.style={box,circle,minimum size=7mm,inner sep=0pt},
+         route/.style={arr,draw=accent}}
+\node[vertex,draw=accent,fill=teal!12] (v0) at (0,0) {$0$};
+\foreach \v/\x/\y in {1/0/-2.7,2/2.05/-2.7,3/3.55/-1.5,4/5.05/0,5/2.50/1.8}
+  \node[vertex] (v\v) at (\x,\y) {$\v$};
+\draw[arr] (v0)--node[note,above left] {$100$} (v5);
+\draw[arr] (v0)--node[note,below left] {$10$} (v2);
+\draw[arr] (v1)--node[note,below] {$5$} (v2);
+\draw[arr] (v2)--node[note,below right] {$50$} (v3);
+\draw[arr] (v4)--node[note,above right] {$60$} (v5);
+\draw[route] (v0)--node[note,pos=.33,above] {$30$} (v4);
+\draw[route] (v4)--node[note,below right] {$20$} (v3);
+\draw[route] (v3)--node[note,pos=.32,left] {$10$} (v5);
+\end{tikzpicture}
