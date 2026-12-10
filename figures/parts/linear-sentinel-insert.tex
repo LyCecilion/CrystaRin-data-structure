@@ -1,0 +1,16 @@
+%out 02-linear-list/sentinel-insert
+\begin{tikzpicture}
+\node[note] (first) at (0,.75) {\texttt{first}};
+\node[note] (head) at (0,-.75) {head pointer};
+\node[selected node] (sentinel) at (1.95,-.75) {\texttt{sentinel}};
+\foreach \name/\y in {plain/.75,headed/-.75} {
+  \node[box] (\name-four) at (3.65,\y) {$4$};
+  \node[box] (\name-seven) at (4.95,\y) {$7$};
+  \node[note] (\name-end) at (6.25,\y) {\texttt{NULL}};
+  \draw[arr] (\name-four) -- (\name-seven);
+  \draw[arr] (\name-seven) -- (\name-end);
+}
+\draw[arr] (head) -- (sentinel);
+\draw[arr,accent,very thick] (first) -- (plain-four);
+\draw[arr,accent,very thick] (sentinel) -- (headed-four);
+\end{tikzpicture}

@@ -13,8 +13,7 @@ CODE = re.compile(r"^```c[ \t]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
 
 
-def check(article, work):
-    markdown = article.read_text(encoding="utf-8")
+def check_images(article, markdown):
     images = IMAGE.findall(markdown)
     for name in images:
         image = (article.parent / name).resolve(strict=True)
@@ -23,6 +22,13 @@ def check(article, work):
         if image.suffix == ".svg":
             if ElementTree.parse(image).getroot().tag != "{http://www.w3.org/2000/svg}svg":
                 raise ValueError(f"{image}: 不是 SVG 图片")
+
+    return images
+
+
+def check(article, work):
+    markdown = article.read_text(encoding="utf-8")
+    images = check_images(article, markdown)
 
     blocks = CODE.findall(markdown)
     if blocks:

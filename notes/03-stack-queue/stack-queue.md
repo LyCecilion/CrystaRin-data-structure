@@ -1019,7 +1019,7 @@ void link_queue_destroy(LinkQueue *queue)
 
 #### 复杂度分析
 
-以记号数 $n$ 计，假设一次算术是常数时间，每个记号至多进出各自的栈一次。中缀求值、转换和后缀求值的时间都是 $O(n)$，栈的辅助空间最坏为 $O(n)$；转换产生的后缀序列另占 $O(n)$ 输出空间。
+设输入有 $n$ 个记号、$m$ 个字符。每个记号至多进出各自的栈一次；若把读取一个记号也视为常数时间，三种算法都花 $O(n)$ 时间。本章的代码接收字符串，还要逐字符跳过空格、读出记号，完整处理一次输入花 $O(m)$ 时间。栈最多暂存 $O(n)$ 个记号；后缀序列也有 $O(n)$ 个记号，写成字符串最多占 $O(m)$ 字节。
 
 ## 应用：把最先算出的数字最后写出
 
@@ -1131,7 +1131,7 @@ bool fibonacci(unsigned int n, unsigned long long *out)
 
 ## 必考模板：八段可以默写的代码
 
-本节把最常考的应用题整理成可以直接默写的代码。表达式三件套共用同一套记号切分与算术辅助函数：记号之间用空格分隔，操作数是非负整数字面量，运算符是二元 `+ - * /`，括号成对出现。
+本节把最常考的应用题整理成可以直接默写的代码。表达式三件套使用相同的记号切分规则：记号之间用空格分隔，运算符是二元 `+ - * /`，中缀式的圆括号也各自占一个记号。两个求值模板只接受非负整数字面量作为操作数；中缀转后缀只检查语法，不对操作数求值。
 
 ### 1. 括号匹配
 
@@ -1190,11 +1190,15 @@ bool bracket_match(const char *text)
 
 #### 算法思想
 
-沿用中缀求值的运算符栈，但把「结算」换成「输出」：遇到操作数直接输出；遇到运算符时，先把栈中优先级**不低于**它的运算符依次输出，再压栈；遇到 `)` 时输出到最近的 `(` 为止并丢弃这一对括号。以 `8 - 3 * ( 4 - 2 )` 为例：读到 `*` 时栈顶是 `-`，`*` 优先级更高，不输出；读到 `)` 时依次输出 `-`、`*` 之前的内层 `-`；最后输出外层 `-`，得到 `8 3 4 2 - * -`。等值也输出的规则同样来自左结合性。
+沿用中缀求值的运算符栈，但把「结算」换成「输出」：遇到操作数直接输出；遇到运算符时，先输出栈中优先级**不低于**它、且未被 `(` 隔开的运算符，再压栈；遇到 `)` 时输出到最近的 `(` 为止并丢弃这一对括号。以 `8 - 3 * ( 4 - 2 )` 为例：读到 `*` 时栈顶是 `-`，`*` 优先级更高，不输出；读到 `)` 时只输出内层 `-`，丢弃左括号；输入结束时再依次输出 `*`、外层 `-`，得到 `8 3 4 2 - * -`。同优先级也输出的规则来自左结合性。
+
+只检查括号配对还不够：`1 + ( ) 2` 的括号成对，但 `(` 后面还没有操作数就遇到了 `)`。转换和中缀求值都记住「下一步是否期待操作数」：起始、`(` 后以及二元运算符后，只能读到操作数或 `(`；操作数或 `)` 之后，只能读到二元运算符、与左括号配对的 `)`，或结束。用这条规则，也能在读到第二个操作数时拒绝 `1 2 +`。
 
 #### 接口约定
 
-`infix` 与 `out` 不得重叠。记号数超过 `INFIX_TOKENS`、输出超过 `POSTFIX_CAPACITY`、括号不配对或缓冲区不足时返回 `false`，**此时 `out` 不变**：实现先在内部缓冲区里生成完整结果，确认放得下才一次性复制。转换只关心记号位置，操作数原样复制，不校验它是不是数字。
+`infix` 是以 `\0` 结尾的字符串，`out` 是有 `capacity` 个字节的可写缓冲区，两者不得重叠。只有单独成记号的 `(`、`)`、`+`、`-`、`*`、`/` 被视为括号或运算符，其余记号作为操作数原样复制，例如 `total + tax` 转为 `total tax +`。
+
+表达式为空、记号次序非法、括号不配对，或总记号数（含括号）超过 `INFIX_TOKENS` 时返回 `false`。后缀字符串含结尾 `\0`，必须同时放得进内部缓冲区 `POSTFIX_CAPACITY` 和调用者提供的 `capacity`；否则也返回 `false`。只有确认成功后才复制完整结果，所以**失败时 `out` 不变**。
 
 #### 代码实现
 
@@ -1239,6 +1243,22 @@ static bool next_token(const char **cursor, const char **begin, size_t *count)
     }
     *count = (size_t)(scan - *begin);
     *cursor = scan;
+    return true;
+}
+
+static bool infix_token(const char *begin, size_t count, bool *expect_operand, char *symbol)
+{
+    char token = begin[0];
+    if (count != 1 || (token != '(' && token != ')' && !is_operator(token)))
+    {
+        token = '\0';  // 用 '\0' 表示操作数，原记号仍由 begin 和 count 描述。
+    }
+    if (*expect_operand != (token == '(' || token == '\0'))
+    {
+        return false;
+    }
+    *expect_operand = token != ')' && token != '\0';
+    *symbol = token;
     return true;
 }
 
@@ -1322,19 +1342,20 @@ bool infix_to_postfix(const char *infix, char *out, size_t capacity)
     const char *cursor = infix;
     const char *begin = NULL;
     size_t count = 0;
-    buffer[0] = '\0';
+    int tokens = 0;
+    bool expect_operand = true;
     while (next_token(&cursor, &begin, &count))
     {
-        char token = begin[0];
-        if (count == 1 && token == '(')
+        char token = '\0';
+        if (++tokens > INFIX_TOKENS || !infix_token(begin, count, &expect_operand, &token))
         {
-            if (top == INFIX_TOKENS - 1)
-            {
-                return false;
-            }
+            return false;
+        }
+        if (token == '(')
+        {
             ops[++top] = token;
         }
-        else if (count == 1 && token == ')')
+        else if (token == ')')
         {
             while (top >= 0 && ops[top] != '(')
             {
@@ -1350,7 +1371,7 @@ bool infix_to_postfix(const char *infix, char *out, size_t capacity)
             }
             --top;
         }
-        else if (count == 1 && is_operator(token))
+        else if (token != '\0')
         {
             while (top >= 0 && ops[top] != '(' && precedence(ops[top]) >= precedence(token))
             {
@@ -1360,16 +1381,16 @@ bool infix_to_postfix(const char *infix, char *out, size_t capacity)
                 }
                 --top;
             }
-            if (top == INFIX_TOKENS - 1)
-            {
-                return false;
-            }
             ops[++top] = token;
         }
         else if (!append_token(buffer, POSTFIX_CAPACITY, &length, begin, count))
         {
             return false;
         }
+    }
+    if (expect_operand)
+    {
+        return false;
     }
     while (top >= 0)
     {
@@ -1390,7 +1411,7 @@ bool infix_to_postfix(const char *infix, char *out, size_t capacity)
 
 #### 复杂度分析
 
-设记号数为 $n$。每个记号至多进出运算符栈一次、写入输出一次，时间 $O(n)$；运算符栈与内部缓冲区各占 $O(n)$ 辅助空间。
+设输入有 $n$ 个记号、$m$ 个字符。每个运算符至多入栈、出栈一次；找记号边界、拷贝操作数和写出后缀串还要逐字符处理。合法输入的时间为 $\Theta(m)$。运算符栈实际占用 $O(n)$ 个槽，内部结果串最多占 $O(m)$ 字节；代码分别预留 `INFIX_TOKENS` 个槽和 `POSTFIX_CAPACITY` 个字节。
 
 ### 3. 后缀表达式求值
 
@@ -1449,17 +1470,17 @@ bool postfix_eval(const char *postfix, int *out)
 
 #### 复杂度分析
 
-设记号数为 $n$。每个记号至多入栈、出栈一次，时间 $O(n)$；值栈辅助空间最坏 $O(n)$。
+设输入有 $n$ 个记号、$m$ 个字符。每个记号至多入栈、出栈一次，每次算术是常数时间；加上切分记号及解析数字，合法输入的总时间为 $\Theta(m)$。值栈同时占用的槽数最坏为 $O(n)$，本实现固定预留 `INFIX_TOKENS` 个槽。
 
 ### 4. 中缀表达式求值（双栈）
 
 #### 算法思想
 
-值栈存已经得到的值，运算符栈存待执行的符号，这就是前文表格里的规则：操作数入值栈，`(` 入符号栈；遇到运算符时，只要栈顶也是运算符且优先级**不低于**当前符号，就先结算一次；遇到 `)` 时结算到最近的 `(` 并丢弃它；输入结束时结算剩余符号。「结算一次」必须**先弹右操作数、再弹左操作数**，否则 `4 - 2` 会算成 `-2`。
+值栈存已经得到的值，运算符栈存待执行的符号。沿用中缀转后缀的记号次序检查与弹栈时机，把「输出运算符」换回「结算」。「结算一次」必须**先弹右操作数、再弹左操作数**，否则 `4 - 2` 会算成 `-2`。
 
 #### 接口约定
 
-记号用空格分隔，操作数须是不超过 `INT_MAX` 的非负整数。括号不配对、操作数不足、除数为零、结果超出 `int` 范围、结束时剩下的值不恰好一个，都返回 `false`，**此时 `*out` 不变**。
+`infix` 是以 `\0` 结尾的字符串，记号用空格分隔；`out` 指向可写的 `int`，不得与输入重叠。操作数须是不超过 `INT_MAX` 的非负整数字面量。表达式为空、记号次序非法、括号不配对、任一栈超过 `INFIX_TOKENS` 个槽、除数为零或运算结果超出 `int` 范围时返回 `false`，**此时 `*out` 不变**。
 
 #### 代码实现
 
@@ -1491,10 +1512,15 @@ bool infix_eval(const char *infix, int *out)
     const char *cursor = infix;
     const char *begin = NULL;
     size_t count = 0;
+    bool expect_operand = true;
     while (next_token(&cursor, &begin, &count))
     {
-        char token = begin[0];
-        if (count == 1 && token == '(')
+        char token = '\0';
+        if (!infix_token(begin, count, &expect_operand, &token))
+        {
+            return false;
+        }
+        if (token == '(')
         {
             if (op_top == INFIX_TOKENS - 1)
             {
@@ -1502,7 +1528,7 @@ bool infix_eval(const char *infix, int *out)
             }
             ops[++op_top] = token;
         }
-        else if (count == 1 && token == ')')
+        else if (token == ')')
         {
             while (op_top >= 0 && ops[op_top] != '(')
             {
@@ -1517,7 +1543,7 @@ bool infix_eval(const char *infix, int *out)
             }
             --op_top;
         }
-        else if (count == 1 && is_operator(token))
+        else if (token != '\0')
         {
             while (op_top >= 0 && ops[op_top] != '(' &&
                    precedence(ops[op_top]) >= precedence(token))
@@ -1543,6 +1569,10 @@ bool infix_eval(const char *infix, int *out)
             values[++value_top] = value;
         }
     }
+    if (expect_operand)
+    {
+        return false;
+    }
     while (op_top >= 0)
     {
         if (ops[op_top] == '(' || !settle(ops, &op_top, values, &value_top))
@@ -1561,7 +1591,7 @@ bool infix_eval(const char *infix, int *out)
 
 #### 复杂度分析
 
-设记号数为 $n$。每个记号至多进出各自的栈一次，每次结算是常数时间，总时间 $O(n)$；两个栈的辅助空间最坏 $O(n)$。
+设输入有 $n$ 个记号、$m$ 个字符。每个记号至多进出各自的栈一次，每次结算是常数时间；加上切分记号及解析数字，合法输入的总时间为 $\Theta(m)$。两个栈同时占用的槽数最坏为 $O(n)$，本实现每个栈固定预留 `INFIX_TOKENS` 个槽。
 
 ### 5. 两个栈模拟一个队列
 
@@ -1571,7 +1601,9 @@ bool infix_eval(const char *infix, int *out)
 
 #### 接口约定
 
-`in` 与 `out` 的容量都是 `SEQ_CAPACITY`，队列元素总数不超过 `SEQ_CAPACITY`，因此倒栈不会失败（`out` 为空时才倒，且倒入的数量不超过 `in` 的容量）。入队失败只可能是 `in` 已满。`qbs_front` 可能触发倒栈，因此不能接收 `const` 队列。
+两个栈各有 `SEQ_CAPACITY` 个槽，队列最多可以存 `2 * SEQ_CAPACITY` 个元素，但能否入队只取决于 `in` 是否有空位：`in` 满时，哪怕 `out` 全空，`qbs_enqueue` 也返回 `false`，队列不变。此时先调用 `qbs_front`，可把满的 `in` 全部倒进空的 `out`；虽然队列长度没变，却又能向 `in` 入队。倒栈不会失败，因为目标栈为空，且两栈等容量。
+
+`qbs_front` 不改变队列的逻辑内容，但可能倒栈，所以不能接收 `const` 队列。`qbs_front` 和 `qbs_dequeue` 的输出参数不得与队列存储重叠；队列为空时，两者都返回 `false`，不写输出。
 
 #### 代码实现
 
@@ -1631,7 +1663,7 @@ bool qbs_front(QueueByStacks *queue, int *out)
 
 #### 复杂度分析
 
-入队 $O(1)$；出队与取队头**均摊** $O(1)$——每个元素一生只进 `in` 一次、倒进 `out` 一次、从 `out` 弹出一次，总代价是 $3n$ 次栈操作。单次出队最坏是 $O(n)$（恰好触发一次倒栈），辅助空间为两个栈的固定容量。
+入队 $O(1)$；出队与取队头**均摊** $O(1)$：每个成功入队的元素至多压入 `in` 一次、从 `in` 弹出并压入 `out` 一次、从 `out` 弹出一次。单次出队或取队头最坏是 $O(n)$（$n$ 个在队元素恰好都要倒栈），辅助空间为两个栈的固定容量。
 
 ### 6. 两个队列模拟一个栈
 
@@ -2024,9 +2056,13 @@ bool minstack_min(const MinStack *stack, int *out)
 
 **题五：滑动窗口最大值。** 给定数组与窗口长度 `window`，窗口从左向右每次右移一格，输出每个窗口内的最大值。
 
-**思路。** 暴力做法对每个窗口扫一遍，耗时 $O(n\cdot window)$。关键观察是：一个数如果比它右边的某个数小，就永远不可能再成为最大值——右边那个数既更大、又更晚离开窗口。于是用双端队列**存下标**，并保持队列中的值从队头到队尾**单调递减**：新元素入队前，先从队尾弹出所有不大于它的下标；队头若已滑出窗口就弹出。于是队头始终是当前窗口的最大值。以 `[1, 3, -1, -3, 5]`、窗口 $3$ 为例：处理到 `5` 时，队尾的 `-3`、`-1`、`3` 依次被弹出，队头直接变成 `5`。每个下标至多入队、出队一次，时间 $O(n)$，辅助空间 $O(window)$。
+**思路。** 暴力做法对每个窗口扫一遍，耗时 $O(n\cdot window)$。关键观察是：若队列中的旧值不大于新值，旧值就可以淘汰，因为新值至少一样大、又更晚离开窗口。于是用双端队列**存下标**，队列中的值从队头到队尾**严格递减**。
 
-**约定与代码。** 要求 `1 <= window <= count` 且 `window <= DEQUE_CAPACITY`（队列里同时最多只有 `window` 个下标，因此入队不会失败）；`out` 至少要有 `count - window + 1` 个单元。返回写入的窗口个数，参数非法时返回 `-1` 且不写 `out`。
+每轮先从队头弹出滑出窗口的下标，再从队尾弹出值不大于新值的下标，最后让新下标入队。以 `[1, 3, -1, -3, 5]`、窗口 $3$ 为例：处理到 `5` 时，过期的 `3` 从队头离开，`-3` 和 `-1` 依次从队尾弹出，`5` 入队后成为队头。若窗口大小恰好等于队列容量，递减输入会填满队列；若先入队再清理，新的下标就可能根本没存进去。先清过期下标才能给新下标留出位置。
+
+窗口满后，队头的值就是当前最大值。每个下标至多入队、出队一次，时间 $O(n)$，队列同时占用 $O(window)$ 个槽；本实现预留 `DEQUE_CAPACITY` 个槽。
+
+**约定与代码。** 要求 `1 <= window <= count` 且 `window <= DEQUE_CAPACITY`（入队前至多保留 `window - 1` 个下标，因此入队不会失败）。`values` 提供 `count` 个元素，`out` 至少要有 `count - window + 1` 个单元，两数组不得重叠。返回写入的窗口个数，窗口长度不合法时返回 `-1` 且不写 `out`。
 
 ```c
 int sliding_window_max(const int *values, int count, int window, int *out)
@@ -2041,15 +2077,15 @@ int sliding_window_max(const int *values, int count, int window, int *out)
     for (int i = 0; i < count; ++i)
     {
         int index = 0;
+        while (deque_front(&deque, &index) && index <= i - window)
+        {
+            deque_pop_front(&deque, &index);
+        }
         while (deque_back(&deque, &index) && values[index] <= values[i])
         {
             deque_pop_back(&deque, &index);
         }
         deque_push_back(&deque, i);
-        while (deque_front(&deque, &index) && index <= i - window)
-        {
-            deque_pop_front(&deque, &index);
-        }
         if (i >= window - 1)
         {
             deque_front(&deque, &index);

@@ -1,0 +1,24 @@
+%out 02-linear-list/polynomial-merge
+\begin{tikzpicture}[x=1.35cm]
+\tikzset{transferred/.style={selected node},cancelled term/.style={box,dashed,draw=muted}}
+\newcommand{\polynomialchain}[3]{%
+  \begin{scope}[yshift=#1cm]
+    \node[box,fill=white] (cell-0) at (0,0) {$#2$};
+    \foreach \term/\kind [count=\i from 1, evaluate=\i as \prev using int(\i-1)] in {#3} {
+      \node[\kind] (cell-\i) at (\i,0) {\term};
+      \draw[arr] (cell-\prev) -- (cell-\i);
+    }
+  \end{scope}%
+}
+\node[note,anchor=west] at (-.34,.6) {Before};
+\polynomialchain{0}{A}{$2$/box,$3x^2$/cancelled term,$4x^4$/box,\texttt{NULL}/note}
+\polynomialchain{-.85}{B}{$5x$/transferred,$-3x^2$/cancelled term,$x^5$/transferred,\texttt{NULL}/note}
+
+\node[note,anchor=west] at (-.34,-1.62) {After moving $5x$ and cancelling the $x^2$ terms};
+\polynomialchain{-2.22}{A}{$2$/box,$5x$/transferred,$4x^4$/box,\texttt{NULL}/note}
+\polynomialchain{-3.07}{B}{$x^5$/transferred,\texttt{NULL}/note}
+
+\node[note,anchor=west] at (-.34,-3.84) {After appending the remainder of $B$};
+\polynomialchain{-4.44}{A}{$2$/box,$5x$/transferred,$4x^4$/box,$x^5$/transferred,\texttt{NULL}/note}
+\polynomialchain{-5.29}{B}{\texttt{NULL}/note}
+\end{tikzpicture}

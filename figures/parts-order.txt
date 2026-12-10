@@ -2,9 +2,13 @@
 02-overview-recursion
 overview-linear-counterexample
 03-linear-array-insert
+linear-array-compaction
+linear-sentinel-insert
 04-linear-rings
+linear-ring-append
 05-linear-reorder
 06-linear-stable-partition
+linear-polynomial-merge
 07-stack-shared
 08-queue-ring
 tree-terminology

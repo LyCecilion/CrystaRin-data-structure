@@ -1,0 +1,27 @@
+%out 02-linear-list/ring-append
+\begin{tikzpicture}
+\node[note,anchor=west] at (-.5,1.12) {Before};
+\node[note,anchor=west] at (-.5,-1.58) {After};
+\node[selected node] (a) at (0,0) {$A$};
+\node[box] (one) at (1.35,0) {$1$};
+\node[box] (two) at (2.7,0) {$2$};
+\node[selected node] (b) at (4.4,0) {$B$};
+\node[box] (seven) at (5.75,0) {$7$};
+\node[box] (eight) at (7.1,0) {$8$};
+\foreach \src/\dst in {a/one,one/two,b/seven,seven/eight}
+  \draw[arr] (\src) -- (\dst);
+\draw[arr,rounded corners] (two.north) -- ++(0,.45) -| (a.north);
+\draw[arr,rounded corners] (eight.north) -- ++(0,.45) -| (b.north);
+
+\node[selected node] (aa) at (0,-2.7) {$A$};
+\node[box] (onea) at (1.35,-2.7) {$1$};
+\node[box] (twoa) at (2.7,-2.7) {$2$};
+\node[box] (sevena) at (4.05,-2.7) {$7$};
+\node[box] (eighta) at (5.4,-2.7) {$8$};
+\node[selected node] (ba) at (7.1,-2.7) {$B$};
+\foreach \src/\dst in {aa/onea,onea/twoa,sevena/eighta}
+  \draw[arr] (\src) -- (\dst);
+\draw[arr,accent,very thick] (twoa) -- (sevena);
+\draw[arr,accent,very thick,rounded corners] (eighta.north) -- ++(0,.45) -| (aa.north);
+\draw[arr,accent,very thick,rounded corners] (ba.east) -- ++(.4,0) -- ++(0,.7) -| (ba.north);
+\end{tikzpicture}

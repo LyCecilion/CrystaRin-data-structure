@@ -11,7 +11,7 @@
 1. 树是递归定义的：空集是空树；非空树有且仅有一个根，其余结点分成若干**互不相交**的子集，每个子集又是一棵树（根的子树）。「互不相交」把树和图区分开。
 2. 树的度是所有结点度的最大值；叶子是度为 0 的结点；深度是结点的最大层次（根在第 1 层）。
 3. **二叉树不是「度为 2 的树」**：其一，二叉树有序，即使只有一个孩子也必须区分左右；其二，二叉树的度可以是 0 或 1，还可以是空树。
-4. 二叉树第 $i$ 层至多有 $2^{i-1}$ 个结点；深度为 $k$ 的二叉树至多有 $2^k - 1$ 个结点；任何二叉树都有 $n_0 = n_2 + 1$（叶子比度为 2 的结点多一个），与度为 1 的结点个数无关。
+4. 二叉树第 $i$ 层至多有 $2^{i-1}$ 个结点；深度为 $k$ 的二叉树至多有 $2^k - 1$ 个结点。**非空**二叉树满足 $n_0 = n_2 + 1$（叶子比度为 2 的结点多一个），与度为 1 的结点个数无关；空树的叶子数为 0。
 5. 满二叉树每层都满（深度 $k$ 时恰有 $2^k - 1$ 个结点）。完全二叉树只允许**最后一层右侧连续缺位置**，中间不能跳号；度为 1 的结点至多一个，且若有则其孩子必是左孩子。
 6. $n$ 个结点的完全二叉树深度为 $\lfloor \log_2 n \rfloor + 1$（即 $\lceil \log_2 (n+1) \rceil$）；编号为 $i$ 的结点，双亲是 $\lfloor i/2 \rfloor$，左孩子是 $2i$、右孩子是 $2i+1$（若不超过 $n$）。
 7. 顺序存储只适合完全二叉树；斜链补虚结点后空间浪费是指数级的。二叉链表 $n$ 个结点共 $2n$ 个指针域，其中**恰有 $n+1$ 个空指针**。
@@ -114,7 +114,7 @@
 
 $$n_0 + n_1 + n_2 - 1 = n_1 + 2n_2 \;\;\Rightarrow\;\; n_0 = n_2 + 1$$
 
-注意 $n_1$ 被消掉了：**叶子数量与度为 1 的结点毫无关系**。顺带一提，空树时 $n_0 = n_2 = 0$ 等式其实仍成立，但「根以外每个结点顶一条分支」的计数前提已经不在了，所以性质声明限定非空。例如「二叉树有 10 个度为 2 的结点，求叶子数」，答案是 11，无论这棵树瘦成什么样。
+注意 $n_1$ 被消掉了：**度为 1 的结点不影响这个计数关系**。例如，若一棵树有 10 个度为 2 的结点，它就有 11 个叶子，无论中间还有多少度为 1 的结点。空树没有根也没有边，不能用 $n-1$ 数边；此时 $n_0 = n_2 = 0$，不满足 $n_0 = n_2 + 1$。
 
 **性质 4：具有 $n$ 个结点的完全二叉树，深度为 $\lfloor \log_2 n \rfloor + 1$（等价写法：$\lceil \log_2 (n+1) \rceil$）。**
 
@@ -210,9 +210,11 @@ typedef struct BiNode
 
 | 接口 | 约定 |
 | --- | --- |
-| `bitree_create_level` | `input` 是带位置语义的字符流：以 `#` 为结束标志、`@` 表示虚结点（沿用教材的输入约定，故结点值本身不能是这两个字符）；返回根指针，调用者获得所有权，用后须用 `bitree_destroy` 释放。`malloc` 失败时返回 `NULL`（此前已建的结点随之泄漏——教学实现不做级联清理，工程实现应在失败路径上回溯释放）。输入的**位置总数**（含 `@` 占位）不超过 `CREATE_QUEUE_CAPACITY`——极端稀疏时，占位数会先于真结点数成为瓶颈。 |
-| `bitree_create_preorder` | `input` 是带 `@` 空位标记的先序序列；所有权约定同上。 |
+| `bitree_create_level` | `input` 按完全二叉树编号给出各位置，以 `#` 或字符串结尾结束，`@` 表示虚结点；虚结点下不能有真结点。最多接受 `CREATE_QUEUE_CAPACITY` 个位置（含 `@`，不含结束符）。 |
+| `bitree_create_preorder` | `input` 是一棵树的完整先序序列，每棵空子树用 `@` 表示。 |
 | `bitree_destroy` | 释放整棵树；传入 `NULL` 安全。 |
+
+两个建树接口成功时返回根指针，调用者用 `bitree_destroy` 释放。空树返回 `NULL`；分配失败也返回 `NULL`，并释放此前已建的全部结点。层序输入超出位置容量时同样释放已建结点并返回 `NULL`。
 
 #### 代码实现
 
@@ -229,7 +231,7 @@ static BiNode *new_node(char data)
     BiNode *node = malloc(sizeof(BiNode));
     if (node == NULL)
     {
-        return NULL; /* 分配失败返回 NULL：调用方按级联失败处理 */
+        return NULL;
     }
     node->data = data;
     node->lchild = NULL;
@@ -250,16 +252,26 @@ void bitree_destroy(BiNode *root)
 
 BiNode *bitree_create_level(const char *input)
 {
-    BiNode *queue[CREATE_QUEUE_CAPACITY];
+    BiNode *queue[CREATE_QUEUE_CAPACITY + 1]; /* 下标 0 不用 */
     int front = 1;
     int rear = 0;
     BiNode *root = NULL;
     for (const char *p = input; *p != '#' && *p != '\0'; ++p)
     {
+        if (rear == CREATE_QUEUE_CAPACITY)
+        {
+            bitree_destroy(root);
+            return NULL;
+        }
         BiNode *node = NULL;
         if (*p != '@')
         {
             node = new_node(*p);
+            if (node == NULL)
+            {
+                bitree_destroy(root);
+                return NULL;
+            }
         }
         rear++;
         queue[rear] = node;
@@ -269,7 +281,7 @@ BiNode *bitree_create_level(const char *input)
         }
         else
         {
-            if (node != NULL && queue[front] != NULL)
+            if (node != NULL)
             {
                 if (rear % 2 == 0)
                 {
@@ -290,39 +302,51 @@ BiNode *bitree_create_level(const char *input)
 }
 ```
 
-队列里**入队的是地址而非字符**：链接需要的是双亲结点的指针，虚结点的「地址」用 `NULL` 充当，既占住位置又不会误链。`front` 从 1 起是为了让位置编号与队列下标一致，奇偶判断照搬编号规则。
+队列里**入队的是地址而非字符**：链接需要的是双亲结点的指针，虚结点的「地址」用 `NULL` 充当，既占住位置又不会误链。位置编号从 1 起，下标 0 不用，所以要为 1024 个位置开 1025 个槽位。每一轮结束时，已分配的结点都已经连在根上；下一轮分配失败时，销毁根就能收回此前分配的所有结点。
 
 #### 递归建立
 
 若输入约定改为**带空位标记的先序序列**（空子树用 `@` 占位），建树就是先序遍历的逆过程，一行循环都不用写：
 
 ```c
-static BiNode *build_preorder(const char **cursor)
+static bool build_preorder(const char **cursor, BiNode **out)
 {
     char ch = **cursor;
     (*cursor)++;
     if (ch == '@')
     {
-        return NULL;
+        *out = NULL;
+        return true;
     }
     BiNode *node = new_node(ch);
-    node->lchild = build_preorder(cursor);
-    node->rchild = build_preorder(cursor);
-    return node;
+    if (node == NULL)
+    {
+        return false;
+    }
+    if (!build_preorder(cursor, &node->lchild) || !build_preorder(cursor, &node->rchild))
+    {
+        bitree_destroy(node);
+        return false;
+    }
+    *out = node;
+    return true;
 }
 
 BiNode *bitree_create_preorder(const char *input)
 {
     const char *cursor = input;
-    return build_preorder(&cursor);
+    BiNode *root;
+    return build_preorder(&cursor, &root) ? root : NULL;
 }
 ```
 
 `cursor` 是输入流的读写位置，每层递归消费恰好一个字符：先是根字符，然后整个左子树、整个右子树。这里能看出一个隐含性质——**带空位标记的先序序列可以唯一确定一棵二叉树**，因为每个 `@` 明确了空子树的边界。后面「由遍历序列恢复二叉树」讨论的则是另一种情形：序列里**没有**空位标记。
 
+递归函数把「有没有建成功」和「子树根在哪里」分开：读到 `@` 是**成功建出空树**（返回 `true`，写入 `NULL`），分配失败才返回 `false`。只有成功才写回子树根。如果右子树失败，左子树已接在当前结点上，一次销毁就能释放当前结点和左子树；如果左子树失败，则不再尝试建立右子树。
+
 #### 复杂度分析
 
-两种建法都恰好处理输入的每个字符一次，时间是**输入长度**的线性函数。注意对层序建法，输入长度包含 `@` 占位——右斜链的最坏输入长度可达 $2^n - 1$，所以严格地说这里的规模是位置数而非真结点数。队列建法的额外空间是队列容量；递归建法的额外空间是递归栈深度 $O(h)$。
+成功时，两种建法都对每个位置或空位标记只处理一次，时间是**输入长度**的线性函数。注意对层序建法，输入长度包含 `@` 占位——不计本实现的容量限制，$n$ 个结点的右斜链最坏要用 $2^n - 1$ 个位置。队列建法额外使用固定容量的队列；递归建法额外使用深度为 $O(h)$ 的调用栈。失败时清理已建结点，额外调用栈至多与已建树的高度成正比。
 
 ## 二叉树的遍历
 
@@ -420,6 +444,8 @@ void postorder(const BiNode *root)
 
 输出 `B D C A E H G K F`，与递归版一致。注意第 9 步：转向 `E` 的右子树后，`F`、`G`、`H` 是**随左链一起**入栈的——为压缩篇幅，表中把沿同一条左链的连续多次压栈合并记作一步，代码里每次循环实际只压入一个结点；第 11 步弹 `G` 访问后才转向它的右孩子 `K`，右子树的处理时机由「弹出根」这个动作触发。
 
+**接口约定**：`inorder_iterative` 接受空树；遍历时**同时在栈中**的结点数不得超过 `TRAVERSE_STACK_CAPACITY`。树高不超过容量是一个充分条件，但不必限制结点总数：例如一条全右链每次压入一个结点后立即弹出，只用一个槽位。
+
 ```c
 #define TRAVERSE_STACK_CAPACITY 1024
 
@@ -455,6 +481,8 @@ void inorder_iterative(const BiNode *root)
 
 ![层序遍历与队列](images/levelorder.svg)
 
+**接口约定**：`levelorder` 接受空树；实际结点总数不得超过队列容量 `CREATE_QUEUE_CAPACITY`。
+
 ```c
 void levelorder(const BiNode *root)
 {
@@ -482,7 +510,7 @@ void levelorder(const BiNode *root)
 }
 ```
 
-每个结点恰好入队、出队一次。队列里同时存放的至多是一层多的结点——满二叉树中峰值出现在最后一层，约 $n/2$ 个；但注意实现里的 `rear` 只增不回收，数组容量要按**结点总数** $n$ 而不是峰值宽度准备。
+每个结点恰好入队、出队一次。这里出队只推进 `front`，不回收槽位，`rear` 最终等于**结点总数**而不是同时在队中的结点数。即使遍历一条斜链时队列里至多只有一个结点，也需要为每次入队各留一个槽位。这和能重复使用已弹出槽位的中序栈不同。
 
 ### 由遍历序列恢复二叉树
 
@@ -500,32 +528,46 @@ void levelorder(const BiNode *root)
 
 **算法思想**（对照上图）：`pre` 区间 $[i, j]$ 与 `in` 区间 $[k, l]$ 描述同一棵（子）树。取 `pre[i]` 为根，在 `in[k..l]` 中扫到它的位置 $m$；则左子树有 `m - k` 个结点，左子树的先序区间是 $[i+1,\ i+(m-k)]$、中序区间是 $[k,\ m-1]$；右子树的先序区间是 $[i+(m-k)+1,\ j]$、中序区间是 $[m+1,\ l]$。区间为空（左端点大于右端点）即空子树，递归到底。
 
+**接口约定**：两段序列长度都为 `count`，值互不相同，且确实来自同一棵树。返回根指针，所有权移交调用者，用后须用 `bitree_destroy` 释放。`count` 为 0 时返回 `NULL`；分配失败时也返回 `NULL`，并释放所有已建结点。
+
 ```c
-static BiNode *build_from(const char *pre, const char *in, int pre_lo, int pre_hi, int in_lo, int in_hi)
+static bool build_from(const char *pre, const char *in, int pre_lo, int pre_hi, int in_lo, int in_hi,
+                       BiNode **out)
 {
     if (pre_lo > pre_hi)
     {
-        return NULL;
+        *out = NULL;
+        return true;
     }
     BiNode *node = new_node(pre[pre_lo]);
+    if (node == NULL)
+    {
+        return false;
+    }
     int mid = in_lo;
     while (in[mid] != pre[pre_lo])
     {
         mid++;
     }
     int left_count = mid - in_lo;
-    node->lchild = build_from(pre, in, pre_lo + 1, pre_lo + left_count, in_lo, mid - 1);
-    node->rchild = build_from(pre, in, pre_lo + left_count + 1, pre_hi, mid + 1, in_hi);
-    return node;
+    if (!build_from(pre, in, pre_lo + 1, pre_lo + left_count, in_lo, mid - 1, &node->lchild) ||
+        !build_from(pre, in, pre_lo + left_count + 1, pre_hi, mid + 1, in_hi, &node->rchild))
+    {
+        bitree_destroy(node);
+        return false;
+    }
+    *out = node;
+    return true;
 }
 
 BiNode *bitree_rebuild(const char *preorder_seq, const char *inorder_seq, int count)
 {
-    return build_from(preorder_seq, inorder_seq, 0, count - 1, 0, count - 1);
+    BiNode *root;
+    return build_from(preorder_seq, inorder_seq, 0, count - 1, 0, count - 1, &root) ? root : NULL;
 }
 ```
 
-**接口约定**：两段序列长度都为 `count`、值互不相同，且确实来自同一棵树；返回根指针，所有权移交调用者。区间下标计算是最容易写错的地方，自检口诀是「**左子树占多少，先序就切多少**」——先序区间和中序区间的长度永远相等。
+区间下标计算是最容易写错的地方，自检口诀是「**左子树占多少，先序就切多少**」——先序区间和中序区间的长度永远相等。和带空位标记的先序建树一样，空子树是成功结果，只有分配失败才触发清理。
 
 **复杂度分析**：每层递归都要在中序区间里线性扫描找根，最坏（斜链）总时间 $O(n^2)$；预先用数组或哈希表记录每个值在中序里的下标后，查找降为 $O(1)$，总时间 $O(n)$。空间为递归栈深度 $O(h)$。
 
@@ -944,7 +986,7 @@ $$\mathrm{WPL} = \sum_{i=1}^{n} w_i \, l_i$$
 
 定长编码（如 ASCII 每字符 7 位、按字节存储占 8 位）对所有字符一视同仁，但字符的使用频率差异巨大——英文里 `e` 的出现频率很高、`z` 的出现频率很低。显然应该让**高频字符用短码、低频字符用长码**。电文总长 = $\sum$（字符频率 × 编码长度），把频率看作权、编码长度看作叶子深度，这正是 WPL——**最优编码问题就是 Huffman 树问题**。
 
-变长编码有一个暗礁：若 `e` 的编码是 `01` 而 `z` 的是 `011`，接收方读到 `011` 时无法判断这是 `z` 还是 `e` 后面跟了个 `1` 开头的字符。必须要求**任何字符的编码都不是另一个字符编码的前缀**（前缀编码）。Huffman 编码天然满足这一点：**字符只在叶子上**，而一条到叶子的路径若是另一条的前缀，就意味着一个叶子是另一个的祖先，与「都是叶子」矛盾。
+变长编码有一个暗礁：若 `e` 的编码是 `01`、`z` 的是 `011`，读到 `01` 时还不能确定要不要输出 `e`：再读一位，可能拼成 `z`。要做到**读完一个码字就能立即输出对应字符**，可以用**前缀编码**：任何字符的编码都不是另一个字符编码的前缀。Huffman 编码天然满足这一点：**字符只在叶子上**，而一条到叶子的路径若是另一条的前缀，就意味着一个叶子是另一个的祖先，与「都是叶子」矛盾。
 
 编码规则：从根出发，向左记 `0`、向右记 `1`，到达叶子时沿途的位序列就是该字符的编码。上图这棵树的编码表：
 
@@ -965,7 +1007,7 @@ $$\mathrm{WPL} = \sum_{i=1}^{n} w_i \, l_i$$
 
 实现用**静态数组**而非链表：$2n - 1$ 个结点按下标存放，叶子占前 $n$ 个位置，合并产生的结点依次往后放，根在下标 $2n - 2$ 处。
 
-**接口约定**：叶子数满足 $2 \leq n \leq$ `HUFFMAN_MAX_LEAVES`——至少两个字符才有压缩可言（单字符时编码长度为零，编码译码都失去意义，本实现不予支持）；`chars`/`weights` 各有 `count` 个元素，权值为正。`huffman_encode` 的 `leaf` 必须是 $[0, n)$ 内的叶子下标；编码写入 `code->bits` 并以 `'\0'` 结尾，最长 $n - 1$ 位，容量足够。`huffman_decode` 的 `bits` 是以 `'\0'` 结尾的 0/1 串，返回译出的字符数；遇非法字符、不存在的分支、结尾不完整或 `out` 容量不足时返回 `-1`。
+**接口约定**：叶子数满足 $2 \leq n \leq$ `HUFFMAN_MAX_LEAVES`——至少两个字符才有压缩可言（单字符时编码长度为零，编码译码都失去意义，本实现不予支持）；`chars`/`weights` 各有 `count` 个元素，权值为正。`huffman_encode` 的 `leaf` 必须是 $[0, n)$ 内的叶子下标；编码写入 `code->bits` 并以 `'\0'` 结尾，最长 $n - 1$ 位，容量足够。`huffman_decode` 使用 `huffman_build` 构造的树，读取以 `'\0'` 结尾的串，返回译出的字符数；遇非 `0`/`1` 字符、结尾不完整或 `out` 容量不足时返回 `-1`。
 
 ```c
 #define HUFFMAN_MAX_LEAVES 64
@@ -1075,7 +1117,9 @@ void huffman_encode(const HuffmanTree *tree, int leaf, HuffmanCode *code)
 }
 ```
 
-**译码**：从根出发逐位读电文，`0` 走左、`1` 走右，到达叶子即输出一个字符，然后回到根继续。变长码的边界不需要任何分隔符——前缀性质保证译码唯一。
+**译码**：从根出发逐位读电文，`0` 走左、`1` 走右，到达叶子即输出一个字符，然后回到根继续。前缀性质保证每个完整电文只会有一种切分，不需要分隔符，也不用多读一位来确认字符边界。
+
+能唯一译码不等于能检测传输错误。Huffman 树的每个分支结点都有两个孩子，走到叶子又会立即回到根，所以 `0` 和 `1` 总有路可走。电文若停在某个非根分支结点，说明最后一个码字没读完；但若 `c` 的 `100` 被改成 `101`，译码器会正常输出 `d`，不会报错。
 
 ```c
 int huffman_decode(const HuffmanTree *tree, const char *bits, char *out, int out_capacity)
@@ -1090,10 +1134,6 @@ int huffman_decode(const HuffmanTree *tree, const char *bits, char *out, int out
             return -1; /* 非法字符：电文只能是 0/1 位串 */
         }
         node = (*p == '0') ? tree->nodes[node].lchild : tree->nodes[node].rchild;
-        if (node == -1)
-        {
-            return -1; /* 电文损坏：走到了不存在的分支 */
-        }
         if (tree->nodes[node].lchild == -1 && tree->nodes[node].rchild == -1)
         {
             if (written >= out_capacity)
@@ -1116,9 +1156,11 @@ int huffman_decode(const HuffmanTree *tree, const char *bits, char *out, int out
 
 ## 思考题
 
-**题一：深度为 $k$ 的二叉树最多有多少叶子？最少有多少叶子？**
+**题一：深度为 $k$（$k \geq 1$）的二叉树最多有多少叶子？最少有多少叶子？**
 
-**思路。** 最多：第 $k$ 层至多有 $2^{k-1}$ 个结点（性质 1），叶子数不可能超过它；满二叉树达到这个上界，故最多 $2^{k-1}$ 个。最少：由 $n_0 = n_2 + 1 \geq 1$，下界是 1；能否取到？取一条斜链（每个结点只有一个孩子），$n_2 = 0$，叶子恰为 1，且深度可以是任意 $k$。所以最少就是 $1$。追问：若限定**完全**二叉树呢？提示——用编号数「最后一层的叶子」加「倒数第二层没有孩子的结点」。
+**思路。** 叶子不一定都在第 $k$ 层，不能只数最底层现有的结点。把树放进同深度的满二叉树：从每片叶子所在的位置一直向左延伸到第 $k$ 层（已在第 $k$ 层就保持原位）。两片不同叶子互不为祖先，延伸后的路径仍经过各自的叶子位置，因而终点不同。于是每片叶子都对应一个不同的第 $k$ 层位置，最多有 $2^{k-1}$ 片叶子；满二叉树恰好达到上界。
+
+最少：由 $n_0 = n_2 + 1 \geq 1$，下界是 1。深度为 $k$ 的斜链只有末端一个结点是叶子，正好达到下界。追问：若限定**完全**二叉树呢？提示——用编号数「最后一层的叶子」加「倒数第二层没有孩子的结点」。
 
 **题二：什么二叉树的先序序列与后序序列相同？**
 
@@ -1130,4 +1172,4 @@ int huffman_decode(const HuffmanTree *tree, const char *bits, char *out, int out
 
 **题四：给定 Huffman 编码表和一段电文，手工译码从哪头读起？会不会有歧义？**
 
-**思路。** 必须从电文**左端**逐位读，按前缀性质匹配：任一时刻至多一个字符能与当前累计的位串匹配，故译码唯一。从尾部倒读则没有保障——前缀性质管的是开头而不是结尾。用本章编码表（`f`=0、`e`=111、`d`=101、`c`=100）译 `0111101`：`0` 是 `f`，`111` 是 `e`，`101` 是 `d`，恰好完整。若电文是 `011110`：译出 `f`、`e` 后剩下 `10`——`10` 不是任何编码，但它是 `c`/`d` 的真前缀，说明电文**不完整**；若剩余的位串连任何编码的前缀都不是，才是**损坏**。这两种情形分别对应实现里「结束时不在根」与「走到不存在的分支」两种报错。
+**思路。** 从电文**左端**逐位读：一旦匹配到完整码字，就立即输出相应字符，从下一位开始译下一个字符。前缀性质管的是开头，从尾部倒读没有这个保证。用本章的编码表译 `0111101`：`0` 是 `f`，`111` 是 `e`，`101` 是 `d`。如果最后一位丢失，译完 `f`、`e` 后只剩 `10`，还没到叶子，能看出电文不完整；如果最后一位翻转，末尾的 `101` 变成了 `100`，则会译出 `f`、`e`、`c`，无从判断这不是原文。

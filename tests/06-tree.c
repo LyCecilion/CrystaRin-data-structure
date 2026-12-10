@@ -18,6 +18,11 @@ static int count_nodes(const BiNode *root)
 
 int main(void)
 {
+    assert(bitree_create_level("@#") == NULL);
+    assert(bitree_create_preorder("@") == NULL);
+    assert(bitree_rebuild("", "", 0) == NULL);
+    assert(bitree_leaf_count(NULL) == 0);
+
     /* 层序建立：ABE@@CF# => A 左 B 右 E；B 无孩子；E 左 C 右 F */
     BiNode *small = bitree_create_level("ABE@@CF#");
     assert(small != NULL && small->data == 'A');
@@ -32,6 +37,40 @@ int main(void)
     assert(bitree_find(small, 'C') == small->rchild->lchild);
     assert(bitree_find(small, 'Z') == NULL);
     bitree_destroy(small);
+
+    /* 第 1024 个位置仍可放真结点；多一个占位也算超限。 */
+    char level_input[CREATE_QUEUE_CAPACITY + 3];
+    memset(level_input, 'A', CREATE_QUEUE_CAPACITY - 1);
+    level_input[CREATE_QUEUE_CAPACITY - 1] = 'Z';
+    level_input[CREATE_QUEUE_CAPACITY] = '#';
+    level_input[CREATE_QUEUE_CAPACITY + 1] = '\0';
+    BiNode *full = bitree_create_level(level_input);
+    assert(bitree_count(full) == CREATE_QUEUE_CAPACITY);
+    const BiNode *last = full;
+    while (last->lchild != NULL)
+    {
+        last = last->lchild;
+    }
+    assert(last->data == 'Z' && last->rchild == NULL);
+    levelorder(full);
+    printf("\n");
+    bitree_destroy(full);
+    level_input[CREATE_QUEUE_CAPACITY] = '@';
+    level_input[CREATE_QUEUE_CAPACITY + 1] = '#';
+    level_input[CREATE_QUEUE_CAPACITY + 2] = '\0';
+    assert(bitree_create_level(level_input) == NULL);
+
+    /* 左链恰好填满中序栈，再访问根的右孩子：结点总数可超过栈容量。 */
+    BiNode left_chain[TRAVERSE_STACK_CAPACITY];
+    BiNode right_leaf = {.data = 'R'};
+    left_chain[0] = (BiNode){.data = 'L', .rchild = &right_leaf};
+    for (int i = 1; i < TRAVERSE_STACK_CAPACITY; ++i)
+    {
+        left_chain[i] = (BiNode){.data = 'L'};
+        left_chain[i - 1].lchild = &left_chain[i];
+    }
+    inorder_iterative(left_chain);
+    printf("\n");
 
     /* 递归建立：带空位标记先序 "ABE@@CF#"? 不适用——换 T8 的先序串。
        T8 先序带空位：A B @ C D @ @ @ @ E @ F G H @ @ K @ @ @
@@ -177,22 +216,19 @@ int main(void)
     int decoded_len = huffman_decode(&hf, bits, decoded, 16);
     assert(decoded_len == 4);
     assert(decoded[0] == 'f' && decoded[1] == 'e' && decoded[2] == 'a' && decoded[3] == 'd');
-    /* 损坏电文：最后截掉一位 */
+    /* c、d 共用双亲：翻转末位仍能译出完整电文，但最后一个字符变了。 */
+    char last_bit = bits[nbits - 1];
+    bits[nbits - 1] = (last_bit == '0') ? '1' : '0';
+    assert(huffman_decode(&hf, bits, decoded, 16) == 4);
+    assert(memcmp(decoded, "feac", 4) == 0);
+
+    /* 截掉 d 的最后一位，结尾必定停在分支结点。 */
     bits[nbits - 1] = '\0';
-    /* 截掉的是 'd' 编码的最后一位，译码应失败或长度变短——
-       取决于截断后是否恰好仍构成完整前缀。改为追加一个非法后缀更确定：
-       但所有位都是 0/1 必然合法……验证「不完整电文」：用单个 '0' 截自长码 */
-    HuffmanCode ca;
-    huffman_encode(&hf, 0, &ca); /* a 的编码长 4 */
-    char incomplete[8];
-    incomplete[0] = ca.bits[0];
-    incomplete[1] = '\0'; /* 只有第一位，必然走不到叶子（根到任何叶子 >=1 步，但 a 需要 4 步） */
-    /* 若第一位恰好构成某个单字符编码则不能保证失败——f 的编码是 '1'，
-       而 a 的编码以 '0' 开头，单个 '0' 必停在半路 */
-    if (ca.bits[0] == '0')
-    {
-        assert(huffman_decode(&hf, incomplete, decoded, 16) == -1);
-    }
+    assert(huffman_decode(&hf, bits, decoded, 16) == -1);
+    bits[nbits - 1] = 'x';
+    assert(huffman_decode(&hf, bits, decoded, 16) == -1);
+    bits[nbits - 1] = last_bit;
+    assert(huffman_decode(&hf, bits, decoded, 3) == -1);
 
     printf("06-tree 全部断言通过\n");
     return 0;

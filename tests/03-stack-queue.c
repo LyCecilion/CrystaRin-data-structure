@@ -527,10 +527,9 @@ static void test_expression_templates(void)
     assert(strcmp(postfix, "8 1 2 3 4 - * + 5 + + 6 -") == 0);
     assert(infix_to_postfix("1 + 2 * 3", postfix, sizeof(postfix)));
     assert(strcmp(postfix, "1 2 3 * +") == 0);
+    assert(infix_to_postfix("total + ( tax * rate )", postfix, sizeof(postfix)));
+    assert(strcmp(postfix, "total tax rate * +") == 0);
     strcpy(postfix, "unchanged");
-    assert(!infix_to_postfix("( 1 + 2", postfix, sizeof(postfix)));
-    assert(strcmp(postfix, "unchanged") == 0);
-    assert(!infix_to_postfix("1 + 2 )", postfix, sizeof(postfix)));
     assert(!infix_to_postfix("1 + 2", postfix, 4));
     assert(strcmp(postfix, "unchanged") == 0);
 
@@ -551,9 +550,32 @@ static void test_expression_templates(void)
     assert(infix_eval("7 / 2", &value) && value == 3);
     value = 99;
     assert(!infix_eval("1 / 0", &value) && value == 99);
-    assert(!infix_eval("1 +", &value) && value == 99);
-    assert(!infix_eval("( 1 + 2", &value) && value == 99);
-    assert(!infix_eval("1 2", &value) && value == 99);
+
+    const char *const invalid[] = {
+        "", "   ", "1 +", "1 2", "1 2 +", "1 + ( ) 2", "1 ( 2 )", "( 1 ) 2",
+        "( )", "1 + * 2", "1 + 2 )", "( 1 + 2",
+    };
+    for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); ++i)
+    {
+        assert(!infix_to_postfix(invalid[i], postfix, sizeof(postfix)));
+        assert(strcmp(postfix, "unchanged") == 0);
+        assert(!infix_eval(invalid[i], &value) && value == 99);
+    }
+
+    char many_tokens[2 * INFIX_TOKENS + 2] = "1";
+    size_t end = 1;
+    for (int i = 1; i < INFIX_TOKENS / 2; ++i)
+    {
+        memcpy(many_tokens + end, " + 1", sizeof(" + 1"));
+        end += sizeof(" + 1") - 1;
+    }
+    char long_postfix[POSTFIX_CAPACITY];
+    assert(infix_to_postfix(many_tokens, long_postfix, sizeof(long_postfix)));
+    assert(postfix_eval(long_postfix, &value) && value == INFIX_TOKENS / 2);
+    memcpy(many_tokens + end, " + 1", sizeof(" + 1"));
+    strcpy(long_postfix, "unchanged");
+    assert(!infix_to_postfix(many_tokens, long_postfix, sizeof(long_postfix)));
+    assert(strcmp(long_postfix, "unchanged") == 0);
 }
 
 static void test_queue_and_stack_simulation(void)
@@ -562,8 +584,8 @@ static void test_queue_and_stack_simulation(void)
     qbs_init(&queue);
     int value = 0;
     assert(qbs_empty(&queue) && qbs_length(&queue) == 0);
-    assert(!qbs_dequeue(&queue, &value));
-    assert(!qbs_front(&queue, &value));
+    assert(!qbs_dequeue(&queue, &value) && value == 0);
+    assert(!qbs_front(&queue, &value) && value == 0);
     assert(qbs_enqueue(&queue, 1));
     assert(qbs_enqueue(&queue, 2));
     assert(qbs_enqueue(&queue, 3));
@@ -577,6 +599,26 @@ static void test_queue_and_stack_simulation(void)
     assert(qbs_dequeue(&queue, &value) && value == 4);
     assert(qbs_empty(&queue));
     assert(!qbs_dequeue(&queue, &value));
+
+    for (int i = 0; i < SEQ_CAPACITY; ++i)
+    {
+        assert(qbs_enqueue(&queue, i));
+    }
+    assert(!qbs_enqueue(&queue, SEQ_CAPACITY));
+    assert(qbs_front(&queue, &value) && value == 0);
+    assert(qbs_length(&queue) == SEQ_CAPACITY);
+    for (int i = SEQ_CAPACITY; i < 2 * SEQ_CAPACITY; ++i)
+    {
+        assert(qbs_enqueue(&queue, i));
+    }
+    assert(qbs_length(&queue) == 2 * SEQ_CAPACITY);
+    assert(qbs_dequeue(&queue, &value) && value == 0);
+    assert(!qbs_enqueue(&queue, 2 * SEQ_CAPACITY));
+    for (int i = 1; i < 2 * SEQ_CAPACITY; ++i)
+    {
+        assert(qbs_dequeue(&queue, &value) && value == i);
+    }
+    assert(qbs_empty(&queue));
 
     StackByQueues stack;
     sbq_init(&stack);
@@ -710,6 +752,19 @@ static void test_exercises(void)
     assert(sliding_window_max(values, 8, 0, out) == -1);
     assert(sliding_window_max(values, 8, 9, out) == -1);
     assert(sliding_window_max(values, 8, DEQUE_CAPACITY + 1, out) == -1);
+
+    int descending[2 * DEQUE_CAPACITY];
+    int maxima[DEQUE_CAPACITY + 1];
+    for (int i = 0; i < 2 * DEQUE_CAPACITY; ++i)
+    {
+        descending[i] = 2 * DEQUE_CAPACITY - i;
+    }
+    assert(sliding_window_max(descending, 2 * DEQUE_CAPACITY, DEQUE_CAPACITY, maxima) ==
+           DEQUE_CAPACITY + 1);
+    for (int i = 0; i <= DEQUE_CAPACITY; ++i)
+    {
+        assert(maxima[i] == descending[i]);
+    }
 }
 
 int main(void)

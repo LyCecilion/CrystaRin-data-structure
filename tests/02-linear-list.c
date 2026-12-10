@@ -1,4 +1,5 @@
 #include <assert.h>
+#include <limits.h>
 
 static void assert_seq_values(const SeqList *list, const int *expected, int count)
 {
@@ -333,9 +334,10 @@ static void test_circular_list_operations(void)
     circular_list_clear(&dest);
 }
 
-static void assert_dlist_nodes(const DListNode *sentinel, DListNode *const *expected, int count)
+static void assert_circular_dlist_nodes(const CircularDListNode *sentinel,
+                                        CircularDListNode *const *expected, int count)
 {
-    const DListNode *node = sentinel;
+    const CircularDListNode *node = sentinel;
     for (int i = 0; i < count; ++i)
     {
         assert(node->next == expected[i]);
@@ -345,33 +347,33 @@ static void assert_dlist_nodes(const DListNode *sentinel, DListNode *const *expe
     assert(node->next == sentinel && sentinel->prev == node);
 }
 
-static void test_dlist_operations(void)
+static void test_circular_dlist_operations(void)
 {
-    DListNode sentinel = {0};
-    dlist_init(&sentinel);
-    assert_dlist_nodes(&sentinel, NULL, 0);
-    assert(dlist_insert_before(&sentinel, 2));
-    DListNode *two = sentinel.next;
-    assert_dlist_nodes(&sentinel, (DListNode *[]){two}, 1);
-    assert(dlist_insert_before(two, 1));
-    DListNode *one = two->prev;
-    assert(dlist_insert_after(one, 3));
-    DListNode *three = one->next;
-    assert(dlist_insert_after(two, 4));
-    DListNode *four = two->next;
-    assert_dlist_nodes(&sentinel, (DListNode *[]){one, three, two, four}, 4);
+    CircularDListNode sentinel = {0};
+    circular_dlist_init(&sentinel);
+    assert_circular_dlist_nodes(&sentinel, NULL, 0);
+    assert(circular_dlist_insert_before(&sentinel, 2));
+    CircularDListNode *two = sentinel.next;
+    assert_circular_dlist_nodes(&sentinel, (CircularDListNode *[]){two}, 1);
+    assert(circular_dlist_insert_before(two, 1));
+    CircularDListNode *one = two->prev;
+    assert(circular_dlist_insert_after(one, 3));
+    CircularDListNode *three = one->next;
+    assert(circular_dlist_insert_after(two, 4));
+    CircularDListNode *four = two->next;
+    assert_circular_dlist_nodes(&sentinel, (CircularDListNode *[]){one, three, two, four}, 4);
     assert(one->value == 1 && three->value == 3 && two->value == 2 && four->value == 4);
-    dlist_delete_node(three);
-    assert_dlist_nodes(&sentinel, (DListNode *[]){one, two, four}, 3);
-    dlist_delete_node(one);
-    dlist_delete_node(four);
-    assert_dlist_nodes(&sentinel, (DListNode *[]){two}, 1);
-    dlist_delete_node(two);
-    assert_dlist_nodes(&sentinel, NULL, 0);
-    assert(dlist_insert_after(&sentinel, 5));
-    assert(dlist_insert_before(&sentinel, 6));
-    dlist_clear(&sentinel);
-    assert_dlist_nodes(&sentinel, NULL, 0);
+    circular_dlist_delete_node(three);
+    assert_circular_dlist_nodes(&sentinel, (CircularDListNode *[]){one, two, four}, 3);
+    circular_dlist_delete_node(one);
+    circular_dlist_delete_node(four);
+    assert_circular_dlist_nodes(&sentinel, (CircularDListNode *[]){two}, 1);
+    circular_dlist_delete_node(two);
+    assert_circular_dlist_nodes(&sentinel, NULL, 0);
+    assert(circular_dlist_insert_after(&sentinel, 5));
+    assert(circular_dlist_insert_before(&sentinel, 6));
+    circular_dlist_clear(&sentinel);
+    assert_circular_dlist_nodes(&sentinel, NULL, 0);
 }
 
 static void test_list_reverse_and_merge(void)
@@ -474,8 +476,10 @@ static void test_josephus(void)
     assert(josephus_survivor(1, 3) == 1);
     assert(josephus_survivor(5, 1) == 5);
     assert(josephus_survivor(5, 2) == 3);
+    assert(josephus_survivor(5, 3) == 4);
     assert(josephus_survivor(7, 3) == 4);
     assert(josephus_survivor(10, 2) == 5);
+    assert(josephus_survivor(3, INT_MAX) == (1 + INT_MAX % 3) % 3 + 1);
 }
 
 static void test_list_common_and_cycle_entry(void)
@@ -648,6 +652,110 @@ static void test_thinking_exercises(void)
     assert_seq_values(&list, NULL, 0);
 }
 
+static void test_list_max_twin_sum(void)
+{
+    const struct
+    {
+        int count;
+        int values[4];
+        bool valid;
+        int expected;
+    } cases[] = {
+        {0, {0}, false, 0},
+        {1, {7}, false, 0},
+        {3, {1, 2, 3}, false, 0},
+        {4, {-8, -3, -2, -4}, true, -5},
+        {2, {INT_MIN, 0}, true, INT_MIN},
+        {2, {INT_MAX, 0}, true, INT_MAX},
+        {4, {INT_MAX, 0, 0, 1}, false, 0},
+        {4, {0, INT_MIN, -1, 0}, false, 0},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i)
+    {
+        ListNode sentinel = {0};
+        int count = cases[i].count;
+        assert(list_build_back(&sentinel.next, cases[i].values, count));
+        ListNode *original[4];
+        for (int j = 0; j < count; ++j)
+        {
+            original[j] = list_at(&sentinel, j);
+        }
+        int sum = 17;
+        assert(list_max_twin_sum(&sentinel, &sum) == cases[i].valid);
+        assert(sum == (cases[i].valid ? cases[i].expected : 17));
+        assert_list_nodes(sentinel.next, original, count);
+        assert_list_values(sentinel.next, cases[i].values, count);
+        list_clear(&sentinel.next);
+    }
+}
+
+static void test_list_reorder_ends(void)
+{
+    for (int count = 0; count <= 5; ++count)
+    {
+        ListNode sentinel = {0};
+        assert(list_build_back(&sentinel.next, (const int[]){1, 2, 3, 4, 5}, count));
+        ListNode *expected[5];
+        for (int i = 0; i < count; ++i)
+        {
+            int index = i % 2 == 0 ? i / 2 : count - 1 - i / 2;
+            expected[i] = list_at(&sentinel, index);
+        }
+        list_reorder_ends(&sentinel);
+        assert_list_nodes(sentinel.next, expected, count);
+        list_clear(&sentinel.next);
+    }
+}
+
+static PolynomialTerm *new_test_term(int coefficient, int exponent, PolynomialTerm *next)
+{
+    PolynomialTerm *term = malloc(sizeof *term);
+    assert(term != NULL);
+    *term = (PolynomialTerm){.coefficient = coefficient, .exponent = exponent, .next = next};
+    return term;
+}
+
+static void test_polynomial_add(void)
+{
+    PolynomialTerm *a4 = new_test_term(4, 4, NULL);
+    PolynomialTerm *a0 = new_test_term(2, 0, new_test_term(3, 2, a4));
+    PolynomialTerm *b5 = new_test_term(1, 5, NULL);
+    PolynomialTerm *b1 = new_test_term(5, 1, new_test_term(-3, 2, b5));
+    PolynomialTerm a = {.next = a0};
+    PolynomialTerm b = {.next = b1};
+    polynomial_add(&a, &b);
+    assert(a.next == a0 && a0->next == b1 && b1->next == a4 && a4->next == b5);
+    assert(b5->next == NULL && b.next == NULL);
+    assert(a0->coefficient == 2 && b1->coefficient == 5);
+    assert(a4->coefficient == 4 && b5->coefficient == 1);
+    polynomial_clear(&a);
+    assert(a.next == NULL);
+
+    PolynomialTerm *negative = new_test_term(INT_MIN + 1, 1, new_test_term(7, 3, NULL));
+    PolynomialTerm *positive = new_test_term(INT_MAX - 1, 0, negative);
+    a.next = positive;
+    b.next = new_test_term(1, 0, new_test_term(-1, 1, NULL));
+    polynomial_add(&a, &b);
+    assert(a.next == positive && positive->coefficient == INT_MAX);
+    assert(positive->next == negative && negative->coefficient == INT_MIN);
+    assert(negative->next->coefficient == 7 && negative->next->next == NULL && b.next == NULL);
+    polynomial_clear(&a);
+
+    a.next = new_test_term(9, 2, NULL);
+    b.next = new_test_term(-9, 2, NULL);
+    polynomial_add(&a, &b);
+    assert(a.next == NULL && b.next == NULL);
+
+    PolynomialTerm *only = new_test_term(6, 1, NULL);
+    b.next = only;
+    polynomial_add(&a, &b);
+    assert(a.next == only && only->next == NULL && b.next == NULL);
+    polynomial_add(&a, &b);
+    assert(a.next == only && only->next == NULL && b.next == NULL);
+    polynomial_clear(&a);
+}
+
 int main(void)
 {
     test_seq_operations();
@@ -657,12 +765,15 @@ int main(void)
     test_list_partition();
     test_list_split_and_cycle();
     test_circular_list_operations();
-    test_dlist_operations();
+    test_circular_dlist_operations();
     test_list_reverse_and_merge();
     test_seq_merge_intersect_rotate();
     test_josephus();
     test_list_common_and_cycle_entry();
     test_static_list();
     test_thinking_exercises();
+    test_list_max_twin_sum();
+    test_list_reorder_ends();
+    test_polynomial_add();
     return 0;
 }

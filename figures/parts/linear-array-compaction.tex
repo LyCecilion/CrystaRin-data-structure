@@ -1,0 +1,40 @@
+%out 02-linear-list/array-compaction
+\begin{tikzpicture}[x=1.35cm]
+\foreach \i in {0,1,2,3}
+  \node[note] at (\i,.93) {\i};
+\foreach \step/\action/\r/\w/\values in {
+  0/{Skip 4}/0/0/{4,1,4,7},
+  1/{Copy 1}/1/0/{4,1,4,7},
+  2/{Skip 4}/2/1/{1,1,4,7},
+  3/{Copy 7}/3/1/{1,1,4,7},
+  4/{Result}/4/2/{1,7,4,7}}
+{
+  \begin{scope}[yshift=-1.45*\step cm]
+    \node[anchor=east] at (-.6,0) {\action};
+    \foreach \value [count=\i from 0] in \values {
+      \ifnum\i<\w
+        \node[selected node] (cell-\i) at (\i,0) {$\value$};
+      \else
+        \ifnum\step=4
+          \node[box,draw=muted,dashed,text=muted] (cell-\i) at (\i,0) {$\value$};
+        \else
+          \node[box] (cell-\i) at (\i,0) {$\value$};
+        \fi
+      \fi
+    }
+    \ifnum\step<4
+      \ifnum\r=\w
+        \node[note,above=1mm of cell-\r] {\texttt{read, write}};
+      \else
+        \node[note,above=1mm of cell-\r] {\texttt{read}};
+        \node[note,above=1mm of cell-\w] {\texttt{write}};
+      \fi
+      \ifodd\step
+        \draw[arr,accent,bend left=23] (cell-\r.south) to (cell-\w.south);
+      \fi
+    \else
+      \node[note,below=1mm of cell-1] {\texttt{length = 2}};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}
