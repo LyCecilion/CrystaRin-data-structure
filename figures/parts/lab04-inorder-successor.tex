@@ -1,0 +1,15 @@
+%out problems/04/inorder-successor
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.6mm}]
+  \node[tnode] (a) at (0,0) {A};
+  \node[tnode] (b) at (-1.5,-1) {B};
+  \node[tnode] (c) at (1.5,-1) {C};
+  \node[tnode] (d) at (-2.3,-2) {D};
+  \node[tnode] (e) at (-.7,-2) {E};
+  \node[tnode] (f) at (.8,-2) {F};
+  \node[tnode] (g) at (-1.35,-3) {G};
+  \node[tnode] (h) at (1.45,-3) {H};
+  \foreach \from/\to in {a/b,a/c,b/d,b/e,c/f,e/g,f/h} {
+    \draw (\from) -- (\to);
+  }
+\end{tikzpicture}

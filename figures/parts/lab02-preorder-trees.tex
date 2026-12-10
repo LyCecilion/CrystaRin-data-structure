@@ -1,0 +1,39 @@
+%out problems/02/lab02-preorder-trees
+\begin{tikzpicture}[
+    vertex/.style={circle,draw=ink,fill=blue!4,minimum size=6mm,inner sep=0pt},
+    edge/.style={draw=ink}
+]
+    \foreach \x/\b/\c/\example in {0/-0.5/-1/1,2.5/0.5/1/2,5/-0.5/0/3,7.5/0.5/0/4}{
+        \begin{scope}[xshift=\x cm]
+            \node[note] at (0,0.55) {\example};
+            \node[vertex] (A) at (0,0) {A};
+            \node[vertex] (B) at (\b,-0.7) {B};
+            \node[vertex] (C) at (\c,-1.4) {C};
+            \draw[edge] (A) -- (B) -- (C);
+        \end{scope}
+    }
+
+    \begin{scope}[xshift=1.75cm,yshift=-2.8cm]
+        \node[note] at (0,0.55) {5};
+        \node[vertex] (A) at (0,0) {A};
+        \node[vertex] (B) at (-0.75,-0.7) {B};
+        \node[vertex] (C) at (0.75,-0.7) {C};
+        \node[vertex] (D) at (0.2,-1.4) {D};
+        \draw[edge] (A) -- (B) (A) -- (C) -- (D);
+    \end{scope}
+
+    \begin{scope}[xshift=5.5cm,yshift=-2.8cm]
+        \node[note] at (0,0.55) {6};
+        \node[vertex] (A) at (0,0) {A};
+        \node[vertex] (B) at (-0.7,-0.7) {B};
+        \node[vertex] (C) at (-1.25,-1.4) {C};
+        \node[vertex] (D) at (-1.8,-2.1) {D};
+        \node[vertex] (E) at (-0.7,-2.1) {E};
+        \node[vertex] (F) at (0.7,-0.7) {F};
+        \node[vertex] (H) at (1.25,-1.4) {H};
+        \node[vertex] (I) at (1.8,-2.1) {I};
+        \node[vertex] (G) at (1.25,-2.8) {G};
+        \draw[edge] (A) -- (B) -- (C) -- (D) (C) -- (E)
+            (A) -- (F) -- (H) -- (I) -- (G);
+    \end{scope}
+\end{tikzpicture}

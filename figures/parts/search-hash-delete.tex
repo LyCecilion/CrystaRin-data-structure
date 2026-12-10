@@ -1,0 +1,17 @@
+%out 08-search/search-hash-delete
+\begin{tikzpicture}
+\node[note,anchor=east] at (-0.65,0) {before};
+\node[note,anchor=east] at (-0.65,-1.25) {after};
+\foreach \i/\value in {0/19,1/{},2/{},3/{},4/{},5/5,6/12} {
+    \node[note] at (\i,0.6) {\i};
+    \node[box] at (\i,0) {\value};
+}
+\node[selected node] (after0) at (0,-1.25) {19};
+\foreach \i in {1,2,3,4} {
+    \node[box] at (\i,-1.25) {};
+}
+\node[box] (after5) at (5,-1.25) {5};
+\node[selected node] (after6) at (6,-1.25) {$\times$};
+\draw[arr] (after5.east) -- (after6.west);
+\draw[arr] (after6.south) -- (6,-2.1) -- node[note,below] {wrap around} (0,-2.1) -- (after0.south);
+\end{tikzpicture}

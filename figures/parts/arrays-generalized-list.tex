@@ -1,0 +1,33 @@
+%out 05-array-list/arrays-generalized-list
+\begin{tikzpicture}[
+  value/.style={box,minimum width=10mm,minimum height=7mm,inner sep=0pt},
+  head link/.style={arr,draw=accent,densely dashed},
+  tail link/.style={arr}
+]
+\node[note,anchor=west] at (0,0.75) {Head / tail};
+\foreach \name/\x/\y/\head/\tail in {
+  c/1/0/{$a$}/{},s/4/0/{}/{\texttt{NULL}},
+  b/3/-1.25/{$b$}/{},z/6/-1.25/{$c$}/{\texttt{NULL}}
+} {
+  \node[value] (\name-h) at (\x,\y) {\head};
+  \node[value] (\name-t) at (\x+1,\y) {\tail};
+}
+\node[note,anchor=east] at (0.44,0) {$C$};
+\draw[tail link] (c-t) -- (s-h);
+\draw[head link] (s-h.south) -- (b-h.north);
+\draw[tail link] (b-t) -- (z-h);
+\node[note] at (1,-0.65) {head};
+\node[note] at (2,-0.65) {tail};
+
+\node[note,anchor=west] at (0,-2.2) {First child / next sibling};
+\node[value,selected node] (root) at (1,-2.95) {$C$};
+\node[value] (a) at (1,-4) {$a$};
+\node[value,selected node] (sub) at (4,-4) {list};
+\node[value] (b) at (4,-5.05) {$b$};
+\node[value] (c) at (6,-5.05) {$c$};
+\draw[head link] (root) -- (a) node[midway,note,left] {first child};
+\draw[head link] (sub) -- (b);
+\draw[tail link] (a) -- (sub) node[midway,note,above] {next sibling};
+\draw[tail link] (b) -- (c);
+\node[note,anchor=west] at (0,-5.85) {In the lower diagram, absent links are \texttt{NULL}.};
+\end{tikzpicture}

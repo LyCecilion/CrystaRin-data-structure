@@ -1,0 +1,28 @@
+%out 05-array-list/arrays-crosslist
+\begin{tikzpicture}[
+  row link/.style={arr},
+  column link/.style={arr,draw=accent,densely dashed},
+  entry/.style={selected node,minimum width=16mm}
+]
+\foreach \i in {1,2,3} {
+  \node[box] (r\i) at (0,-1.35*\i) {$R_{\i}$};
+  \node[box] (c\i) at (2.3*\i,0) {$C_{\i}$};
+}
+\node[entry] (a11) at (2.3,-1.35) {$(1,1,4)$};
+\node[entry] (a13) at (6.9,-1.35) {$(1,3,7)$};
+\node[entry] (a33) at (6.9,-4.05) {$(3,3,9)$};
+\draw[row link] (r1) -- (a11);
+\draw[row link] (a11) -- (a13);
+\draw[row link] (a13.east) -- ++(0.8,0) node[note,right] {\texttt{NULL}};
+\draw[row link] (r2.east) -- ++(0.8,0) node[note,right] {\texttt{NULL}};
+\draw[row link] (r3) -- (a33);
+\draw[row link] (a33.east) -- ++(0.8,0) node[note,right] {\texttt{NULL}};
+\draw[column link] (c1) -- (a11);
+\draw[column link] (a11.south) -- ++(0,-0.55) node[note,below] {\texttt{NULL}};
+\draw[column link] (c2.south) -- ++(0,-0.45) node[note,below] {\texttt{NULL}};
+\draw[column link] (c3) -- (a13);
+\draw[column link] (a13) -- (a33);
+\draw[column link] (a33.south) -- ++(0,-0.55) node[note,below] {\texttt{NULL}};
+\draw[row link] (0,-5) -- ++(0.65,0) node[note,right] {\texttt{right}};
+\draw[column link] (2.3,-5) -- ++(0.65,0) node[note,right] {\texttt{down}};
+\end{tikzpicture}

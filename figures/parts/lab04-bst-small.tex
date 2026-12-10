@@ -1,0 +1,13 @@
+%out problems/04/bst-small
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.6mm},
+  extreme/.style={tnode,draw=accent,fill=teal!12}]
+  \node[tnode] (root) at (0,0) {6};
+  \node[tnode] (left) at (-.9,-1) {4};
+  \node[tnode] (right) at (.9,-1) {8};
+  \node[extreme] (minimum) at (-1.6,-2) {2};
+  \node[extreme] (maximum) at (1.6,-2) {9};
+  \foreach \from/\to in {root/left,root/right,left/minimum,right/maximum} {
+    \draw (\from) -- (\to);
+  }
+\end{tikzpicture}

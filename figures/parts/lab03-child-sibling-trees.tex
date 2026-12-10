@@ -1,0 +1,67 @@
+%out problems/03/lab03-child-sibling-trees
+\begin{tikzpicture}[tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6.5mm,inner sep=.5mm}, sibling/.style={arr,draw=accent}]
+  \begin{scope}[shift={(0,0)}]
+    \node[note] at (0,.65) {(1a)};
+    \node[tnode] (p0A) at (0,0) {A};
+    \node[tnode] (p0B) at (-1.7,-0.9) {B};
+    \node[tnode] (p0C) at (0,-0.9) {C};
+    \node[tnode] (p0D) at (1.55,-0.9) {D};
+    \node[tnode] (p0E) at (-2.65,-1.8) {E};
+    \node[tnode] (p0F) at (-1.7,-1.8) {F};
+    \node[tnode] (p0G) at (-0.75,-1.8) {G};
+    \node[tnode] (p0H) at (1.05,-1.8) {H};
+    \node[tnode] (p0I) at (2.05,-1.8) {I};
+    \draw[ink] (p0A) -- (p0B);
+    \draw[ink] (p0A) -- (p0C);
+    \draw[ink] (p0A) -- (p0D);
+    \draw[ink] (p0B) -- (p0E);
+    \draw[ink] (p0B) -- (p0F);
+    \draw[ink] (p0B) -- (p0G);
+    \draw[ink] (p0D) -- (p0H);
+    \draw[ink] (p0D) -- (p0I);
+  \end{scope}
+  \begin{scope}[shift={(6.25,0)}]
+    \node[note] at (0,.65) {(1b)};
+    \node[tnode] (p1A) at (0,0) {A};
+    \node[tnode] (p1B) at (-0.85,-0.85) {B};
+    \node[tnode] (p1C) at (0.05,-1.7) {C};
+    \node[tnode] (p1D) at (0.95,-2.55) {D};
+    \node[tnode] (p1E) at (-2.55,-1.7) {E};
+    \node[tnode] (p1F) at (-1.65,-2.55) {F};
+    \node[tnode] (p1G) at (-0.75,-3.4) {G};
+    \node[tnode] (p1H) at (0.35,-3.4) {H};
+    \node[tnode] (p1I) at (1.2,-4.25) {I};
+    \draw[arr] (p1A) -- (p1B);
+    \draw[arr] (p1B) -- (p1E);
+    \draw[arr] (p1D) -- (p1H);
+    \draw[sibling] (p1B) -- (p1C);
+    \draw[sibling] (p1C) -- (p1D);
+    \draw[sibling] (p1E) -- (p1F);
+    \draw[sibling] (p1F) -- (p1G);
+    \draw[sibling] (p1H) -- (p1I);
+  \end{scope}
+  \begin{scope}[shift={(0,-5.4)}]
+    \node[note] at (0,.65) {(2a)};
+    \node[tnode] (p2a) at (0,0) {a};
+    \node[tnode] (p2b) at (-0.95,-0.95) {b};
+    \node[tnode] (p2c) at (0,-0.95) {c};
+    \node[tnode] (p2d) at (0.95,-0.95) {d};
+    \draw[ink] (p2a) -- (p2b);
+    \draw[ink] (p2a) -- (p2c);
+    \draw[ink] (p2a) -- (p2d);
+  \end{scope}
+  \begin{scope}[shift={(6.25,-5.4)}]
+    \node[note] at (0,.65) {(2b)};
+    \node[tnode] (p3a) at (0,0) {a};
+    \node[tnode] (p3b) at (-0.9,-0.85) {b};
+    \node[tnode] (p3c) at (0,-1.7) {c};
+    \node[tnode] (p3d) at (0.9,-2.55) {d};
+    \draw[arr] (p3a) -- (p3b);
+    \draw[sibling] (p3b) -- (p3c);
+    \draw[sibling] (p3c) -- (p3d);
+  \end{scope}
+  \begin{scope}[shift={(0,-7.65)}]
+    \node[note] at (0,.65) {(3)};
+    \node[tnode] (p4A) at (0,0) {A};
+  \end{scope}
+\end{tikzpicture}

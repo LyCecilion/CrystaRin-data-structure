@@ -1,0 +1,16 @@
+%out problems/04/bst-branched
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.6mm},
+  extreme/.style={tnode,draw=accent,fill=teal!12}]
+  \node[tnode] (root) at (0,0) {60};
+  \node[tnode] (left) at (-1.5,-1) {40};
+  \node[tnode] (right) at (1.5,-1) {80};
+  \node[extreme] (minimum) at (-2.25,-2) {30};
+  \node[tnode] (fifty) at (-.75,-2) {50};
+  \node[tnode] (sixtyeight) at (.75,-2) {68};
+  \node[extreme] (maximum) at (2.25,-2) {98};
+  \node[tnode] (thirtysix) at (-1.55,-3) {36};
+  \foreach \from/\to in {root/left,root/right,left/minimum,left/fifty,right/sixtyeight,right/maximum,minimum/thirtysix} {
+    \draw (\from) -- (\to);
+  }
+\end{tikzpicture}

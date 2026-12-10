@@ -1,0 +1,31 @@
+%out 04-string/strings-kmp-shift
+\begin{tikzpicture}
+  \node[note,anchor=east] at (-.45,2.4) {$T$};
+  \node[note,anchor=east] at (-.45,1.2) {$P$ before};
+  \node[note,anchor=east] at (-.45,0) {$P$ after};
+
+  \foreach \i/\letter in {4/A,5/B,6/C,7/D,8/A,9/B,10/{\textvisiblespace},11/A,12/B,13/C,14/D} {
+    \ifnum\i=8
+      \node[selected node,minimum width=7mm] at ({.7*(\i-4)},2.4) {\letter};
+    \else
+      \ifnum\i=9
+        \node[selected node,minimum width=7mm] at ({.7*(\i-4)},2.4) {\letter};
+      \else
+        \node[box,minimum width=7mm] at ({.7*(\i-4)},2.4) {\letter};
+      \fi
+    \fi
+    \node[note] at ({.7*(\i-4)},2.95) {\i};
+  }
+  \foreach \i/\letter in {0/A,1/B,2/C,3/D,4/A,5/B,6/F} {
+    \node[box,minimum width=7mm] at ({.7*\i},1.2) {\letter};
+  }
+  \foreach \i/\letter in {0/A,1/B} {
+    \node[selected node,minimum width=7mm] at ({.7*(\i+4)},0) {\letter};
+  }
+  \foreach \i/\letter in {2/C,3/D,4/A,5/B,6/F} {
+    \node[box,minimum width=7mm] at ({.7*(\i+4)},0) {\letter};
+  }
+  \draw[arr,dashed] (4.2,1.55) -- (4.2,2.05);
+  \draw[arr,dashed] (4.2,.35) -- (4.2,.85);
+  \draw[arr] (0,.6) -- node[note,below] {shift 4} (2.8,.6);
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+%out problems/03/lab03-predecessor-tree
+\begin{tikzpicture}[tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6.5mm,inner sep=.5mm}]
+  \begin{scope}[shift={(0,0)}]
+    \node[tnode] (p0A) at (0,0) {A};
+    \node[tnode] (p0B) at (-1.25,-0.9) {B};
+    \node[tnode] (p0C) at (1.25,-0.9) {C};
+    \node[tnode] (p0D) at (-1.9,-1.8) {D};
+    \node[tnode] (p0E) at (-0.6,-1.8) {E};
+    \node[tnode] (p0F) at (0.7,-1.8) {F};
+    \node[tnode] (p0G) at (-1.15,-2.7) {G};
+    \node[tnode] (p0H) at (1.25,-2.7) {H};
+    \draw[ink] (p0A) -- (p0B);
+    \draw[ink] (p0A) -- (p0C);
+    \draw[ink] (p0B) -- (p0D);
+    \draw[ink] (p0B) -- (p0E);
+    \draw[ink] (p0C) -- (p0F);
+    \draw[ink] (p0E) -- (p0G);
+    \draw[ink] (p0F) -- (p0H);
+  \end{scope}
+\end{tikzpicture}

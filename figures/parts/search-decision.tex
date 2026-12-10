@@ -1,0 +1,21 @@
+%out 08-search/search-decision
+\begin{tikzpicture}
+\tikzset{key/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=1pt},
+         gap/.style={box,fill=white,font=\footnotesize\sffamily,minimum height=5mm,inner sep=2pt}}
+\node[key] (k15) at (3.8,0) {15};
+\node[key] (k4) at (1.35,-1.05) {4};
+\node[key] (k28) at (5.75,-1.05) {28};
+\node[key] (k9) at (2.25,-2.1) {9};
+\node[key] (k21) at (4.5,-2.1) {21};
+\node[key] (k36) at (7,-2.1) {36};
+\node[gap] (g0) at (0.35,-2.1) {$<4$};
+\foreach \id/\x/\lo/\hi in {1/1.55/4/9,2/2.95/9/15,3/3.9/15/21,4/5.1/21/28,5/6.4/28/36} {
+    \node[gap] (g\id) at (\x,-3.15) {$(\lo,\hi)$};
+}
+\node[gap] (g6) at (7.6,-3.15) {$>36$};
+\draw[arr] (k15) -- node[note,above left] {$<$} (k4);
+\draw[arr] (k15) -- node[note,above right] {$>$} (k28);
+\foreach \src/\dst in {k4/g0,k4/k9,k28/k21,k28/k36,k9/g1,k9/g2,k21/g3,k21/g4,k36/g5,k36/g6} {
+    \draw[arr] (\src) -- (\dst);
+}
+\end{tikzpicture}

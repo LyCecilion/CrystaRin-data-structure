@@ -1,0 +1,95 @@
+%out problems/03/lab03-mirror-trees
+\begin{tikzpicture}[tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6.5mm,inner sep=.5mm}]
+  \begin{scope}[shift={(0,0)}]
+    \node[note] at (0,.65) {(1a)};
+    \node[tnode] (p0A) at (0,0) {A};
+    \node[tnode] (p0B) at (-0.85,-0.85) {B};
+    \node[tnode] (p0C) at (-1.45,-1.7) {C};
+    \node[tnode] (p0D) at (-1.9,-2.55) {D};
+    \node[tnode] (p0E) at (-1,-2.55) {E};
+    \node[tnode] (p0F) at (0.85,-0.85) {F};
+    \node[tnode] (p0H) at (1.45,-1.7) {H};
+    \node[tnode] (p0I) at (2.05,-2.55) {I};
+    \node[tnode] (p0G) at (1.6,-3.4) {G};
+    \draw[ink] (p0A) -- (p0B);
+    \draw[ink] (p0B) -- (p0C);
+    \draw[ink] (p0C) -- (p0D);
+    \draw[ink] (p0C) -- (p0E);
+    \draw[ink] (p0A) -- (p0F);
+    \draw[ink] (p0F) -- (p0H);
+    \draw[ink] (p0H) -- (p0I);
+    \draw[ink] (p0I) -- (p0G);
+  \end{scope}
+  \begin{scope}[shift={(5.25,0)}]
+    \node[note] at (0,.65) {(1b)};
+    \node[tnode] (p1A) at (0,0) {A};
+    \node[tnode] (p1B) at (0.85,-0.85) {B};
+    \node[tnode] (p1C) at (1.45,-1.7) {C};
+    \node[tnode] (p1D) at (1.9,-2.55) {D};
+    \node[tnode] (p1E) at (1,-2.55) {E};
+    \node[tnode] (p1F) at (-0.85,-0.85) {F};
+    \node[tnode] (p1H) at (-1.45,-1.7) {H};
+    \node[tnode] (p1I) at (-2.05,-2.55) {I};
+    \node[tnode] (p1G) at (-1.6,-3.4) {G};
+    \draw[ink] (p1A) -- (p1B);
+    \draw[ink] (p1B) -- (p1C);
+    \draw[ink] (p1C) -- (p1D);
+    \draw[ink] (p1C) -- (p1E);
+    \draw[ink] (p1A) -- (p1F);
+    \draw[ink] (p1F) -- (p1H);
+    \draw[ink] (p1H) -- (p1I);
+    \draw[ink] (p1I) -- (p1G);
+  \end{scope}
+  \begin{scope}[shift={(0,-4.65)}]
+    \node[note] at (0,.65) {(2a)};
+    \node[tnode] (p2a) at (0,0) {a};
+    \node[tnode] (p2b) at (-0.6,-0.8) {b};
+    \node[tnode] (p2c) at (0,-1.6) {c};
+    \node[tnode] (p2d) at (0.6,-2.4) {d};
+    \draw[ink] (p2a) -- (p2b);
+    \draw[ink] (p2b) -- (p2c);
+    \draw[ink] (p2c) -- (p2d);
+  \end{scope}
+  \begin{scope}[shift={(5.25,-4.65)}]
+    \node[note] at (0,.65) {(2b)};
+    \node[tnode] (p3a) at (0,0) {a};
+    \node[tnode] (p3b) at (0.6,-0.8) {b};
+    \node[tnode] (p3c) at (0,-1.6) {c};
+    \node[tnode] (p3d) at (-0.6,-2.4) {d};
+    \draw[ink] (p3a) -- (p3b);
+    \draw[ink] (p3b) -- (p3c);
+    \draw[ink] (p3c) -- (p3d);
+  \end{scope}
+  \begin{scope}[shift={(0,-8.3)}]
+    \node[note] at (0,.65) {(3a)};
+    \node[tnode] (p4a) at (0,0) {a};
+    \node[tnode] (p4b) at (-1,-0.9) {b};
+    \node[tnode] (p4c) at (1,-0.9) {c};
+    \node[tnode] (p4d) at (-1.5,-1.8) {d};
+    \node[tnode] (p4e) at (-0.5,-1.8) {e};
+    \node[tnode] (p4f) at (0.5,-1.8) {f};
+    \node[tnode] (p4g) at (1.5,-1.8) {g};
+    \draw[ink] (p4a) -- (p4b);
+    \draw[ink] (p4a) -- (p4c);
+    \draw[ink] (p4b) -- (p4d);
+    \draw[ink] (p4b) -- (p4e);
+    \draw[ink] (p4c) -- (p4f);
+    \draw[ink] (p4c) -- (p4g);
+  \end{scope}
+  \begin{scope}[shift={(5.25,-8.3)}]
+    \node[note] at (0,.65) {(3b)};
+    \node[tnode] (p5a) at (0,0) {a};
+    \node[tnode] (p5b) at (1,-0.9) {b};
+    \node[tnode] (p5c) at (-1,-0.9) {c};
+    \node[tnode] (p5d) at (1.5,-1.8) {d};
+    \node[tnode] (p5e) at (0.5,-1.8) {e};
+    \node[tnode] (p5f) at (-0.5,-1.8) {f};
+    \node[tnode] (p5g) at (-1.5,-1.8) {g};
+    \draw[ink] (p5a) -- (p5b);
+    \draw[ink] (p5a) -- (p5c);
+    \draw[ink] (p5b) -- (p5d);
+    \draw[ink] (p5b) -- (p5e);
+    \draw[ink] (p5c) -- (p5f);
+    \draw[ink] (p5c) -- (p5g);
+  \end{scope}
+\end{tikzpicture}

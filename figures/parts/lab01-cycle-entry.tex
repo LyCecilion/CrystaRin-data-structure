@@ -1,0 +1,14 @@
+%out problems/01/cycle-entry
+\begin{tikzpicture}
+\node[box] (a) at (0,0) {a};
+\node[box] (b) at (1.4,0) {b};
+\node[selected node] (c) at (2.8,0) {a};
+\node[box] (d) at (4.2,0) {d};
+\foreach \name/\index in {a/0,b/1,c/2,d/3} {
+  \node[note,below=2mm of \name] {\index};
+}
+\draw[arr] (a)--(b);
+\draw[arr] (b)--(c);
+\draw[arr] (c)--(d);
+\draw[arr,accent,rounded corners=2pt] (d.north)--++(0,.5)-|(c.north);
+\end{tikzpicture}

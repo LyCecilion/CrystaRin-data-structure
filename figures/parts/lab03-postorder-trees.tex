@@ -1,0 +1,65 @@
+%out problems/03/lab03-postorder-trees
+\begin{tikzpicture}[tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6.5mm,inner sep=.5mm}]
+  \begin{scope}[shift={(0,0)}]
+    \node[note] at (0,.65) {(1)};
+    \node[tnode] (p0A) at (0,0) {A};
+    \node[tnode] (p0B) at (-0.6,-0.8) {B};
+    \node[tnode] (p0C) at (-1.2,-1.6) {C};
+    \draw[ink] (p0A) -- (p0B);
+    \draw[ink] (p0B) -- (p0C);
+  \end{scope}
+  \begin{scope}[shift={(2,0)}]
+    \node[note] at (0,.65) {(2)};
+    \node[tnode] (p1A) at (0,0) {A};
+    \node[tnode] (p1B) at (0.6,-0.8) {B};
+    \node[tnode] (p1C) at (1.2,-1.6) {C};
+    \draw[ink] (p1A) -- (p1B);
+    \draw[ink] (p1B) -- (p1C);
+  \end{scope}
+  \begin{scope}[shift={(4.75,0)}]
+    \node[note] at (0,.65) {(3)};
+    \node[tnode] (p2A) at (0,0) {A};
+    \node[tnode] (p2B) at (-0.6,-0.8) {B};
+    \node[tnode] (p2C) at (0,-1.6) {C};
+    \draw[ink] (p2A) -- (p2B);
+    \draw[ink] (p2B) -- (p2C);
+  \end{scope}
+  \begin{scope}[shift={(0,-3.05)}]
+    \node[note] at (0,.65) {(4)};
+    \node[tnode] (p3A) at (0,0) {A};
+    \node[tnode] (p3B) at (0.6,-0.8) {B};
+    \node[tnode] (p3C) at (0,-1.6) {C};
+    \draw[ink] (p3A) -- (p3B);
+    \draw[ink] (p3B) -- (p3C);
+  \end{scope}
+  \begin{scope}[shift={(2.7,-3.05)}]
+    \node[note] at (0,.65) {(5)};
+    \node[tnode] (p4A) at (0,0) {A};
+    \node[tnode] (p4B) at (-0.6,-0.8) {B};
+    \node[tnode] (p4C) at (0.6,-0.8) {C};
+    \node[tnode] (p4D) at (0,-1.6) {D};
+    \draw[ink] (p4A) -- (p4B);
+    \draw[ink] (p4A) -- (p4C);
+    \draw[ink] (p4C) -- (p4D);
+  \end{scope}
+  \begin{scope}[shift={(6,-3.05)}]
+    \node[note] at (0,.65) {(6)};
+    \node[tnode] (p5A) at (0,0) {A};
+    \node[tnode] (p5B) at (-0.85,-0.85) {B};
+    \node[tnode] (p5C) at (-1.45,-1.7) {C};
+    \node[tnode] (p5D) at (-1.9,-2.55) {D};
+    \node[tnode] (p5E) at (-1,-2.55) {E};
+    \node[tnode] (p5F) at (0.85,-0.85) {F};
+    \node[tnode] (p5H) at (1.45,-1.7) {H};
+    \node[tnode] (p5I) at (2.05,-2.55) {I};
+    \node[tnode] (p5G) at (1.6,-3.4) {G};
+    \draw[ink] (p5A) -- (p5B);
+    \draw[ink] (p5B) -- (p5C);
+    \draw[ink] (p5C) -- (p5D);
+    \draw[ink] (p5C) -- (p5E);
+    \draw[ink] (p5A) -- (p5F);
+    \draw[ink] (p5F) -- (p5H);
+    \draw[ink] (p5H) -- (p5I);
+    \draw[ink] (p5I) -- (p5G);
+  \end{scope}
+\end{tikzpicture}

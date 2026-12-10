@@ -1,0 +1,41 @@
+%out 08-search/search-avl-lr
+\begin{tikzpicture}
+\tikzset{key/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0pt},
+         pivot/.style={key,draw=accent,fill=teal!12},
+         subtree/.style={box,font=\footnotesize\sffamily,minimum height=5mm,minimum width=6mm,inner sep=1pt}}
+\begin{scope}
+    \node[note] at (0,0.65) {before};
+    \node[key] (a) at (0,0) {A};
+    \node[key] (b) at (-0.8,-1) {B};
+    \node[pivot] (c) at (-0.15,-2) {C};
+    \node[subtree] (t1) at (-1.55,-2) {$T_1$};
+    \node[subtree] (t2) at (-0.7,-3) {$T_2$};
+    \node[subtree] (t3) at (0.4,-3) {$T_3$};
+    \node[subtree] (t4) at (0.85,-1) {$T_4$};
+    \draw (t1) -- (b) -- (a) -- (t4) (b) -- (c) (t2) -- (c) -- (t3);
+\end{scope}
+\begin{scope}[xshift=3.85cm]
+    \node[note] at (0,0.65) {left at B};
+    \node[key] (a) at (0,0) {A};
+    \node[pivot] (c) at (-0.65,-1) {C};
+    \node[key] (b) at (-1.2,-2) {B};
+    \node[subtree] (t1) at (-1.75,-3) {$T_1$};
+    \node[subtree] (t2) at (-0.65,-3) {$T_2$};
+    \node[subtree] (t3) at (0.05,-2) {$T_3$};
+    \node[subtree] (t4) at (0.85,-1) {$T_4$};
+    \draw (t1) -- (b) -- (t2) (b) -- (c) -- (a) -- (t4) (c) -- (t3);
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+    \node[note] at (0,0.65) {right at A};
+    \node[pivot] (c) at (0,0) {C};
+    \node[key] (b) at (-0.85,-1) {B};
+    \node[key] (a) at (0.85,-1) {A};
+    \node[subtree] (t1) at (-1.45,-2) {$T_1$};
+    \node[subtree] (t2) at (-0.55,-2) {$T_2$};
+    \node[subtree] (t3) at (0.55,-2) {$T_3$};
+    \node[subtree] (t4) at (1.45,-2) {$T_4$};
+    \draw (t1) -- (b) -- (c) -- (a) -- (t4) (b) -- (t2) (a) -- (t3);
+\end{scope}
+\draw[arr] (1.28,-1.15) -- (1.95,-1.15);
+\draw[arr] (5.12,-1.15) -- (5.78,-1.15);
+\end{tikzpicture}

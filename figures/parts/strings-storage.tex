@@ -1,0 +1,27 @@
+%out 04-string/strings-storage
+\begin{tikzpicture}
+  \node[note,anchor=east] at (0,2.25) {Array};
+  \foreach \i/\letter in {0/h,1/e,2/l,3/l,4/o,5/{\texttt{\textbackslash 0}}} {
+    \node[box,minimum width=8mm] at ({.8*\i+.5},2.25) {\letter};
+  }
+  \node[note,anchor=west] at (5.1,2.25) {\texttt{length = 5}};
+
+  \node[note,anchor=east] at (0,1.1) {One byte per node};
+  \foreach \i/\letter in {0/h,1/e,2/l,3/l,4/o} {
+    \node[box,minimum width=7mm] (n\i) at ({1.03*\i+.5},1.1) {\letter};
+  }
+  \node[note,anchor=west] (end) at (5.25,1.1) {\texttt{NULL}};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4} {
+    \draw[arr] (n\i) -- (n\j);
+  }
+  \draw[arr] (n4) -- (end);
+
+  \node[note,anchor=east] at (0,0) {Four bytes per node};
+  \node[box,minimum width=21mm] (first) at (1.15,0) {\texttt{h e l l}};
+  \node[box,minimum width=21mm] (tail) at (4,0) {\texttt{o - - -}};
+  \node[note,anchor=west] (last) at (5.42,0) {\texttt{NULL}};
+  \draw[arr] (first) -- (tail);
+  \draw[arr] (tail) -- (last);
+  \node[note,below=2mm of first] {\texttt{first}};
+  \node[note,below=2mm of tail] {\texttt{tail}};
+\end{tikzpicture}

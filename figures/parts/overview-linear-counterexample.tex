@@ -1,0 +1,11 @@
+%out 01-overview/linear-counterexample
+\begin{tikzpicture}
+\node[selected node] (a) at (0,0) {$A$};
+\node[selected node] (b) at (1.35,0) {$B$};
+\node[selected node] (c) at (2.7,0) {$C$};
+\node[box] (d) at (4.85,.75) {$D$};
+\node[box] (e) at (5.55,-.5) {$E$};
+\node[box] (f) at (4.15,-.5) {$F$};
+\foreach \src/\dst in {a/b,b/c,d/e,e/f,f/d}
+  \draw[arr] (\src) -- (\dst);
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+%out problems/02/lab02-mirror-tree
+\begin{tikzpicture}[
+    vertex/.style={circle,draw=ink,fill=blue!4,minimum size=6mm,inner sep=0pt},
+    edge/.style={draw=ink}
+]
+    \node[note] at (0,0.7) {Before};
+    \node[note] at (6,0.7) {After};
+    \foreach \x/\direction in {0/1,6/-1}{
+        \begin{scope}[xshift=\x cm,xscale=\direction]
+            \node[vertex] (A) at (0,0) {A};
+            \node[vertex] (B) at (-0.5,-0.7) {B};
+            \node[vertex] (C) at (-1,-1.4) {C};
+            \draw[edge] (A) -- (B) -- (C);
+
+            \begin{scope}[yshift=-2.4cm]
+                \node[vertex] (A) at (0,0) {A};
+                \node[vertex] (B) at (-1,-0.7) {B};
+                \node[vertex] (C) at (1,-0.7) {C};
+                \node[vertex] (D) at (-1.5,-1.4) {D};
+                \node[vertex] (E) at (-0.5,-1.4) {E};
+                \node[vertex] (F) at (0.5,-1.4) {F};
+                \node[vertex] (G) at (1.5,-1.4) {G};
+                \draw[edge] (A) -- (B) (A) -- (C) (B) -- (D) (B) -- (E)
+                    (C) -- (F) (C) -- (G);
+            \end{scope}
+
+            \begin{scope}[yshift=-4.8cm]
+                \node[vertex] (A) at (0,0) {A};
+                \node[vertex] (B) at (-0.7,-0.7) {B};
+                \node[vertex] (C) at (-1.25,-1.4) {C};
+                \node[vertex] (D) at (-1.8,-2.1) {D};
+                \node[vertex] (E) at (-0.7,-2.1) {E};
+                \node[vertex] (F) at (0.7,-0.7) {F};
+                \node[vertex] (H) at (1.25,-1.4) {H};
+                \node[vertex] (I) at (1.8,-2.1) {I};
+                \node[vertex] (G) at (1.25,-2.8) {G};
+                \draw[edge] (A) -- (B) -- (C) -- (D) (C) -- (E)
+                    (A) -- (F) -- (H) -- (I) -- (G);
+            \end{scope}
+        \end{scope}
+    }
+\end{tikzpicture}

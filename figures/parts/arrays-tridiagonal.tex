@@ -1,0 +1,18 @@
+%out 05-array-list/arrays-tridiagonal
+\begin{tikzpicture}[cell/.style={box,minimum height=8mm,minimum width=8mm,inner sep=0pt}]
+\foreach \i in {1,...,4} {
+  \node[note] at (0,-0.8*\i) {$i=\i$};
+  \node[note] at (0.8*\i,0) {$j=\i$};
+  \foreach \j in {1,...,4} {
+    \pgfmathtruncatemacro\distance{abs(\i-\j)}
+    \ifnum\distance<2
+      \pgfmathtruncatemacro\slot{2*\i+\j-3}
+      \node[cell,draw=accent,fill=teal!12] at (0.8*\j,-0.8*\i) {$\slot$};
+    \else
+      \node[cell,fill=white,text=muted] at (0.8*\j,-0.8*\i) {--};
+    \fi
+  }
+}
+\node[note,anchor=west] at (3.9,-1.5) {Number: packed index};
+\node[note,anchor=west] at (3.9,-2.15) {Dash: not stored};
+\end{tikzpicture}

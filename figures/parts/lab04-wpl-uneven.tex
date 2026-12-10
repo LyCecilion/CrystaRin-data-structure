@@ -1,0 +1,14 @@
+%out problems/04/wpl-uneven
+\begin{tikzpicture}[
+  tnode/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0.6mm},
+  leaf/.style={tnode,draw=accent,fill=teal!12}]
+  \node[tnode] (root) at (0,0) {};
+  \node[tnode] (left) at (-1,-1) {};
+  \node[leaf] (ten) at (1,-1) {10};
+  \node[tnode] (lower) at (-1.7,-2) {};
+  \node[leaf] (nine) at (-.3,-2) {9};
+  \node[leaf] (eight) at (-2.4,-3) {8};
+  \foreach \from/\to in {root/left,root/ten,left/lower,left/nine,lower/eight} {
+    \draw (\from) -- (\to);
+  }
+\end{tikzpicture}

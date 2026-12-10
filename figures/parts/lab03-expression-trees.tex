@@ -1,0 +1,47 @@
+%out problems/03/lab03-expression-trees
+\begin{tikzpicture}[tnode/.style={circle,draw=ink,fill=blue!4,minimum size=6.5mm,inner sep=.5mm}]
+  \begin{scope}[shift={(0,0)}]
+    \node[note] at (0,.65) {(1)};
+    \node[tnode] (p0M) at (0,0) {$\ast$};
+    \node[tnode] (p0P) at (-0.9,-0.9) {$+$};
+    \node[tnode] (p0S) at (0.9,-0.9) {$-$};
+    \node[tnode] (p0a) at (-1.35,-1.8) {a};
+    \node[tnode] (p0b) at (-0.45,-1.8) {b};
+    \node[tnode] (p0c) at (0.45,-1.8) {c};
+    \node[tnode] (p0d) at (1.35,-1.8) {d};
+    \draw[ink] (p0M) -- (p0P);
+    \draw[ink] (p0M) -- (p0S);
+    \draw[ink] (p0P) -- (p0a);
+    \draw[ink] (p0P) -- (p0b);
+    \draw[ink] (p0S) -- (p0c);
+    \draw[ink] (p0S) -- (p0d);
+  \end{scope}
+  \begin{scope}[shift={(3.7,0)}]
+    \node[note] at (0,.65) {(2)};
+    \node[tnode] (p1P) at (0,0) {$+$};
+    \node[tnode] (p1a) at (-0.65,-0.85) {a};
+    \node[tnode] (p1M) at (0.65,-0.85) {$\ast$};
+    \node[tnode] (p1b) at (0.05,-1.7) {b};
+    \node[tnode] (p1S) at (1.25,-1.7) {$-$};
+    \node[tnode] (p1c) at (0.7,-2.55) {c};
+    \node[tnode] (p1d) at (1.8,-2.55) {d};
+    \draw[ink] (p1P) -- (p1a);
+    \draw[ink] (p1P) -- (p1M);
+    \draw[ink] (p1M) -- (p1b);
+    \draw[ink] (p1M) -- (p1S);
+    \draw[ink] (p1S) -- (p1c);
+    \draw[ink] (p1S) -- (p1d);
+  \end{scope}
+  \begin{scope}[shift={(7.45,0)}]
+    \node[note] at (0,.65) {(3)};
+    \node[tnode] (p2P) at (0,0) {$+$};
+    \node[tnode] (p2a) at (-0.55,-0.85) {a};
+    \node[tnode] (p2b) at (0.55,-0.85) {b};
+    \draw[ink] (p2P) -- (p2a);
+    \draw[ink] (p2P) -- (p2b);
+  \end{scope}
+  \begin{scope}[shift={(9.7,0)}]
+    \node[note] at (0,.65) {(4)};
+    \node[tnode] (p3x) at (0,0) {x};
+  \end{scope}
+\end{tikzpicture}

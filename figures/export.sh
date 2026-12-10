@@ -1,7 +1,8 @@
 #!/bin/sh
 # Assemble chapters.tex from the shared preamble plus every parts/*.tex listed
 # in parts-order.txt. Each part is one tightly cropped PDF page. A part whose
-# first line is '%out chapter/name' is exported to notes/chapter/images/name.svg.
+# first line is '%out chapter/name' is exported to notes/chapter/images/name.svg;
+# '%out problems/lab/name' instead exports to problems/lab/images/name.svg.
 set -eu
 cd "$(dirname "$0")"
 work=$(mktemp -d)
@@ -18,8 +19,12 @@ for part in $(cat parts-order.txt); do
     page=$((page + 1))
     out=$(sed -n 's/^%out //p' "parts/$part.tex" | head -1)
     [ -n "$out" ] || continue
+    case "$out" in
+        problems/*) out="../$out" ;;
+        *) out="../notes/$out" ;;
+    esac
     pdftocairo -svg -f "$page" -l "$page" "$work/chapters.pdf" "$work/image.svg"
-    mkdir -p "../notes/${out%/*}/images"
-    mv "$work/image.svg" "../notes/${out%/*}/images/${out#*/}.svg"
+    mkdir -p "${out%/*}/images"
+    mv "$work/image.svg" "${out%/*}/images/${out##*/}.svg"
 done
 echo "exported"
