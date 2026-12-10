@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD024 -->
+
 # 数据结构 Chapter 2 · 线性表
 
 给定一串数据，我们常常不只想知道「有哪些值」，还要知道「谁排在谁前面」。成绩录入表里，同一个分数可以出现两次；删掉第二次出现的分数，并不会删掉第一次。这样的操作依赖的是元素所在的 **位置**，而不只是元素的值。
@@ -37,7 +39,7 @@ $$
 
 取值只访问给定下标；按值查找则从表首向后比较。例如，在 `[4, 4, 7]` 中查找 `4`，第一次比较就成功，返回的是 `0`，不是 `1`。
 
-### 插入向后让、删除向前补
+### 插入、删除
 
 插入不是覆盖旧项，而是选一个 **间隙**，让它右侧的元素腾出一个位置。向 `[A, B, C, D]` 的下标 `1` 插入 `X` 时，新槽位在下标 `4`，但 `X` 应写在 `1`。
 
@@ -165,7 +167,7 @@ bool seq_delete_at(SeqList *list, int index)
 
 循环左移时，先把 $k$ 按表长取余，得到实际位移 `shift`。接下来要把开头的 `shift` 项移到末尾，两段各自仍要保持原序。可以用三次逆置做到：先把整个区间逆置，让两段交换位置，再分别逆置前 `length - shift` 项和后 `shift` 项，把两段各自的顺序翻回来。以 `[1, 2, 3, 4, 5]`、`k = 2` 为例：整体逆置得 `[5, 4, 3, 2, 1]`；逆置前 $3$ 项得 `[3, 4, 5, 2, 1]`；逆置后 $2$ 项得 `[3, 4, 5, 1, 2]`。区间逆置只交换两端，不需要另开数组。
 
-> [!NOTE] 接口与约定
+> [!NOTE] 接口约定
 >
 > `k` 须非负，可以大于表长，函数内部按 `k % length` 归一。空表以及归一后位移为 $0$ 时表不变。表长不变，元素只做搬移。
 
@@ -513,7 +515,7 @@ bool list_insert_sorted(ListNode *sentinel, int value)
 
 因此，「单链表插入是 $O(1)$」只有在 **前驱已经可用** 时成立。按下标或按值查找、按结点找前驱都可能走过整表。本节的单链表不缓存长度，求长本身也要遍历，耗时 $O(n)$；它也不缓存尾指针，因此单独追加还要找尾。尾插建表中，`tail` 一直可用，才可以每次用 $O(1)$ 时间追加。
 
-### 两个链表的第一个公共结点
+### 两链表第一个公共结点
 
 #### 算法思想
 
@@ -944,7 +946,7 @@ void seq_remove_all(SeqList *list, int value)
 
 逐个删除命中项最坏耗时 $O(n^2)$。两种批量实现含查找均最坏 $O(n)$，辅助空间 $O(1)$；过滤到辅助数组再复制回的做法时间、辅助空间均为 $O(n)$。有序版本也可以用适合排序方向的两次折半查找确定区间，但即使查找变快，后缀搬移仍可能花线性时间。
 
-### 每个值只留第一次
+### 每个值只保留第一次
 
 #### 算法思想
 
@@ -1118,7 +1120,7 @@ void seq_intersect_sorted(SeqList *a, const SeqList *b)
 
 若不要求稳定，可以用 `left`、`right` 标出尚未确认的闭区间。左端跳过本来就正确的非负项，右端跳过本来就正确的负项。两端都停下且还没相遇，就找到了一对放错的项，交换后收窄区间。本例会交换 `-2` 和 `3`，得到 `[0, 3, -5, -2]`。它仍然是正确的分区结果，却交换了两个负数的相对次序。两下标相遇或交错时停止；只剩一项时，它无论属于哪组都已在两段之间，不必交换。
 
-> [!NOTE]
+> [!NOTE] 接口约定与所有权
 >
 > `seq_partition_nonnegative_first_stable` 要求调用者提供至少 `length` 个单元的可写工作区，工作区不得与表重叠，所有权不转移；空表可以传 `NULL`。`seq_partition_nonnegative_first` 不需要工作区，也不保证稳定。两个函数都不改变表长。
 
@@ -1224,7 +1226,7 @@ void seq_parity_align(SeqList *list)
 
 两个下标各自只往前走，时间 $O(n)$，辅助空间 $O(1)$。
 
-## 用下标链接、用指针重组
+## 用下标链接／用指针重组
 
 ### 静态链表
 
@@ -1435,7 +1437,7 @@ void list_split_odd_even(ListNode *odd_sentinel, ListNode *even_sentinel)
 
 一次扫描即可完成，时间 $O(n)$，辅助空间 $O(1)$。
 
-### 交换相邻的奇、偶位结点
+### 交换相邻奇偶位结点
 
 如果不分成两表，而是把相邻的奇、偶位结点两两交换，就按原位序处理 $(1,2),(3,4),\ldots$。先看一对：`prev → first → second → 后续`。把 `second` 原来的后继存在 `rest`，再让 `second` 指向 `first`、让 `first` 接回 `rest`、让 `prev` 指向 `second`。交换完以后，`first` 已在这对的末尾，正好是下一对的 `prev`。
 
@@ -1464,7 +1466,7 @@ void list_swap_pairs(ListNode *sentinel)
 
 每对结点只处理一次，时间 $O(n)$，辅助空间 $O(1)$。
 
-### 一趟找倒数第 $k$ 个结点
+### 一趟找倒数第 k 个结点
 
 单链表不能从尾部往回走。若不先求表长，可以让两个指针从首项出发，一个领先另一个 $k$ 步。当领先者到达 `NULL` 时，落后者离 `NULL` 也恰好差 $k$ 步，所以它指向倒数第 $k$ 个结点。
 
@@ -1502,11 +1504,11 @@ ListNode *list_nth_from_end(ListNode *sentinel, int k)
 
 两个指针都只向前走，时间 $O(n)$，辅助空间 $O(1)$。
 
-### 中点／最大孪生和、链表重排
+### 中点
 
 从数组两端读数很容易，但单链表只能沿 `next` 前进。若要先用到最后一项、再用倒数第二项，可以把后半段拆开并反转。这样，原来的倒序就变成新链的正向遍历顺序。
 
-#### 公共步骤／找中点、反转后半段
+#### 找中点、反转后半段
 
 要把链表从中间断成两段，需要找到前半段的末项。偶数长度时取靠前的中点，两段一样长；奇数长度时取唯一的中点，前段多一项。
 
@@ -1532,15 +1534,74 @@ ListNode *list_middle_first(ListNode *sentinel)
 
 找到中点后，先保存它的后继，再在这里断开链表。后半段用前文的单链表就地逆置：每步先保存原来的后继，再把当前结点指向已经反转的部分。例如 `4 → 5 → NULL` 先得到 `4 → NULL`，再把 `5` 接到 `4` 前面，得到 `5 → 4 → NULL`。
 
-#### 最大孪生和／让孪生结点同时出现在段首
+两种操作都用一个临时头结点 `back` 保存拆下来的后半段。这样可以直接复用前面的 `list_reverse`；临时头结点只负责保存入口，不会接入结果链。
 
-在非空偶数长度的表中，第 $i$ 个结点与第 $n-i+1$ 个结点配对。反转后半段后，从两个段首同步扫描，就能依次读出这些配对。例如 `-8 → -3 → -2 → -4` 拆成 `-8 → -3` 和 `-2 → -4`，后段反转成 `-4 → -2`。第一对的和为 $-12$，第二对为 $-5$，最大值是 $-5$。因此应以第一对初始化最大值，不能把 `0` 当初始最大值。
+```c
+static void list_split_reverse_back(ListNode *middle, ListNode *back)
+{
+    back->next = middle->next;
+    middle->next = NULL;
+    list_reverse(back);
+}
+```
 
-> [!NOTE] 约定与边界
+#### 最大孪生和
+
+在非空偶数长度的表中，第 $i$ 个结点与第 $n-i+1$ 个结点配对。反转后半段后，从两个段首同步扫描，就能依次读出这些配对。例如 `-8 → -3 → -2 → -4` 拆成 `-8 → -3` 和 `-2 → -4`，后段反转成 `-4 → -2`。第一对的和为 $-12$，第二对为 $-5$，最大值是 $-5$。初始最大值不能设为 `0`，否则这两对的和都没有机会成为结果。
+
+> [!NOTE] 接口约定与边界
 >
-> 空表没有最大值，奇数长度不满足题设。求和必须保证结果可表示，例如限制输入取值范围或使用带溢出检查的加法。如果接口承诺保持输入不变，算完须把后半段反转回来并重新接上。
+> `list_max_twin_sum` 接收带头结点的无环单链表。表为空、长度为奇数或任一对的和不能用 `int` 表示时，返回 `false`，不写 `*sum`。成功时将最大孪生和写入 `*sum`；`sum` 不得指向表内的存储。函数会暂时拆链和反转，但无论成功还是失败，返回前都恢复原链。
 
-#### 首尾交替重排／从两段交替取结点
+两段一起往前走；若后段走完而前段还剩一项，说明原表长度为奇数。加法前先检查范围；即使中途遇到溢出，也先把后半段反转回来、接回原处，再返回失败。代码用 `INT_MIN` 作最大值的初始下界，因此第一对的和即使是负数，也不会被 `0` 盖过去。
+
+```c
+#include <limits.h>
+
+bool list_max_twin_sum(ListNode *sentinel, int *sum)
+{
+    ListNode *middle = list_middle_first(sentinel);
+    if (middle == NULL || middle->next == NULL)
+    {
+        return false;
+    }
+
+    ListNode back = {0};
+    list_split_reverse_back(middle, &back);
+    const ListNode *left = sentinel->next;
+    const ListNode *right = back.next;
+    int best = INT_MIN;
+    bool fits = true;
+    while (right != NULL)
+    {
+        int a = left->value;
+        int b = right->value;
+        if ((b > 0 && a > INT_MAX - b) || (b < 0 && a < INT_MIN - b))
+        {
+            fits = false;
+            break;
+        }
+        int pair = a + b;
+        if (pair > best)
+        {
+            best = pair;
+        }
+        left = left->next;
+        right = right->next;
+    }
+
+    list_reverse(&back);
+    middle->next = back.next;
+    if (!fits || left != NULL)
+    {
+        return false;
+    }
+    *sum = best;
+    return true;
+}
+```
+
+#### 首尾交替重排
 
 所求的次序是 $(a_1,a_n,a_2,a_{n-1},\ldots)$。反转后半段后，前段从首项开始提供结点，后段从原尾项开始提供结点，不需要再回到原链中寻找倒数位置。
 
@@ -1550,9 +1611,36 @@ ListNode *list_middle_first(ListNode *sentinel)
 
 每次改链之前先保存两段各自的后继，才能继续处理剩余结点。中分后先切断前段原有的尾链接，防止在穿插过程中把结点接成环。
 
-> [!NOTE] 约定与边界
+> [!NOTE] 接口约定与边界
 >
-> 空表先返回，单结点表也无需重排。重排只修改链接，不改数据。
+> `list_reorder_ends` 接收带头结点的无环单链表。空表和单结点表原样返回。函数只重接原结点，不分配、不释放、不改载荷；结点地址和所有权不变。
+
+每轮把后段的一项接到当前前段结点后，再沿刚才保存的两个后继继续。前半段不会比后半段短，所以只需检查后半段还有没有结点。
+
+```c
+void list_reorder_ends(ListNode *sentinel)
+{
+    ListNode *middle = list_middle_first(sentinel);
+    if (middle == NULL || middle->next == NULL)
+    {
+        return;
+    }
+
+    ListNode back = {0};
+    list_split_reverse_back(middle, &back);
+    ListNode *left = sentinel->next;
+    ListNode *right = back.next;
+    while (right != NULL)
+    {
+        ListNode *left_next = left->next;
+        ListNode *right_next = right->next;
+        left->next = right;
+        right->next = left_next;
+        left = left_next;
+        right = right_next;
+    }
+}
+```
 
 #### 复杂度分析
 
@@ -1564,9 +1652,9 @@ ListNode *list_middle_first(ListNode *sentinel)
 
 两表都按值非降序时，当前最小的未处理项一定在两表表首之一，取较小者尾插到结果即可；值相等时取前者，结果才是稳定的。以 `1 → 4 → 6` 与 `2 → 4 → 5` 为例，依次取 `1`、`2`、`4`（前者）、`4`（后者）、`5`、`6`。栈上的临时头结点让「结果为空」不必特判，最后把整条结果链交给 `dest`。
 
-#### 接口约定与所有权
-
-两表都须按值非降序，`dest` 与 `source` 必须是不同的头结点，且两表不得共用任何结点，包括尾段。这是破坏式归并：`source` 的数据结点全部转归 `dest`，`source` 变成空表；不分配也不释放，两个头结点都保留，结点地址不变。
+> [!NOTE] 接口约定与所有权
+>
+> 两表都须按值非降序，`dest` 与 `source` 必须是不同的头结点，且两表不得共用任何结点，包括尾段。这是破坏式归并：`source` 的数据结点全部转归 `dest`，`source` 变成空表；不分配也不释放，两个头结点都保留，结点地址不变。
 
 #### 代码实现
 
@@ -1601,7 +1689,7 @@ void list_merge_sorted(ListNode *dest, ListNode *source)
 
 每个结点只接一次链，时间 $O(m+n)$，辅助空间 $O(1)$（临时头结点在栈上）。
 
-### 一元多项式／加法、有序合并
+### 一元多项式
 
 多项式
 
@@ -1630,7 +1718,82 @@ $$
 
 > [!NOTE] 接口约定与所有权
 >
-> 上述做法是 **破坏式相加**：两表原先各自独占结点且互不重叠。完成后 $A$ 拥有所有结果结点，$B$ 为空，两个头结点都保留。空输入和全抵消也按上述规则处理；已释放项的借用指针失效。系数类型必须能表示和；浮点实现应事先约定如何判定零。如果两张输入表都必须保留，就应另建结果链，不得转移或释放输入结点。
+> `polynomial_add` 实现 **破坏式相加**：`dest`、`source` 是两个不同的头结点，两条无环链各自独占可用 `free` 释放的数据结点，且互不重叠。每条链按指数严格递增，只保存非零系数；同指数的系数和必须能用 `int` 表示。
+>
+> 完成后结果归 `dest`，`source` 为空，两个头结点都保留。空输入和全抵消按同一规则处理；已释放结点的借用指针失效。`polynomial_clear` 释放数据结点，保留头结点供再次使用。
+>
+> 如果两张输入表都必须保留，就应另建结果链，不得转移或释放输入结点。浮点实现应事先约定如何判定零。
+
+#### 代码实现
+
+`prev` 指向结果中已处理部分的末尾，它的后继就是 $A$ 的当前项；`b` 指向从 $B$ 取下、还未处理的链。抵消发生时，`prev` 只需跳过被删除的 $A$ 项，不前移，因为这次没有留下新的一项。
+
+```c
+typedef struct PolynomialTerm
+{
+    int coefficient;
+    int exponent;
+    struct PolynomialTerm *next;
+} PolynomialTerm;
+
+void polynomial_add(PolynomialTerm *dest, PolynomialTerm *source)
+{
+    PolynomialTerm *prev = dest;
+    PolynomialTerm *b = source->next;
+    source->next = NULL;
+
+    while (prev->next != NULL && b != NULL)
+    {
+        PolynomialTerm *a = prev->next;
+        if (a->exponent < b->exponent)
+        {
+            prev = a;
+        }
+        else if (a->exponent > b->exponent)
+        {
+            PolynomialTerm *next = b->next;
+            b->next = a;
+            prev->next = b;
+            prev = b;
+            b = next;
+        }
+        else
+        {
+            int sum = a->coefficient + b->coefficient;
+            PolynomialTerm *next = b->next;
+            free(b);
+            b = next;
+            if (sum == 0)
+            {
+                prev->next = a->next;
+                free(a);
+            }
+            else
+            {
+                a->coefficient = sum;
+                prev = a;
+            }
+        }
+    }
+
+    if (b != NULL)
+    {
+        prev->next = b;
+    }
+}
+
+void polynomial_clear(PolynomialTerm *sentinel)
+{
+    PolynomialTerm *term = sentinel->next;
+    while (term != NULL)
+    {
+        PolynomialTerm *next = term->next;
+        free(term);
+        term = next;
+    }
+    sentinel->next = NULL;
+}
+```
 
 #### 复杂度分析
 
