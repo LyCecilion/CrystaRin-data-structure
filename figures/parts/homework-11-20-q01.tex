@@ -1,0 +1,14 @@
+%out homework/2026-11-20-practice/q01
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=blue!4,minimum size=8mm,inner sep=0pt}
+]
+\node[vertex] (a) at (0,0) {$a$};
+\node[vertex] (e) at (1.25,1.55) {$e$};
+\node[vertex] (d) at (4.2,0.6) {$d$};
+\node[vertex] (b) at (1.25,-1.65) {$b$};
+\node[vertex] (c) at (3.7,-1.6) {$c$};
+
+\foreach \from/\to in {a/e,a/b,a/c,e/d,b/c,c/d} {
+  \draw[arr] (\from) -- (\to);
+}
+\end{tikzpicture}

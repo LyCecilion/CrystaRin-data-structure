@@ -1,0 +1,11 @@
+%out homework/2026-10-20-practice/q05
+\begin{tikzpicture}[tnode/.style={circle,box,minimum size=7mm,inner sep=0pt}]
+\node[tnode] (root) at (0,0) {};
+\node[tnode] (left) at (-1.5,-1.1) {};
+\node[tnode] (right) at (1.5,-1.1) {};
+\node[tnode] (lr) at (-0.8,-2.2) {};
+\node[tnode] (rl) at (0.8,-2.2) {};
+\node[tnode] (lrl) at (-1.5,-3.3) {};
+\node[tnode] (rlr) at (1.5,-3.3) {};
+\draw[ink] (lrl) -- (lr) -- (left) -- (root) -- (right) -- (rl) -- (rlr);
+\end{tikzpicture}

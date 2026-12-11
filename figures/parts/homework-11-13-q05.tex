@@ -1,0 +1,17 @@
+%out homework/2026-11-13-practice/q05
+\begin{tikzpicture}[
+  vertex/.style={box,circle,minimum size=8mm,inner sep=0pt},
+  weight/.style={note,inner sep=2pt}
+]
+\foreach \v/\px/\py in {1/0/2.7,2/2.8/2.7,3/5.6/2.7,4/0/0,5/2.8/0,6/5.6/0}
+  \node[vertex] (v\v) at (\px,\py) {$V_{\v}$};
+\draw[arr] (v1) -- node[weight,above] {3} (v2);
+\draw[arr] (v1) -- node[weight,left] {15} (v4);
+\draw[arr] (v1) -- node[weight,above right] {10} (v5);
+\draw[arr] (v2) -- node[weight,above] {12} (v3);
+\draw[arr] (v2) -- node[weight,right] {6} (v5);
+\draw[arr] (v5) -- node[weight,below] {4} (v4);
+\draw[arr] (v5) -- node[weight,above left] {5} (v3);
+\draw[arr] (v5) -- node[weight,below] {8} (v6);
+\draw[arr] (v6) -- node[weight,right] {7} (v3);
+\end{tikzpicture}

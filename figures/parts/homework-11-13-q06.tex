@@ -1,0 +1,13 @@
+%out homework/2026-11-13-practice/q06
+\begin{tikzpicture}[weight/.style={note,inner sep=2pt}]
+\foreach \v/\px/\py in {1/2.4/4.3,2/0/2.5,3/4.8/2.5,4/2.4/1.15,5/2.4/-.45}
+  \node[box] (v\v) at (\px,\py) {\v};
+\draw[arr] (v1) -- node[weight,above left] {25} (v2);
+\draw[arr] (v1) -- node[weight,above right] {53} (v3);
+\draw[arr] (v2) -- node[weight,above] {34} (v3);
+\draw[arr] (v2) -- node[weight,above right] {16} (v4);
+\draw[arr] (v2) -- node[weight,below left] {60} (v5);
+\draw[arr] (v3) -- node[weight,below right] {5} (v5);
+\draw[arr] (v4) -- node[weight,above left] {7} (v3);
+\draw[arr] (v4) -- node[weight,right] {23} (v5);
+\end{tikzpicture}

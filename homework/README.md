@@ -14,7 +14,7 @@
 | 2026-09-11 | 随堂练习 | 12 | [开始做题](2026-09-11-practice/questions.md) | [答案与解析](2026-09-11-practice/answers.md) |
 | 2026-09-14 | 课后作业 | 13 | [开始做题](2026-09-14-homework/questions.md) | [答案与解析](2026-09-14-homework/answers.md) |
 | 2026-09-15 | 随堂练习 | 16 | [开始做题](2026-09-15-practice/questions.md) | [答案与解析](2026-09-15-practice/answers.md) |
-| 2026-09-15 | 课后作业 | 21 | [开始做题](2026-09-15-homework/questions.md) | [答案与解析](2026-09-15-homework/answers.md) |
+| 2026-09-18 | 课后作业 | 21 | [开始做题](2026-09-18-homework/questions.md) | [答案与解析](2026-09-18-homework/answers.md) |
 | 2026-09-20 | 随堂练习 | 10 | [开始做题](2026-09-20-practice/questions.md) | [答案与解析](2026-09-20-practice/answers.md) |
 | 2026-09-22 | 随堂练习 | 5 | [开始做题](2026-09-22-practice/questions.md) | [答案与解析](2026-09-22-practice/answers.md) |
 | 2026-09-29 | 随堂练习 | 10 | [开始做题](2026-09-29-practice/questions.md) | [答案与解析](2026-09-29-practice/answers.md) |

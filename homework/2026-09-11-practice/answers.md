@@ -9,10 +9,10 @@
 | [1](questions.md#第-1-题) | D | D |
 | [2](questions.md#第-2-题) | B | B |
 | [3](questions.md#第-3-题) | C | C |
-| [4](questions.md#第-4-题) | B | 各位置等概率时为 $\Theta(n)$；缺选项，无法核对字母 |
+| [4](questions.md#第-4-题) | B | B（各删除位置等概率时） |
 | [5](questions.md#第-5-题) | D | D |
 | [6](questions.md#第-6-题) | A | A |
-| [7](questions.md#第-7-题) | B | 可推出 $1\le i\le n+1$，但缺选项，无法核对字母 |
+| [7](questions.md#第-7-题) | B | B |
 | [8](questions.md#第-8-题) | B | B（对任意位置取最坏情况） |
 | [9](questions.md#第-9-题) | C | C（按逐项比较当前表头的归并法） |
 | [10](questions.md#第-10-题) | C | C（按逐项比较当前表头的归并法） |

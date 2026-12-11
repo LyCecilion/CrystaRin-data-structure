@@ -1,0 +1,30 @@
+%out homework/2026-11-13-practice/q11
+\begin{tikzpicture}[
+  vertex/.style={box,circle,minimum size=7mm,inner sep=0pt},
+  weight/.style={note,inner sep=2pt}
+]
+\foreach \v/\px/\py in {a/0/0,b/1.9/1.45,c/1.9/0,d/1.9/-1.45,e/4/1.45,f/4/0,g/4/-1.45,h/6.1/1.45,i/6.1/0,j/6.1/-1.45,z/8/0}
+  \node[vertex] (\v) at (\px,\py) {$\v$};
+\draw[ink] (a) -- node[weight,above left] {3} (b);
+\draw[ink] (a) -- node[weight,above] {2} (c);
+\draw[ink] (a) -- node[weight,below left] {1} (d);
+\draw[ink] (b) -- node[weight,left] {2} (c);
+\draw[ink] (b) -- node[weight,above] {6} (e);
+\draw[ink] (b) -- node[weight,above right] {5} (f);
+\draw[ink] (c) -- node[weight,left] {4} (d);
+\draw[ink] (c) -- node[weight,above] {4} (f);
+\draw[ink] (c) -- node[weight,above right] {2} (g);
+\draw[ink] (d) -- node[weight,above] {3} (g);
+\draw[ink] (e) -- node[weight,left] {4} (f);
+\draw[ink] (e) -- node[weight,above] {5} (h);
+\draw[ink] (f) -- node[weight,left] {1} (g);
+\draw[ink] (f) -- node[weight,above left] {9} (h);
+\draw[ink] (f) -- node[weight,above] {2} (i);
+\draw[ink] (g) -- node[weight,above left] {6} (i);
+\draw[ink] (g) -- node[weight,above] {9} (j);
+\draw[ink] (h) -- node[weight,left] {8} (i);
+\draw[ink] (h) -- node[weight,above right] {2} (z);
+\draw[ink] (i) -- node[weight,left] {4} (j);
+\draw[ink] (i) -- node[weight,above] {9} (z);
+\draw[ink] (j) -- node[weight,below right] {2} (z);
+\end{tikzpicture}

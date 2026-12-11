@@ -1,0 +1,15 @@
+%out homework/2026-11-18-homework/q07-a
+\begin{tikzpicture}[tnode/.style={circle,box,minimum size=8mm,inner sep=1mm},
+                    thread/.style={arr,muted,dashed}]
+\node[tnode] (a) at (0,0) {a};
+\node[tnode] (b) at (-1.4,-1.6) {b};
+\node[tnode] (c) at (1.4,-1.6) {c};
+\node[tnode] (d) at (-0.25,-3.2) {d};
+\node[note] (nil) at (-2,-3.2) {NULL};
+\draw[ink] (d) -- (b) -- (a) -- (c);
+\draw[thread] (b.west) .. controls (-2.1,-0.95) and (-1.25,0.03) .. (a.west);
+\draw[thread] (c.west) -- (b.east);
+\draw[thread] (c.east) .. controls (2.45,-2.7) and (1.55,-3.55) .. (d.south east);
+\draw[thread] (d.east) .. controls (0.75,-3.05) and (1.25,-2.65) .. (c.south);
+\draw[thread] (d.west) -- (nil.east);
+\end{tikzpicture}

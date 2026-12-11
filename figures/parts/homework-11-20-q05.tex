@@ -1,0 +1,18 @@
+%out homework/2026-11-20-practice/q05
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=blue!4,minimum size=7mm,inner sep=0pt}
+]
+\foreach \id/\x/\y in {a/0/0,b/1.8/1.35,c/1.8/0,d/1.8/-1.35,
+    e/3.6/1.35,f/3.6/0,g/3.6/-1.35,h/5.4/1.35,i/5.4/0,j/5.4/-1.35,z/7.2/0} {
+  \node[vertex] (\id) at (\x,\y) {$\id$};
+}
+
+\foreach \from/\to/\weight/\side in {
+    a/b/3/above left,a/c/2/above,a/d/1/below left,
+    b/c/2/left,c/d/4/left,b/e/6/above,c/f/4/above,d/g/3/above,
+    b/f/5/above right,c/g/2/below left,e/f/4/left,f/g/1/left,
+    e/h/5/above,f/h/9/above left,f/i/2/above,g/i/6/below right,g/j/9/above,
+    h/i/8/left,i/j/4/left,h/z/2/above right,i/z/9/above,j/z/2/below right} {
+  \draw[ink] (\from) -- node[midway,note,\side] {$\weight$} (\to);
+}
+\end{tikzpicture}

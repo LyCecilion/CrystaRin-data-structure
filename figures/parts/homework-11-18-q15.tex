@@ -1,0 +1,28 @@
+%out homework/2026-11-18-homework/q15
+\begin{tikzpicture}[
+  vertex field/.style={box,minimum width=8mm,minimum height=9mm,inner sep=0pt},
+  arc field/.style={box,minimum width=6.5mm,minimum height=6mm,inner sep=0pt}
+]
+\foreach \id/\first in {1/{},2/{$\wedge$},3/{},4/{$\wedge$},5/{}} {
+  \node[note] at (-0.33,{0.9-0.9*\id}) {\id};
+  \node[vertex field] at (0.4,{0.9-0.9*\id}) {\id};
+  \node[vertex field] (first\id) at (1.2,{0.9-0.9*\id}) {\first};
+}
+\foreach \srcvertex/\dstvertex/\columnpos/\rowpos/\linkend in {
+  1/3/2.4/0/0,1/2/4.05/0/0,1/4/5.70/0/1,
+  3/4/2.4/-1.8/0,3/5/4.05/-1.8/1,
+  5/2/2.4/-3.6/0,5/4/4.05/-3.6/1
+} {
+  \node[arc field] (a\srcvertex\dstvertex-vertex) at (\columnpos,\rowpos) {\dstvertex};
+  \node[arc field] (a\srcvertex\dstvertex-next) at (\columnpos+0.65,\rowpos)
+    {\ifnum\linkend=1 $\wedge$\fi};
+}
+
+\draw[arr] (first1.center) -- (a13-vertex.west);
+\draw[arr] (first3.center) -- (a34-vertex.west);
+\draw[arr] (first5.center) -- (a52-vertex.west);
+\draw[arr] (a13-next.center) -- (a12-vertex.west);
+\draw[arr] (a12-next.center) -- (a14-vertex.west);
+\draw[arr] (a34-next.center) -- (a35-vertex.west);
+\draw[arr] (a52-next.center) -- (a54-vertex.west);
+\end{tikzpicture}

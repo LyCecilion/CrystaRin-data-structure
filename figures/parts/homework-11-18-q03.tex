@@ -1,0 +1,11 @@
+%out homework/2026-11-18-homework/q03
+\begin{tikzpicture}[tnode/.style={circle,box,minimum size=7mm,inner sep=1mm}]
+\node[tnode] (a) at (0,0) {a};
+\node[tnode] (b) at (-1.5,-1.1) {b};
+\node[tnode] (c) at (1.5,-1.1) {c};
+\node[tnode] (d) at (-2.25,-2.2) {d};
+\node[tnode] (x) at (-0.75,-2.2) {x};
+\node[tnode] (e) at (-1.5,-3.3) {e};
+\draw[ink] (e) -- (d) -- (b) -- (a) -- (c)
+           (b) -- (x);
+\end{tikzpicture}

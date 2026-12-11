@@ -7,6 +7,7 @@
 - 章节插图以 `figures/parts/` 下的 TikZ 源稿为准，共用 `figures/preamble.tex` 的样式，并在 `figures/parts-order.txt` 注册。修改源稿后运行 `sh figures/export.sh`，用 pdfLaTeX 和 `pdftocairo` 重新导出 SVG。
 - `tests/` 保存验证程序。在仓库根目录执行 `python3 tests/check.py`，直接检查文章中的 C 代码和本地图片。
 - `problems/` 保存上机题。每组题用 `lab.md` 说明题意、输入输出和样例，每道题提供可单独编译的 C11 程序。样例输入与输出使用成对的 `text` 代码块，块前分别标注 `**样例输入**` 和 `**样例输出**`；运行 `python3 tests/check_problems.py` 核对。题图同样使用 TikZ 源稿，导出到各组题目的 `images/`。
+- `homework/` 保存作业题、答案和题图。题图使用同一套 TikZ 样式，导出至各套题的 `images/`，题目页用相对路径引用。原图保存在同套题的 `images-original/`，与重绘版同名，仅扩展名不同。只重绘一部分时，可把不含 `.tex` 的源稿名传给 `sh figures/export.sh`，仅导出指定题图。
 
 ## 术语与接口
 

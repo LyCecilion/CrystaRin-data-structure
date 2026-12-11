@@ -1,0 +1,10 @@
+%out homework/2026-11-24-practice/q06
+\begin{tikzpicture}[tnode/.style={circle,box,minimum size=8mm,inner sep=1mm}]
+\node[tnode] (four) at (0,0) {4};
+\node[tnode] (two) at (-1.5,-1.1) {2};
+\node[tnode] (five) at (1.5,-1.1) {5};
+\node[tnode] (one) at (-2.25,-2.2) {1};
+\node[tnode] (three) at (-0.75,-2.2) {3};
+\draw[ink] (one) -- (two) -- (four) -- (five)
+           (two) -- (three);
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+%out homework/2026-11-10-practice/q03
+\begin{tikzpicture}[
+  field/.style={box,minimum width=8mm,minimum height=7mm,inner sep=0pt},
+  bridge/.style={preaction={draw=white,line width=3pt,-}}
+]
+\foreach \id/\incoming/\outgoing in {0/{}/{},1/{}/{$\wedge$},2/{$\wedge$}/{},3/{}/{$\wedge$},4/{}/{}} {
+  \node[note] at (-0.33,-1.75*\id) {\id};
+  \node[field] at (0.4,-1.75*\id) {$V_{\id}$};
+  \node[field] (in\id) at (1.2,-1.75*\id) {\incoming};
+  \node[field] (out\id) at (2,-1.75*\id) {\outgoing};
+}
+\foreach \tail/\head/\x/\y/\hlink/\tlink in {
+  0/1/3.6/0/{}/{},0/3/7.8/0/{}/{},0/4/12/0/{$\wedge$}/{$\wedge$},
+  2/0/3.6/-3.5/{$\wedge$}/{},2/1/7.8/-3.5/{}/{},2/3/12.8/-3.5/{$\wedge$}/{$\wedge$},
+  4/1/3.6/-7/{$\wedge$}/{$\wedge$}
+} {
+  \node[field] (a\tail\head-tail) at (\x,\y) {\tail};
+  \node[field] (a\tail\head-head) at (\x+0.8,\y) {\head};
+  \node[field] (a\tail\head-hlink) at (\x+1.6,\y) {\hlink};
+  \node[field] (a\tail\head-tlink) at (\x+2.4,\y) {\tlink};
+}
+
+\draw[arr] (out0.center) -- (a01-tail.west);
+\draw[arr] (out2.center) -- (a20-tail.west);
+\draw[arr] (out4.center) -- (a41-tail.west);
+\draw[arr] (a01-tlink.center) -- (a03-tail.west);
+\draw[arr] (a03-tlink.center) -- (a04-tail.west);
+\draw[arr] (a20-tlink.center) -- (a21-tail.west);
+\draw[arr] (a21-tlink.center) -- (a23-tail.west);
+
+\draw[arr] (in0.center) -- (1.2,-0.78) -| ([xshift=1.7mm]a20-head.north);
+\draw[arr,bridge] (in1.center) -- (1.2,-2.62) -| ([xshift=-1.8mm]a01-head.south);
+\draw[arr] (a01-hlink.center) -- (5.2,-1.46) -| (a21-hlink.north);
+\draw[arr] (a03-hlink.center) -- (9.4,-0.98) -| (a23-hlink.north);
+\draw[arr] (a21-hlink.center) -- (9.4,-4.40) -| (a41-hlink.north);
+\draw[arr,bridge] (in3.center) -- (1.2,-6.10) -- (7.05,-6.10)
+  |- (8.6,-2.25) -- (a03-head.south);
+\draw[arr,bridge] (in4.center) -- (1.2,-7.85) -- (11.4,-7.85)
+  |- (12.8,-2.28) -- (a04-head.south);
+\end{tikzpicture}

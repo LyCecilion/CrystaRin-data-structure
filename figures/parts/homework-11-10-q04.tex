@@ -1,0 +1,39 @@
+%out homework/2026-11-10-practice/q04
+\begin{tikzpicture}[
+  head field/.style={box,minimum width=9mm,minimum height=7mm,inner sep=0pt},
+  edge field/.style={box,minimum width=8.5mm,minimum height=7mm,inner sep=0pt},
+  bridge/.style={preaction={draw=white,line width=3pt,-}}
+]
+\foreach \id/\label in {0/a,1/b,2/c,3/d,4/e} {
+  \node[note] at (-0.33,-1.55*\id) {\id};
+  \node[head field] at (0.45,-1.55*\id) {\label};
+  \node[head field] (first\id) at (1.35,-1.55*\id) {};
+}
+\foreach \i/\j/\x/\y/\ilink/\jlink in {
+  0/1/3.2/0/{}/{$\wedge$},0/3/8.8/0/{}/{},1/3/3.2/-1.55/{}/{$\wedge$},
+  2/0/3.2/-3.10/{}/{$\wedge$},3/2/3.2/-4.65/{}/{},
+  4/2/3.2/-6.20/{}/{$\wedge$},4/3/8.8/-6.20/{$\wedge$}/{}
+} {
+  \node[edge field] (e\i\j-mark) at (\x,\y) {};
+  \node[edge field] at (\x+0.85,\y) {\i};
+  \node[edge field] (e\i\j-ilink) at (\x+1.70,\y) {\ilink};
+  \node[edge field] at (\x+2.55,\y) {\j};
+  \node[edge field] (e\i\j-jlink) at (\x+3.40,\y) {\jlink};
+}
+
+\draw[arr] (first0.center) -- (e01-mark.west);
+\draw[arr] (first1.center) -- (e13-mark.west);
+\draw[arr] (first2.center) -- (e20-mark.west);
+\draw[arr] (first3.center) -- (e32-mark.west);
+\draw[arr] (first4.center) -- (e42-mark.west);
+
+\draw[arr] (e01-ilink.center) -- (4.9,0.75) -| (e03-ilink.north);
+\draw[arr] (e13-ilink.center) -- (4.9,-0.76) -- (7.32,-0.76) |- (e01-jlink.east);
+\draw[arr] (e03-ilink.center) -- (10.5,-3.10) -- (e20-jlink.east);
+\draw[arr,bridge] (e03-jlink.center) |- (e13-jlink.east);
+\draw[arr] (e20-ilink.center) -- (4.9,-3.85) -- (7.45,-3.85) |- (e32-jlink.east);
+\draw[arr] (e32-ilink.center) -- (4.9,-5.38) -| (e43-jlink.north);
+\draw[arr,bridge] (e32-jlink.center) -- (e42-jlink.north);
+\draw[arr] (e42-ilink.center) -- (4.9,-7.03) -| (e43-ilink.south);
+\draw[arr] (e43-jlink.center) -- (12.97,-6.20) |- (e03-jlink.east);
+\end{tikzpicture}

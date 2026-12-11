@@ -10,7 +10,7 @@
 | --- | --- |
 | 2026-09-08 课后作业 | [第 4 题](2026-09-08-homework/questions.md#第-4-题) |
 | 2026-09-11 随堂练习 | [第 5 题](2026-09-11-practice/questions.md#第-5-题)、[第 11 题](2026-09-11-practice/questions.md#第-11-题)、[第 12 题](2026-09-11-practice/questions.md#第-12-题) |
-| 2026-09-15 课后作业 | [第 20 题](2026-09-15-homework/questions.md#第-20-题) |
+| 2026-09-18 课后作业 | [第 20 题](2026-09-18-homework/questions.md#第-20-题) |
 
 ## 时间与空间复杂度
 
@@ -20,7 +20,7 @@
 | 2026-09-08 课后作业 | [第 1 题](2026-09-08-homework/questions.md#第-1-题)、[第 2 题](2026-09-08-homework/questions.md#第-2-题)、[第 3 题](2026-09-08-homework/questions.md#第-3-题)、[第 5 题](2026-09-08-homework/questions.md#第-5-题)、[第 6 题](2026-09-08-homework/questions.md#第-6-题)、[第 8 题](2026-09-08-homework/questions.md#第-8-题)、[第 9 题](2026-09-08-homework/questions.md#第-9-题)、[第 10 题](2026-09-08-homework/questions.md#第-10-题)、[第 11 题](2026-09-08-homework/questions.md#第-11-题)、[第 12 题](2026-09-08-homework/questions.md#第-12-题)、[第 13 题](2026-09-08-homework/questions.md#第-13-题)、[第 14 题](2026-09-08-homework/questions.md#第-14-题)、[第 15 题](2026-09-08-homework/questions.md#第-15-题)、[第 16 题](2026-09-08-homework/questions.md#第-16-题)、[第 17 题](2026-09-08-homework/questions.md#第-17-题) |
 | 2026-09-14 课后作业 | [第 12 题](2026-09-14-homework/questions.md#第-12-题) |
 | 2026-09-15 随堂练习 | [第 11 题](2026-09-15-practice/questions.md#第-11-题) |
-| 2026-09-15 课后作业 | [第 1 题](2026-09-15-homework/questions.md#第-1-题) |
+| 2026-09-18 课后作业 | [第 1 题](2026-09-18-homework/questions.md#第-1-题) |
 | 2026-09-20 随堂练习 | [第 6 题](2026-09-20-practice/questions.md#第-6-题)、[第 7 题](2026-09-20-practice/questions.md#第-7-题)、[第 8 题](2026-09-20-practice/questions.md#第-8-题)、[第 9 题](2026-09-20-practice/questions.md#第-9-题) |
 | 2026-10-20 随堂练习 | [第 7 题](2026-10-20-practice/questions.md#第-7-题) |
 
@@ -37,7 +37,7 @@
 | 作业 | 题目 |
 | --- | --- |
 | 2026-09-15 随堂练习 | [第 1 题](2026-09-15-practice/questions.md#第-1-题)、[第 2 题](2026-09-15-practice/questions.md#第-2-题)、[第 3 题](2026-09-15-practice/questions.md#第-3-题)、[第 4 题](2026-09-15-practice/questions.md#第-4-题)、[第 5 题](2026-09-15-practice/questions.md#第-5-题)、[第 6 题](2026-09-15-practice/questions.md#第-6-题)、[第 7 题](2026-09-15-practice/questions.md#第-7-题)、[第 8 题](2026-09-15-practice/questions.md#第-8-题)、[第 9 题](2026-09-15-practice/questions.md#第-9-题)、[第 10 题](2026-09-15-practice/questions.md#第-10-题)、[第 12 题](2026-09-15-practice/questions.md#第-12-题)、[第 13 题](2026-09-15-practice/questions.md#第-13-题)、[第 14 题](2026-09-15-practice/questions.md#第-14-题)、[第 15 题](2026-09-15-practice/questions.md#第-15-题)、[第 16 题](2026-09-15-practice/questions.md#第-16-题) |
-| 2026-09-15 课后作业 | [第 2 题](2026-09-15-homework/questions.md#第-2-题)、[第 3 题](2026-09-15-homework/questions.md#第-3-题)、[第 4 题](2026-09-15-homework/questions.md#第-4-题)、[第 5 题](2026-09-15-homework/questions.md#第-5-题)、[第 6 题](2026-09-15-homework/questions.md#第-6-题)、[第 7 题](2026-09-15-homework/questions.md#第-7-题)、[第 8 题](2026-09-15-homework/questions.md#第-8-题)、[第 9 题](2026-09-15-homework/questions.md#第-9-题)、[第 10 题](2026-09-15-homework/questions.md#第-10-题)、[第 11 题](2026-09-15-homework/questions.md#第-11-题)、[第 12 题](2026-09-15-homework/questions.md#第-12-题)、[第 13 题](2026-09-15-homework/questions.md#第-13-题)、[第 14 题](2026-09-15-homework/questions.md#第-14-题)、[第 15 题](2026-09-15-homework/questions.md#第-15-题)、[第 16 题](2026-09-15-homework/questions.md#第-16-题)、[第 17 题](2026-09-15-homework/questions.md#第-17-题)、[第 18 题](2026-09-15-homework/questions.md#第-18-题)、[第 19 题](2026-09-15-homework/questions.md#第-19-题)、[第 21 题](2026-09-15-homework/questions.md#第-21-题) |
+| 2026-09-18 课后作业 | [第 2 题](2026-09-18-homework/questions.md#第-2-题)、[第 3 题](2026-09-18-homework/questions.md#第-3-题)、[第 4 题](2026-09-18-homework/questions.md#第-4-题)、[第 5 题](2026-09-18-homework/questions.md#第-5-题)、[第 6 题](2026-09-18-homework/questions.md#第-6-题)、[第 7 题](2026-09-18-homework/questions.md#第-7-题)、[第 8 题](2026-09-18-homework/questions.md#第-8-题)、[第 9 题](2026-09-18-homework/questions.md#第-9-题)、[第 10 题](2026-09-18-homework/questions.md#第-10-题)、[第 11 题](2026-09-18-homework/questions.md#第-11-题)、[第 12 题](2026-09-18-homework/questions.md#第-12-题)、[第 13 题](2026-09-18-homework/questions.md#第-13-题)、[第 14 题](2026-09-18-homework/questions.md#第-14-题)、[第 15 题](2026-09-18-homework/questions.md#第-15-题)、[第 16 题](2026-09-18-homework/questions.md#第-16-题)、[第 17 题](2026-09-18-homework/questions.md#第-17-题)、[第 18 题](2026-09-18-homework/questions.md#第-18-题)、[第 19 题](2026-09-18-homework/questions.md#第-19-题)、[第 21 题](2026-09-18-homework/questions.md#第-21-题) |
 | 2026-09-20 随堂练习 | [第 1 题](2026-09-20-practice/questions.md#第-1-题)、[第 2 题](2026-09-20-practice/questions.md#第-2-题)、[第 3 题](2026-09-20-practice/questions.md#第-3-题)、[第 4 题](2026-09-20-practice/questions.md#第-4-题)、[第 5 题](2026-09-20-practice/questions.md#第-5-题)、[第 10 题](2026-09-20-practice/questions.md#第-10-题) |
 | 2026-09-29 课后作业 | [第 4 题](2026-09-29-homework/questions.md#第-4-题)、[第 5 题](2026-09-29-homework/questions.md#第-5-题) |
 

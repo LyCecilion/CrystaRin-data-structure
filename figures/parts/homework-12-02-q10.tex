@@ -1,0 +1,10 @@
+%out homework/2026-12-02-practice/q10
+\begin{tikzpicture}[tnode/.style={circle,box,minimum size=8mm,inner sep=1mm}]
+\node[tnode] (n22) at (0,0) {22};
+\node[tnode] (n17) at (-1.5,-1.1) {17};
+\node[tnode] (n32) at (1.5,-1.1) {32};
+\node[tnode] (n26) at (0.75,-2.2) {26};
+\node[tnode] (n40) at (2.25,-2.2) {40};
+\draw[ink] (n17) -- (n22) -- (n32) -- (n26)
+           (n32) -- (n40);
+\end{tikzpicture}
