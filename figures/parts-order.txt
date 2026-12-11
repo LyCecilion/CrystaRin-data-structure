@@ -11,6 +11,9 @@ linear-ring-append
 linear-polynomial-merge
 07-stack-shared
 08-queue-ring
+queue-by-stacks
+stack-by-queues
+infix-parenthesis
 tree-terminology
 tree-representations
 binary-full-complete

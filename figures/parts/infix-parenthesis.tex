@@ -1,0 +1,23 @@
+%out 03-stack-queue/infix-parenthesis
+\begin{tikzpicture}
+\node[note] at (1.4,1.65) {Before reading $)$};
+\node[note] at (6,1.65) {After reading $)$};
+\node[note,anchor=east] at (-0.56,0.65) {Values};
+\node[note,anchor=east] at (-0.56,-0.65) {Operators};
+\node[box] at (0,0.65) {$8$};
+\node[box] at (0.93,0.65) {$3$};
+\node[selected node] at (1.86,0.65) {$4$};
+\node[selected node] at (2.79,0.65) {$2$};
+\node[box] at (0,-0.65) {$-$};
+\node[box] at (0.93,-0.65) {$*$};
+\node[box,dashed] at (1.86,-0.65) {$($};
+\node[selected node] at (2.79,-0.65) {$-$};
+\draw[arr] (3.42,-0.08) -- (4.65,-0.08) node[midway,above,note] {$4-2=2$};
+\node[box] at (5.08,0.65) {$8$};
+\node[box] at (6.01,0.65) {$3$};
+\node[selected node] at (6.94,0.65) {$2$};
+\node[box] at (5.08,-0.65) {$-$};
+\node[box] at (6.01,-0.65) {$*$};
+\node[note] at (1.86,-1.4) {Stop at $($};
+\draw[arr] (1.86,-1.16) -- (1.86,-1.03);
+\end{tikzpicture}

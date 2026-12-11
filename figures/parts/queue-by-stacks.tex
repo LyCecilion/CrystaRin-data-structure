@@ -1,0 +1,20 @@
+%out 03-stack-queue/queue-by-stacks
+\begin{tikzpicture}
+\foreach \offset/\caption in {0/{Before transfer},4/{Move 2},8/{Move 1}} {
+  \begin{scope}[xshift=\offset cm]
+    \node[note] at (0,1.95) {\caption};
+    \foreach \x/\name in {-0.75/in,0.75/out} {
+      \draw[ink] (\x-0.48,1.25) -- (\x-0.48,-0.38) --
+        (\x+0.48,-0.38) -- (\x+0.48,1.25);
+      \node[note] at (\x,-0.69) {\texttt{\name}};
+    }
+  \end{scope}
+}
+\foreach \x/\y/\v in {-0.75/0/1,-0.75/0.72/2,3.25/0/1,4.75/0/2,8.75/0/2} {
+  \node[box] at (\x,\y) {\v};
+}
+\node[selected node] (first) at (8.75,0.72) {1};
+\node[note] (dequeue) at (8.75,1.52) {dequeue};
+\draw[arr] (first.north) -- (dequeue.south);
+\foreach \x in {2,6} \draw[arr] (\x-0.45,0.52) -- (\x+0.45,0.52);
+\end{tikzpicture}

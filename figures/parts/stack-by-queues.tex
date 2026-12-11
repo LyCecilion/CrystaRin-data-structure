@@ -1,0 +1,21 @@
+%out 03-stack-queue/stack-by-queues
+\begin{tikzpicture}
+\foreach \offset/\caption in {0/{Enqueue 2},4.2/{Append 1},8.4/{Swap roles}} {
+  \begin{scope}[xshift=\offset cm]
+    \node[note] at (0.15,1.8) {\caption};
+    \node[note,anchor=east] at (-0.55,0.6) {\texttt{main}};
+    \node[note,anchor=east] at (-0.55,-0.6) {\texttt{helper}};
+  \end{scope}
+}
+\node[box] at (0,0.6) {1};
+\node[selected node] at (0,-0.6) {2};
+\node[note] at (4.2,0.6) {empty};
+\node[selected node] at (4.2,-0.6) {2};
+\node[box] at (5.13,-0.6) {1};
+\node[selected node] (top) at (8.4,0.6) {2};
+\node[box] at (9.33,0.6) {1};
+\node[note] at (8.4,-0.6) {empty};
+\node[note] (front) at (8.4,1.27) {top};
+\draw[arr] (front.south) -- (top.north);
+\foreach \x in {1.7,5.9} \draw[arr] (\x,0) -- (\x+0.8,0);
+\end{tikzpicture}
