@@ -52,7 +52,8 @@
     ```c
     int maxFunc(Treenode *root)
     {
-        if (root == NULL) {
+        if (root == NULL)
+        {
             return 0;
         }
         return max(maxFunc(root->left), maxFunc(root->right)) + 1;

@@ -10,8 +10,10 @@
 
 ```c
 sum = 0;
-for (i = 1; i < n; i *= 2) {
-    for (j = 0; j < i; j++) {
+for (i = 1; i < n; i *= 2)
+{
+    for (j = 0; j < i; j++)
+    {
         sum++;
     }
 }
@@ -69,7 +71,8 @@ for (i = 1; i < n; i *= 2) {
   ```c
   q = h->next;
   h->next = q->next;
-  if (p != q) {
+  if (p != q)
+  {
       p = h;
   }
   free(q);
@@ -78,7 +81,8 @@ for (i = 1; i < n; i *= 2) {
   ```c
   q = h->next;
   h->next = q->next;
-  if (p == q) {
+  if (p == q)
+  {
       p = h;
   }
   free(q);
@@ -90,7 +94,8 @@ for (i = 1; i < n; i *= 2) {
 
 ```c
 p = head;
-while (p->next->next != head) {
+while (p->next->next != head)
+{
     p = p->next;
 }
 p->next = head;
@@ -252,7 +257,8 @@ p->next = head;
   ```c
   q = h->next;
   h->next = q->next;
-  if (p != q) {
+  if (p != q)
+  {
       p = h;
   }
   free(q);
@@ -261,7 +267,8 @@ p->next = head;
   ```c
   q = h->next;
   h->next = q->next;
-  if (p == q) {
+  if (p == q)
+  {
       p = h;
   }
   free(q);

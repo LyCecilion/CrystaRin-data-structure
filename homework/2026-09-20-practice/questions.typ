@@ -126,7 +126,8 @@
   body: [
     ```c
     x = 2;
-    while (x < n / 2) {
+    while (x < n / 2)
+    {
         x = 2 * x;
     }
     ```
@@ -141,8 +142,10 @@
   body: [
     ```c
     count = 0;
-    for (k = 1; k <= n; k = k * 2) {
-        for (j = 1; j <= n; j + 1) {
+    for (k = 1; k <= n; k = k * 2)
+    {
+        for (j = 1; j <= n; j + 1)
+        {
             count++;
         }
     }
@@ -164,8 +167,10 @@
 #question(9, [下列算法用于计算非负整数 $n$ 的阶乘。它的时间复杂度是多少？],
   body: [
     ```c
-    int fact(int n) {
-        if (n <= 1) {
+    int fact(int n)
+    {
+        if (n <= 1)
+        {
             return 1;
         }
         return n * fact(n - 1);

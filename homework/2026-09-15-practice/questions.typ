@@ -60,7 +60,8 @@
     ```c
     q = h->next;
     h->next = q->next;
-    if (p != q) {
+    if (p != q)
+    {
         p = h;
     }
     free(q);
@@ -70,7 +71,8 @@
     ```c
     q = h->next;
     h->next = q->next;
-    if (p == q) {
+    if (p == q)
+    {
         p = h;
     }
     free(q);
@@ -138,8 +140,10 @@
   body: [
     ```c
     int count = 0, i, j;
-    for (i = 1; i * i <= n; i++) {
-        for (j = 1; j <= i; j++) {
+    for (i = 1; i * i <= n; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
             count++;
         }
     }
@@ -183,7 +187,8 @@
   body: [
     ```c
     p = head;
-    while (p->next->next != head) {
+    while (p->next->next != head)
+    {
         p = p->next;
     }
     p->next = head;

@@ -43,7 +43,8 @@
   body: [
     ```c
         i = s = 0;
-        while (s < n) {
+        while (s < n)
+        {
             i++;
             s += i;
         }
@@ -57,7 +58,8 @@
     ```c
         a = 0;
         b = 1;
-        for (i = 2; i <= n; i++) {
+        for (i = 2; i <= n; i++)
+        {
             s = a + b;
             b = a;
             a = s;
@@ -72,9 +74,12 @@
     ```c
         int func(int n)
         {
-            if (n <= 1) {
+            if (n <= 1)
+            {
                 return 1;
-            } else {
+            }
+            else
+            {
                 return n * func(n - 1);
             }
         }
@@ -89,7 +94,8 @@
         int func(int n)
         {
             int i = 0, sum = 0;
-            while (sum < n) {
+            while (sum < n)
+            {
                 sum += ++i;
             }
             return sum;
@@ -103,8 +109,10 @@
   body: [
     ```c
         count = 0;
-        for (k = 1; k <= n; k *= 2) {
-            for (j = 0; j < k; j++) {
+        for (k = 1; k <= n; k *= 2)
+        {
+            for (j = 0; j < k; j++)
+            {
                 count++;
             }
         }
@@ -117,7 +125,8 @@
   body: [
     ```c
         y = 0;
-        while ((y + 1) * (y + 1) <= n) {
+        while ((y + 1) * (y + 1) <= n)
+        {
             y = y + 1;
         }
         ```
@@ -129,8 +138,10 @@
   body: [
     ```c
         x = 0;
-        for (i = 1; i < n; i++) {
-            for (j = i + 1; j <= n; j++) {
+        for (i = 1; i < n; i++)
+        {
+            for (j = i + 1; j <= n; j++)
+            {
                 x++;
             }
         }
@@ -143,7 +154,8 @@
   body: [
     ```c
         x = 2;
-        while (x < n / 3) {
+        while (x < n / 3)
+        {
             x = 2 * x;
         }
         ```
@@ -156,9 +168,12 @@
     ```c
         int func(int n)
         {
-            if (n == 1) {
+            if (n == 1)
+            {
                 return 1;
-            } else {
+            }
+            else
+            {
                 return 2 * func(n / 2) + n;
             }
         }
