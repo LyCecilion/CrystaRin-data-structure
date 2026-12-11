@@ -45,8 +45,12 @@ graph-dag-aov
 graph-dag-topological
 graph-dag-critical
 graph-dag-exercise
+strings-boundaries
 strings-storage
 strings-kmp-shift
+strings-kmp-border
+strings-kmp-extend
+strings-kmp-shorter
 arrays-layout
 arrays-tridiagonal
 arrays-crosslist

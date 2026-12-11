@@ -1,0 +1,26 @@
+%out 04-string/strings-kmp-extend
+\begin{tikzpicture}
+  \tikzset{need/.style={box,draw=accent,fill=white,minimum width=8mm}}
+
+  \node[note,anchor=east] at (-.55,2.1) {$P[0:k)$};
+  \node[note,anchor=east] at (-.55,.6) {$P[j-k:j)$};
+
+  \foreach \x/\letter/\idx in {0/a/0,.9/b/1,1.8/a/2} {
+    \node[selected node,minimum width=8mm] at (\x,2.1) {\letter};
+    \node[note] at (\x,2.6) {\idx};
+  }
+  \node[need] at (2.7,2.1) {b};
+  \node[note] at (2.7,2.6) {3};
+  \node[note,anchor=west] at (3.2,2.1) {$P[k]$};
+
+  \foreach \x/\letter/\idx in {0/a/2,.9/b/3,1.8/a/4} {
+    \node[selected node,minimum width=8mm] at (\x,.6) {\letter};
+    \node[note] at (\x,.1) {\idx};
+  }
+  \node[need] at (2.7,.6) {a};
+  \node[note] at (2.7,.1) {5};
+  \node[note,anchor=west] at (3.2,.6) {$P[j]$};
+
+  \draw[muted,dashed] (2.7,1.72) -- (2.7,.98);
+  \node[note,anchor=west] at (3.2,1.35) {must be equal};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+%out 04-string/strings-kmp-border
+\begin{tikzpicture}
+  \node[note,anchor=east] at (-.5,3.0) {$T$};
+  \node[note,anchor=east] at (-.5,1.9) {$P$ at 0};
+  \node[note,anchor=east] at (-.5,.8) {$P$ at 1};
+  \node[note,anchor=east] at (-.5,-.3) {$P$ at 2};
+
+  \foreach \i/\letter in {0/a,1/a,2/a,3/b} {
+    \node[box,minimum width=8mm] at ({.9*\i},3.0) {\letter};
+    \node[note] at ({.9*\i},3.5) {\i};
+  }
+
+  \foreach \i/\letter in {0/a,1/a} {
+    \node[selected node,minimum width=8mm] at ({.9*\i},1.9) {\letter};
+  }
+  \node[box,minimum width=8mm] at ({.9*2},1.9) {b};
+  \node[note,text=accent] at ({.9*2},2.45) {$\neq$};
+
+  \node[selected node,minimum width=8mm] at ({.9*1},.8) {a};
+  \foreach \i/\letter in {2/a,3/b} {
+    \node[box,minimum width=8mm] at ({.9*\i},.8) {\letter};
+  }
+  \node[note,anchor=west] at ({.9*3+.55},.8) {keeps \texttt{a}};
+
+  \foreach \i/\letter in {2/a,3/a} {
+    \node[box,minimum width=8mm] at ({.9*\i},-.3) {\letter};
+  }
+  \node[box,draw=muted,dashed,fill=white,minimum width=8mm] at ({.9*4},-.3) {b};
+  \node[note,anchor=west] at ({.9*4+.55},-.3) {keeps nothing};
+\end{tikzpicture}

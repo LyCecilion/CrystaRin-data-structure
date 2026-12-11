@@ -1,0 +1,18 @@
+%out 04-string/strings-boundaries
+\begin{tikzpicture}
+  \node[note,anchor=east] at (-0.35,1.1) {Character index};
+  \node[note,anchor=east] at (-0.35,-0.75) {Boundary index};
+  \fill[blue!4] (0,0) rectangle (4.2,0.65);
+  \draw[ink] (0,0) rectangle (4.2,0.65);
+  \foreach \i/\letter in {0/a,1/b,2/c} {
+    \node at ({1.4*(\i+0.5)},0.325) {\texttt{\letter}};
+    \node[note] at ({1.4*(\i+0.5)},1.1) {\i};
+  }
+  \draw[ink] (2.8,0) -- (2.8,0.65);
+  \foreach \i in {0,2,3} {
+    \draw[muted] ({1.4*\i},0) -- ({1.4*\i},-0.4);
+    \node[note] at ({1.4*\i},-0.75) {\i};
+  }
+  \draw[accent] (1.4,0.65) -- (1.4,-0.4);
+  \node[note,text=accent] at (1.4,-0.75) {\textbf{1}};
+\end{tikzpicture}

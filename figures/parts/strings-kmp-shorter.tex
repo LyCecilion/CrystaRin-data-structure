@@ -1,0 +1,25 @@
+%out 04-string/strings-kmp-shorter
+\begin{tikzpicture}
+  \tikzset{need/.style={box,draw=accent,fill=white,minimum width=8mm}}
+
+  \node[note,anchor=east] at (-.55,2.1) {$P[0:k)$};
+  \node[note,anchor=east] at (-.55,.6) {$P[j-k:j)$};
+
+  \foreach \x/\letter/\idx in {.9/b/1,1.8/a/2} {
+    \node[selected node,minimum width=8mm] at (\x,2.1) {\letter};
+    \node[note] at (\x,2.6) {\idx};
+  }
+  \node[need] at (0,2.1) {a};
+  \node[note] at (0,2.6) {0};
+  \node[note,anchor=west] at (2.35,2.1) {first $t$ chars};
+
+  \foreach \x/\letter/\idx in {0/a/2,.9/b/3} {
+    \node[selected node,minimum width=8mm] at (\x,.6) {\letter};
+    \node[note] at (\x,.1) {\idx};
+  }
+  \node[need] at (1.8,.6) {a};
+  \node[note] at (1.8,.1) {4};
+  \node[note,anchor=west] at (2.35,.6) {last $t$ chars};
+
+  \node[note,anchor=west] at (2.35,1.35) {same string};
+\end{tikzpicture}
