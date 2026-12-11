@@ -123,10 +123,7 @@
 
 ```c
 x = 2;
-while (x < n / 2)
-{
-    x = 2 * x;
-}
+while (x < n / 2) x = 2 * x;
 ```
 
 - A. $O(\log_2 n)$
@@ -141,12 +138,7 @@ while (x < n / 2)
 ```c
 count = 0;
 for (k = 1; k <= n; k = k * 2)
-{
-    for (j = 1; j <= n; j + 1)
-    {
-        count++;
-    }
-}
+    for (j = 1; j <= n; j + 1) count++;
 ```
 
 - A. $O(n^2)$
@@ -171,9 +163,7 @@ for (k = 1; k <= n; k = k * 2)
 int fact(int n)
 {
     if (n <= 1)
-    {
         return 1;
-    }
     return n * fact(n - 1);
 }
 ```

@@ -11,12 +11,7 @@
 ```c
 sum = 0;
 for (i = 1; i < n; i *= 2)
-{
-    for (j = 0; j < i; j++)
-    {
-        sum++;
-    }
-}
+    for (j = 0; j < i; j++) sum++;
 ```
 
 - A. $O(\log n)$
@@ -72,9 +67,7 @@ for (i = 1; i < n; i *= 2)
   q = h->next;
   h->next = q->next;
   if (p != q)
-  {
       p = h;
-  }
   free(q);
   ```
 - D.
@@ -82,9 +75,7 @@ for (i = 1; i < n; i *= 2)
   q = h->next;
   h->next = q->next;
   if (p == q)
-  {
       p = h;
-  }
   free(q);
   ```
 
@@ -94,10 +85,7 @@ for (i = 1; i < n; i *= 2)
 
 ```c
 p = head;
-while (p->next->next != head)
-{
-    p = p->next;
-}
+while (p->next->next != head) p = p->next;
 p->next = head;
 ```
 
@@ -258,9 +246,7 @@ p->next = head;
   q = h->next;
   h->next = q->next;
   if (p != q)
-  {
       p = h;
-  }
   free(q);
   ```
 - D.
@@ -268,9 +254,7 @@ p->next = head;
   q = h->next;
   h->next = q->next;
   if (p == q)
-  {
       p = h;
-  }
   free(q);
   ```
 

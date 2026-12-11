@@ -16,6 +16,7 @@ AllowShortBlocksOnASingleLine: Never
 AllowShortFunctionsOnASingleLine: None
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: true
+RemoveBracesLLVM: true
 
 # Pointers
 PointerAlignment: Right

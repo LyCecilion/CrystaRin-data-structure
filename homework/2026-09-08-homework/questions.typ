@@ -75,13 +75,9 @@
         int func(int n)
         {
             if (n <= 1)
-            {
                 return 1;
-            }
             else
-            {
                 return n * func(n - 1);
-            }
         }
         ```
   ],
@@ -94,10 +90,7 @@
         int func(int n)
         {
             int i = 0, sum = 0;
-            while (sum < n)
-            {
-                sum += ++i;
-            }
+            while (sum < n) sum += ++i;
             return sum;
         }
         ```
@@ -110,12 +103,7 @@
     ```c
         count = 0;
         for (k = 1; k <= n; k *= 2)
-        {
-            for (j = 0; j < k; j++)
-            {
-                count++;
-            }
-        }
+            for (j = 0; j < k; j++) count++;
         ```
   ],
   [$O(n)$], [$O(n^2)$], [$O(n log n)$], [$O(log n)$],
@@ -125,10 +113,7 @@
   body: [
     ```c
         y = 0;
-        while ((y + 1) * (y + 1) <= n)
-        {
-            y = y + 1;
-        }
+        while ((y + 1) * (y + 1) <= n) y = y + 1;
         ```
   ],
   [$O(n)$], [$O(sqrt(n))$], [$O(log_2 n)$], [$O(n^2)$],
@@ -139,12 +124,7 @@
     ```c
         x = 0;
         for (i = 1; i < n; i++)
-        {
-            for (j = i + 1; j <= n; j++)
-            {
-                x++;
-            }
-        }
+            for (j = i + 1; j <= n; j++) x++;
         ```
   ],
   [$O(n^2)$], [$O(1)$], [$O(n)$], [$O(log_2 n)$],
@@ -154,10 +134,7 @@
   body: [
     ```c
         x = 2;
-        while (x < n / 3)
-        {
-            x = 2 * x;
-        }
+        while (x < n / 3) x = 2 * x;
         ```
   ],
   [$O(n)$], [$O(sqrt(n))$], [$O(log_3 n)$], [$O(log_2 n)$],
@@ -169,13 +146,9 @@
         int func(int n)
         {
             if (n == 1)
-            {
                 return 1;
-            }
             else
-            {
                 return 2 * func(n / 2) + n;
-            }
         }
         ```
   ],
