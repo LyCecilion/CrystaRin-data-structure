@@ -9,25 +9,25 @@
 在带头结点的循环双链表 $L$ 中，结点有 `prior`、`data`、`next` 三个域。指针 `p` 指向要删除的数据结点。下列哪组语句能正确删除该结点？（2016 年 408）
 
 - A.
-  ```text
+  ```c
   p->next->prior = p->prior;
   p->prior->next = p->prior;
   free(p);
   ```
 - B.
-  ```text
+  ```c
   p->next->prior = p->next;
   p->prior->next = p->next;
   free(p);
   ```
 - C.
-  ```text
+  ```c
   p->next->prior = p->next;
   p->prior->next = p->prior;
   free(p);
   ```
 - D.
-  ```text
+  ```c
   p->next->prior = p->prior;
   p->prior->next = p->next;
   free(p);
@@ -38,28 +38,28 @@
 在循环双链表中，`p` 指向一个已有结点，`q` 指向一个尚未入链的新结点。下列哪组语句能把 `q` 所指结点插到 `p` 所指结点之后？
 
 - A.
-  ```text
+  ```c
   p->next = q;
   q->prior = p;
   p->next->prior = q;
   q->next = p;
   ```
 - B.
-  ```text
+  ```c
   p->next = q;
   p->next->prior = q;
   q->prior = p;
   q->next = p->next;
   ```
 - C.
-  ```text
+  ```c
   q->prior = p;
   q->next = p->next;
   p->next = q;
   p->next->prior = q;
   ```
 - D.
-  ```text
+  ```c
   q->prior = p;
   q->next = p->next;
   p->next->prior = q;
@@ -89,28 +89,28 @@
 在循环双链表中，`p` 指向一个已有结点，`q` 指向一个尚未入链的新结点。下列哪组语句能把 `q` 所指结点插到 `p` 所指结点之前？
 
 - A.
-  ```text
+  ```c
   p->prior = q;
   q->next = p;
   p->prior->next = q;
   q->prior = q;
   ```
 - B.
-  ```text
+  ```c
   p->prior = q;
   p->prior->next = q;
   q->next = p;
   q->prior = p->prior;
   ```
 - C.
-  ```text
+  ```c
   q->next = p;
   q->prior = p->prior;
   p->prior->next = q;
   p->prior = q;
   ```
 - D.
-  ```text
+  ```c
   q->prior = p->prior;
   q->next = p;
   p->prior = q;
@@ -121,7 +121,7 @@
 
 设非负整数 $n$ 为问题规模。下列程序片段的时间复杂度是多少？（2011 年 408）
 
-```text
+```c
 x = 2;
 while (x < n / 2) {
     x = 2 * x;
@@ -137,7 +137,7 @@ while (x < n / 2) {
 
 下列程序片段的时间复杂度是多少？（2014 年 408）
 
-```text
+```c
 count = 0;
 for (k = 1; k <= n; k = k * 2) {
     for (j = 1; j <= n; j + 1) {
@@ -146,12 +146,10 @@ for (k = 1; k <= n; k = k * 2) {
 }
 ```
 
-> **缺选项：** 导出稿只保留了四个选项的标签。程序片段保留导出稿的 `j + 1` 写法。
-
-- A. （缺原选项内容）
-- B. （缺原选项内容）
-- C. （缺原选项内容）
-- D. （缺原选项内容）
+- A. $O(n^2)$
+- B. $O(n\log_2n)$
+- C. $O(\log_2n)$
+- D. $O(n^{\log_2n})$
 
 ## 第 8 题
 
@@ -166,7 +164,7 @@ for (k = 1; k <= n; k = k * 2) {
 
 下列算法用于计算非负整数 $n$ 的阶乘。它的时间复杂度是多少？（2012 年 408）
 
-```text
+```c
 int fact(int n) {
     if (n <= 1) {
         return 1;

@@ -8,7 +8,7 @@
 
 下列程序段的时间复杂度是多少？（2022 年 408）
 
-```text
+```c
 sum = 0;
 for (i = 1; i < n; i *= 2) {
     for (j = 0; j < i; j++) {
@@ -54,19 +54,19 @@ for (i = 1; i < n; i *= 2) {
 `h` 指向带头结点的非空循环单链表。结点有 `data` 和 `next` 两个域，`next` 指向直接后继；`p` 是尾指针，`q` 是临时指针。下列哪组语句能正确删除第一个元素？（2021 年 408）
 
 - A.
-  ```text
+  ```c
   h->next = h->next->next;
   q = h->next;
   free(q);
   ```
 - B.
-  ```text
+  ```c
   q = h->next;
   h->next = h->next->next;
   free(q);
   ```
 - C.
-  ```text
+  ```c
   q = h->next;
   h->next = q->next;
   if (p != q) {
@@ -75,7 +75,7 @@ for (i = 1; i < n; i *= 2) {
   free(q);
   ```
 - D.
-  ```text
+  ```c
   q = h->next;
   h->next = q->next;
   if (p == q) {
@@ -88,7 +88,7 @@ for (i = 1; i < n; i *= 2) {
 
 `head` 是带头结点的非空循环单链表的头指针。执行下列程序段后，结果是什么？
 
-```text
+```c
 p = head;
 while (p->next->next != head) {
     p = p->next;
@@ -105,40 +105,38 @@ p->next = head;
 
 在空间复杂度为 $O(1)$ 的前提下，创建一个含 $n$ 个结点的有序单链表，时间复杂度是多少？
 
-> **缺选项：** 部分选项内容未随原题导出。
-
 - A. $O(1)$
 - B. $O(n)$
-- C. （未导出）
-- D. （未导出）
+- C. $O(n^2)$
+- D. $O(n\log_2n)$
 
 ## 第 8 题
 
 双链表结点的 `llink` 和 `rlink` 分别指向直接前驱和直接后继。指针 `p` 指向表中一个结点。要在该结点之前插入 `q` 所指结点，应执行哪组语句？
 
 - A.
-  ```text
+  ```c
   p->llink = q;
   q->rlink = p;
   p->llink->rlink = q;
   q->llink = p->llink;
   ```
 - B.
-  ```text
+  ```c
   q->llink = p->llink;
   p->llink->rlink = q;
   q->rlink = p;
   p->llink = q->rlink;
   ```
 - C.
-  ```text
+  ```c
   q->rlink = p;
   p->rlink = q;
   p->llink->rlink = q;
   q->rlink = p;
   ```
 - D.
-  ```text
+  ```c
   p->llink->rlink = q;
   q->rlink = p;
   q->llink = p->llink;
@@ -158,37 +156,35 @@ p->next = head;
 
 在长度为 $n$（$n\ge 1$）的双链表 $L$ 中，在 `p` 所指结点之前插入一个新结点，时间复杂度是多少？
 
-> **缺选项：** 部分选项内容未随原题导出。
-
 - A. $O(n)$
 - B. $O(1)$
-- C. （未导出）
-- D. （未导出）
+- C. $O(\log_2n)$
+- D. $O(n^2)$
 
 ## 第 11 题
 
 带头结点的循环双链表 $L$ 中，结点有 `prior`、`data` 和 `next` 三个域。指针 `p` 指向要删除的数据结点。下列哪组语句能正确删除它？（2016 年 408）
 
 - A.
-  ```text
+  ```c
   p->next->prior = p->prior;
   p->prior->next = p->prior;
   free(p);
   ```
 - B.
-  ```text
+  ```c
   p->next->prior = p->next;
   p->prior->next = p->next;
   free(p);
   ```
 - C.
-  ```text
+  ```c
   p->next->prior = p->next;
   p->prior->next = p->prior;
   free(p);
   ```
 - D.
-  ```text
+  ```c
   p->next->prior = p->prior;
   p->prior->next = p->next;
   free(p);
@@ -199,28 +195,28 @@ p->next = head;
 在循环双链表中，要在 `p` 所指结点之后插入 `q` 所指的新结点，应执行哪组语句？
 
 - A.
-  ```text
+  ```c
   p->next = q;
   q->prior = p;
   p->next->prior = q;
   q->next = p;
   ```
 - B.
-  ```text
+  ```c
   p->next = q;
   p->next->prior = q;
   q->prior = p;
   q->next = p->next;
   ```
 - C.
-  ```text
+  ```c
   q->prior = p;
   q->next = p->next;
   p->next = q;
   p->next->prior = q;
   ```
 - D.
-  ```text
+  ```c
   q->prior = p;
   q->next = p->next;
   p->next->prior = q;
@@ -241,19 +237,19 @@ p->next = head;
 `h` 指向带头结点的非空循环单链表。结点有 `data` 和 `next` 两个域，`next` 指向直接后继；`p` 是尾指针，`q` 是临时指针。下列哪组语句能正确删除第一个元素？（2021 年 408）
 
 - A.
-  ```text
+  ```c
   h->next = h->next->next;
   q = h->next;
   free(q);
   ```
 - B.
-  ```text
+  ```c
   q = h->next;
   h->next = h->next->next;
   q = h->next;
   ```
 - C.
-  ```text
+  ```c
   q = h->next;
   h->next = q->next;
   if (p != q) {
@@ -262,7 +258,7 @@ p->next = head;
   free(q);
   ```
 - D.
-  ```text
+  ```c
   q = h->next;
   h->next = q->next;
   if (p == q) {
@@ -275,7 +271,7 @@ p->next = head;
 
 带头结点的非空单链表 $L$ 的头指针为 `h`。结点有 `data` 和 `next` 两个域，`next` 指向直接后继。指针 `p` 指向既不是首元结点也不是尾结点的某个数据结点。执行下列语句后，结果是什么？（2024 年 408）
 
-```text
+```c
 q = p->next;
 p->next = q->next;
 q->next = h->next;
