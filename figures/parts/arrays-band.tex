@@ -1,0 +1,37 @@
+%out 05-array-list/arrays-band
+\begin{tikzpicture}[cell/.style={box,minimum height=8mm,minimum width=8mm,inner sep=0pt}]
+\node[note] at (0,0) {$i\backslash j$};
+\foreach \i in {1,...,6} {
+  \node[note] at (0,-0.8*\i) {\i};
+  \node[note] at (0.8*\i,0) {\i};
+  \foreach \j in {1,...,6} {
+    \pgfmathtruncatemacro\lo{max(1,\i-1)}
+    \pgfmathtruncatemacro\hi{min(6,\i+2)}
+    \pgfmathtruncatemacro\offset{\j-\i}
+    \ifnum\j<\lo
+      \node[cell,fill=white,text=muted] at (0.8*\j,-0.8*\i) {--};
+    \else
+      \ifnum\j>\hi
+        \node[cell,fill=white,text=muted] at (0.8*\j,-0.8*\i) {--};
+      \else
+        \ifnum\offset=0
+          \node[cell,draw=accent,fill=teal!12] at (0.8*\j,-0.8*\i) {};
+        \else
+          \node[cell,draw=accent,fill=blue!4] at (0.8*\j,-0.8*\i) {};
+        \fi
+      \fi
+    \fi
+  }
+}
+\draw[accent,dashed,line width=1pt] (1.13,-2.87) rectangle (4.47,-1.93);
+
+\node[cell,draw=accent,fill=teal!12] at (6.1,-0.5) {};
+\node[note,anchor=west] at (6.55,-0.5) {main diagonal};
+\node[cell,draw=accent,fill=blue!4] at (6.1,-1.0) {};
+\node[note,anchor=west] at (6.55,-1.0) {kept band: $q=2$ above, $p=1$ below};
+\node[cell,fill=white,text=muted] at (6.1,-1.5) {--};
+\node[note,anchor=west] at (6.55,-1.5) {not stored};
+\draw[accent,dashed,line width=1pt] (4.47,-2.4) -- (6.0,-2.4);
+\node[note,anchor=west] at (6.1,-2.4) {row 3 keeps $j=2..5$};
+\node[note,anchor=west] at (6.1,-4.4) {kept: $\max(1,i-p)\le j\le\min(n,i+q)$};
+\end{tikzpicture}

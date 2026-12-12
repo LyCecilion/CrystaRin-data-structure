@@ -24,6 +24,7 @@ dfs-orders
 reconstruct
 inthread
 parent-array
+child-list
 child-sibling
 forest
 huffman-tree
@@ -53,6 +54,7 @@ strings-kmp-extend
 strings-kmp-shorter
 arrays-layout
 arrays-tridiagonal
+arrays-band
 arrays-crosslist
 arrays-generalized-list
 search-decision
