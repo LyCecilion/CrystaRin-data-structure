@@ -33,7 +33,9 @@ graph-types
 graph-condensation
 graph-storage
 graph-crosslist
+graph-crosslist-links
 graph-multilist
+graph-multilist-links
 graph-traversal
 graph-spanning-search
 graph-mst-prim
