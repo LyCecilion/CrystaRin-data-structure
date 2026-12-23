@@ -1,0 +1,15 @@
+%out 09-sort/sort-gaps
+\begin{tikzpicture}
+  \foreach \i/\value in {0/16,1/25,2/12,3/30,4/47,5/11,6/23,7/36,8/9,9/18,10/31}{
+    \pgfmathtruncatemacro{\col}{mod(\i,5)}
+    \pgfmathtruncatemacro{\row}{floor(\i/5)}
+    \ifnum\col=3 \tikzset{cell/.style={selected node}}\else \tikzset{cell/.style={box}}\fi
+    \node[cell] (v\i) at (1.55*\col,-1.45*\row) {\value};
+    \node[note,left=1pt of v\i] {\i};
+    \ifnum\i>4
+      \pgfmathtruncatemacro{\prev}{\i-5}
+      \draw[arr,accent] (v\prev) -- (v\i);
+    \fi
+  }
+  \node[note,right=3mm of v10] {$i\;\mapsto\;i+5$};
+\end{tikzpicture}

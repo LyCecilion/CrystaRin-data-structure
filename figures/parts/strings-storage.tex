@@ -15,13 +15,4 @@
     \draw[arr] (n\i) -- (n\j);
   }
   \draw[arr] (n4) -- (end);
-
-  \node[note,anchor=east] at (0,0) {Four bytes per node};
-  \node[box,minimum width=21mm] (first) at (1.15,0) {\texttt{h e l l}};
-  \node[box,minimum width=21mm] (tail) at (4,0) {\texttt{o - - -}};
-  \node[note,anchor=west] (last) at (5.42,0) {\texttt{NULL}};
-  \draw[arr] (first) -- (tail);
-  \draw[arr] (tail) -- (last);
-  \node[note,below=2mm of first] {\texttt{first}};
-  \node[note,below=2mm of tail] {\texttt{tail}};
 \end{tikzpicture}

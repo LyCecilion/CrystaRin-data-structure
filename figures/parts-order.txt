@@ -60,6 +60,9 @@ arrays-generalized-list
 search-decision
 search-avl-lr
 search-hash-delete
+sort-gaps
+sort-heap
+sort-merge
 lab01-cycle-entry
 lab02-mirror-tree
 lab02-preorder-trees
